@@ -35,7 +35,6 @@
   }
   .wrap{ max-width: 1180px; margin: 0 auto; }
 
-  /* ---------- title block ---------- */
   .titleblock{
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -71,7 +70,6 @@
   .tb-field .k{ font-size:9px; letter-spacing:0.12em; color:var(--text-dim); text-transform:uppercase; font-family:'JetBrains Mono',monospace;}
   .tb-field .v{ font-size:14px; font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--cyan); }
 
-  /* ---------- layout ---------- */
   .grid{
     display:grid;
     grid-template-columns: 1.15fr 0.85fr;
@@ -104,7 +102,6 @@
     content:''; flex:1; height:1px; background: var(--line);
   }
 
-  /* ---------- dropzone ---------- */
   .dropzone{
     border: 1.5px dashed var(--line);
     border-radius: var(--radius);
@@ -118,7 +115,6 @@
   .dropzone .t1{ font-size:14px; font-weight:600; margin-bottom:4px; }
   .dropzone .t2{ font-size:12px; color:var(--text-dim); }
 
-  /* ---------- blueprint frame (crop preview) ---------- */
   .frame-outer{
     position:relative;
     display:flex; align-items:center; justify-content:center;
@@ -135,7 +131,6 @@
   .frame-box:active{ cursor:grabbing; }
   .frame-box canvas{ display:block; width:100%; height:100%; }
 
-  /* corner registration marks */
   .reg{ position:absolute; width:16px; height:16px; pointer-events:none; }
   .reg::before,.reg::after{ content:''; position:absolute; background:var(--cyan); }
   .reg::before{ width:16px; height:1px; top:7px; left:0; }
@@ -143,7 +138,6 @@
   .reg.tl{ top:-8px; left:-8px; } .reg.tr{ top:-8px; right:-8px; }
   .reg.bl{ bottom:-8px; left:-8px; } .reg.br{ bottom:-8px; right:-8px; }
 
-  /* dimension lines */
   .dim{ position:absolute; font-family:'JetBrains Mono',monospace; font-size:10px; color: var(--cyan); letter-spacing:0.02em; white-space:nowrap;}
   .dim-top{ top:-26px; left:0; right:0; text-align:center; }
   .dim-top .bar{ position:absolute; top:16px; left:0; right:0; height:1px; background:var(--line); }
@@ -170,7 +164,6 @@
   input[type=range]{ flex:1; accent-color: var(--cyan); }
   .hint{ font-size:11px; color:var(--text-dim); margin-top:8px; text-align:center; }
 
-  /* ---------- form controls ---------- */
   .field-row{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px; }
   .field{ display:flex; flex-direction:column; gap:5px; }
   .field label{ font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-dim); font-family:'JetBrains Mono',monospace; }
@@ -204,60 +197,9 @@
     padding:9px 11px; line-height:1.5; margin-bottom:16px;
   }
 
-  /* ---------- DPI warning hint ---------- */
-  .dpi-warn{
-    position:relative;
-    display:inline-flex; align-items:center; justify-content:center;
-    margin-left:5px;
-    color: var(--amber);
-    cursor:help;
-    vertical-align:middle;
-  }
-  .dpi-warn-icon{
-    display:block;
-    animation: dpi-warn-pulse 1.3s ease-in-out infinite;
-    filter: drop-shadow(0 0 3px rgba(232,183,94,0.8));
-  }
-  @keyframes dpi-warn-pulse{
-    0%, 100%{ transform: scale(1) rotate(0deg); opacity:1; }
-    50%{ transform: scale(1.3) rotate(-4deg); opacity:0.7; }
-  }
-  .dpi-warn-tip{
-    position:absolute;
-    bottom: calc(100% + 9px);
-    left:-10px;
-    transform: translateY(4px);
-    width:210px;
-    background: var(--bg-field);
-    border:1px solid var(--amber);
-    color: var(--text);
-    font-family:'Inter', sans-serif;
-    font-size:11px;
-    font-weight:400;
-    text-transform:none;
-    letter-spacing:normal;
-    line-height:1.45;
-    padding:9px 11px;
-    border-radius: var(--radius);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
-    opacity:0;
-    visibility:hidden;
-    transition: opacity .15s ease, transform .15s ease;
-    pointer-events:none;
-    z-index:20;
-  }
-  .dpi-warn-tip::after{
-    content:'';
-    position:absolute;
-    top:100%; left:14px;
-    border:5px solid transparent;
-    border-top-color: var(--amber);
-  }
-  .dpi-warn:hover .dpi-warn-tip,
-  .dpi-warn:focus .dpi-warn-tip,
-  .dpi-warn:focus-visible .dpi-warn-tip{
-    opacity:1; visibility:visible;
-    transform: translateY(0);
+  .notice{
+    font-size:13px; line-height:1.5; color:var(--text); background:rgba(255,107,91,0.12);
+    border:1px solid var(--red); border-radius:var(--radius); padding:11px 13px; margin-top:12px;
   }
 
   .btn{
@@ -272,7 +214,6 @@
   .btn:disabled{ opacity:0.4; cursor:not-allowed; }
   .btn.secondary{ background:transparent; color:var(--cyan); }
 
-  /* ---------- compliance checklist ---------- */
   .check-row{
     display:flex; align-items:center; justify-content:space-between;
     padding: 10px 0; border-top: 1px solid var(--line-soft);
@@ -302,15 +243,14 @@
       <p>Format a photo or signature to an exact pixel size, DPI, physical size and file-size range — everything happens in your browser, nothing is uploaded anywhere.</p>
     </div>
     <div class="titleblock-fields">
-      <div class="tb-field"><span class="k">Size</span><span class="v" id="tbSize">—</span></div>
-      <div class="tb-field"><span class="k">DPI</span><span class="v" id="tbDpi">—</span></div>
-      <div class="tb-field"><span class="k">Physical</span><span class="v" id="tbCm">—</span></div>
-      <div class="tb-field"><span class="k">Target KB</span><span class="v" id="tbKb">—</span></div>
+      <div class="tb-field"><span class="k">Size</span><span class="v" id="tbSize"></span></div>
+      <div class="tb-field"><span class="k">DPI</span><span class="v" id="tbDpi"></span></div>
+      <div class="tb-field"><span class="k">Physical</span><span class="v" id="tbCm"></span></div>
+      <div class="tb-field"><span class="k">Target KB</span><span class="v" id="tbKb"></span></div>
     </div>
   </div>
 
   <div class="grid">
-    <!-- LEFT: preview -->
     <div>
       <div class="panel" id="uploadPanel">
         <h2>01 · Source Image</h2>
@@ -319,6 +259,7 @@
           <div class="t1">Drop a photo here, or click to browse</div>
           <div class="t2">JPG or PNG · processed locally, never uploaded</div>
         </div>
+        <div class="notice" id="notice" role="alert" hidden></div>
         <input type="file" id="fileInput" accept="image/*" style="display:none">
       </div>
 
@@ -330,7 +271,7 @@
           <div class="frame-box" id="frameBox">
             <div class="reg tl"></div><div class="reg tr"></div><div class="reg bl"></div><div class="reg br"></div>
             <canvas id="previewCanvas"></canvas>
-            <div class="stamp" id="stamp">PENDING</div>
+            <div class="stamp" id="stamp"></div>
           </div>
         </div>
         <div class="lock-row" style="margin-top:14px;">
@@ -345,7 +286,6 @@
       </div>
     </div>
 
-    <!-- RIGHT: controls -->
     <div>
       <div class="panel">
         <h2>03 · Target Spec</h2>
@@ -395,14 +335,6 @@
         <div class="field-row">
           <div class="field">
             <label>DPI
-              <span class="dpi-warn" tabindex="0">
-                <svg class="dpi-warn-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-                  <path d="M12 2 L22.5 21 H1.5 Z"/>
-                  <line x1="12" y1="9" x2="12" y2="14.5"/>
-                  <circle cx="12" cy="17.5" r="0.6" fill="currentColor" stroke="none"/>
-                </svg>
-                <span class="dpi-warn-tip">Set DPI first — changing it after adjusting other settings can disturb the values you've already set.</span>
-              </span>
             </label>
             <input type="number" id="dpiInput" value="300" min="50">
           </div>
@@ -436,7 +368,7 @@
 
         <div class="check-row" id="estRow" style="display:none;">
           <span class="lbl">Estimated output size</span>
-          <span class="val"><span id="estVal">—</span><span class="dot" id="estDot"></span></span>
+          <span class="val"><span id="estVal"></span><span class="dot" id="estDot"></span></span>
         </div>
       </div>
 
@@ -444,15 +376,15 @@
         <h2>04 · Compliance</h2>
         <div class="check-row">
           <span class="lbl">Pixel dimensions</span>
-          <span class="val"><span id="chkDimVal">—</span><span class="dot" id="chkDimDot"></span></span>
+          <span class="val"><span id="chkDimVal">Upload a photo to see this</span><span class="dot" id="chkDimDot"></span></span>
         </div>
         <div class="check-row">
           <span class="lbl">DPI tag embedded</span>
-          <span class="val"><span id="chkDpiVal">—</span><span class="dot" id="chkDpiDot"></span></span>
+          <span class="val"><span id="chkDpiVal">Upload a photo to see this</span><span class="dot" id="chkDpiDot"></span></span>
         </div>
         <div class="check-row">
           <span class="lbl">File size in range</span>
-          <span class="val"><span id="chkKbVal">—</span><span class="dot" id="chkKbDot"></span></span>
+          <span class="val"><span id="chkKbVal">Upload a photo to see this</span><span class="dot" id="chkKbDot"></span></span>
         </div>
       </div>
 
@@ -477,6 +409,102 @@
   </div>
 </div>
 
+<script id="engine">
+const ToSpec = (function(){
+  const QUALITIES = [1,0.95,0.9,0.85,0.8,0.75,0.7,0.65,0.6,0.5,0.4,0.3,0.2,0.12,0.08];
+  const MAX_COM_DATA = 65533;
+
+  function hasJfif(bytes){
+    return bytes[2]===0xFF && bytes[3]===0xE0 &&
+      bytes[6]===0x4A && bytes[7]===0x46 && bytes[8]===0x49 && bytes[9]===0x46 && bytes[10]===0x00;
+  }
+
+  function withDpi(input, dpi){
+    const d = Math.max(1, Math.min(65535, Math.round(dpi)));
+    let bytes = new Uint8Array(input);
+    if(!hasJfif(bytes)){
+      const app0 = [0xFF,0xE0,0,16,0x4A,0x46,0x49,0x46,0,1,1,1,0,1,0,1,0,0];
+      const out = new Uint8Array(bytes.length + app0.length);
+      out.set(bytes.subarray(0,2), 0);
+      out.set(app0, 2);
+      out.set(bytes.subarray(2), 2 + app0.length);
+      bytes = out;
+    } else {
+      bytes = bytes.slice();
+    }
+    bytes[13] = 1;
+    bytes[14] = d>>8; bytes[15] = d&0xFF;
+    bytes[16] = d>>8; bytes[17] = d&0xFF;
+    return bytes;
+  }
+
+  function padTo(bytes, targetBytes){
+    let need = targetBytes - bytes.length;
+    if(need <= 0) return bytes;
+    need = Math.max(4, need);
+    const at = 4 + ((bytes[4]<<8) | bytes[5]);
+    const out = new Uint8Array(bytes.length + need);
+    out.set(bytes.subarray(0, at), 0);
+    let pos = at;
+    while(need > 0){
+      let seg = Math.min(need, MAX_COM_DATA + 4);
+      const left = need - seg;
+      if(left > 0 && left < 4) seg -= 4;
+      const len = seg - 2;
+      out[pos] = 0xFF; out[pos+1] = 0xFE;
+      out[pos+2] = len>>8; out[pos+3] = len&0xFF;
+      pos += seg; need -= seg;
+    }
+    out.set(bytes.subarray(at), pos);
+    return out;
+  }
+
+  function byteLimits(minKb, maxKb){
+    const min = Math.ceil(minKb*1024);
+    const strictMax = Math.floor(maxKb*1000);
+    const max = strictMax > min + 512 ? strictMax : Math.floor(maxKb*1024);
+    const target = Math.min(min + 1024, Math.floor((min + max)/2));
+    return { min, max, target };
+  }
+
+  function canvasToBytes(cnv, quality){
+    return new Promise((resolve, reject) => cnv.toBlob(async b => {
+      if(!b){ reject(new Error('encode')); return; }
+      resolve(new Uint8Array(await b.arrayBuffer()));
+    }, 'image/jpeg', quality));
+  }
+
+  async function encode(cnv, { dpi, minKb, maxKb }, onStage = () => {}){
+    const lim = byteLimits(minKb, maxKb);
+    const w = cnv.width, h = cnv.height;
+    let bytes = null, quality = null, smallest = null;
+    onStage('compress');
+    for(const q of QUALITIES){
+      const candidate = withDpi(await canvasToBytes(cnv, q), dpi);
+      smallest = candidate;
+      if(candidate.length <= lim.max){ bytes = candidate; quality = q; break; }
+    }
+    if(!bytes){
+      const scale = Math.sqrt(lim.max/smallest.length)*0.95;
+      return { ok:false, reason:'too_big', kb:smallest.length/1024, w, h, dpi,
+        suggest:{ w:Math.max(10, Math.floor(w*scale)), h:Math.max(10, Math.floor(h*scale)) } };
+    }
+    const padded = bytes.length < lim.min;
+    if(padded){ onStage('pad'); bytes = padTo(bytes, lim.target); }
+    if(bytes.length < lim.min || bytes.length > lim.max) throw new Error('size_assert');
+    return { ok:true, blob:new Blob([bytes], {type:'image/jpeg'}), bytes, kb:bytes.length/1024, w, h, dpi, quality, padded };
+  }
+
+  function isHeic(file, head){
+    if(/image\/hei[cf]/i.test(file.type||'') || /\.(heic|heif)$/i.test(file.name||'')) return true;
+    if(!head || head.length < 12) return false;
+    const tag = String.fromCharCode(...head.subarray(4,12));
+    return /^ftyp(heic|heix|hevc|hevx|heim|heis|mif1|msf1)$/.test(tag);
+  }
+
+  return { QUALITIES, withDpi, padTo, byteLimits, encode, isHeic };
+})();
+</script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
@@ -493,12 +521,12 @@
   const generateBtn = $('generateBtn');
   const estRow = $('estRow'), estVal = $('estVal');
 
-  let img = null;           // loaded HTMLImageElement
-  let zoom = 1;              // 1..3
-  let offX = 0, offY = 0;    // pan, as fraction of frame width/height
+  let img = null;
+  let zoom = 1;
+  let offX = 0, offY = 0;
   let dragging = false, lastX = 0, lastY = 0;
-  let dirty = true;          // needs regenerate
-  let noCrop = false;        // fit whole image inside frame, padding with white instead of cropping
+  let dirty = true;
+  let noCrop = false;
 
   const PRESETS = {
     ibps_photo: { w:200, h:230, dpi:200, cmW:3.5, cmH:4.5, minKb:20, maxKb:50,
@@ -527,7 +555,6 @@
       source: "upsconline.nic.in — Instructions for uploading the Photo & Signature (PDF)" },
   };
 
-  // ---------- unit sync ----------
   function pxFromCm(cm, dpi){ return Math.round((cm/2.54)*dpi); }
   function cmFromPx(px, dpi){ return +((px/dpi)*2.54).toFixed(2); }
 
@@ -541,12 +568,6 @@
     widthPx.value = pxFromCm(+widthCm.value||1, dpi);
     heightPx.value = pxFromCm(+heightCm.value||1, dpi);
   }
-  function syncPxFromDpiKeepCm(){
-    const dpi = +dpiInput.value || 200;
-    widthPx.value = pxFromCm(+widthCm.value||1, dpi);
-    heightPx.value = pxFromCm(+heightCm.value||1, dpi);
-  }
-
   let targetAspect = (+widthPx.value)/(+heightPx.value);
 
   widthPx.addEventListener('input', () => {
@@ -570,7 +591,7 @@
     markDirty(); updateTitleblock(); drawPreview(); updateChecklist(); debouncedEstimate();
   });
   dpiInput.addEventListener('input', () => {
-    syncPxFromDpiKeepCm(); targetAspect = (+widthPx.value)/(+heightPx.value||1);
+    syncCmFromPx();
     markDirty(); updateTitleblock(); drawPreview(); updateChecklist(); debouncedEstimate();
   });
   [minKb,maxKb].forEach(el => el.addEventListener('input', () => { markDirty(); updateTitleblock(); updateChecklist(); debouncedEstimate(); }));
@@ -580,7 +601,7 @@
     const note = $('presetNote');
     if(!p){ note.style.display='none'; return; }
     widthPx.value = p.w; heightPx.value = p.h; dpiInput.value = p.dpi;
-    widthCm.value = p.cmW; heightCm.value = p.cmH;
+    syncCmFromPx();
     minKb.value = p.minKb; maxKb.value = p.maxKb;
     targetAspect = p.w/p.h;
     note.style.display = 'block';
@@ -598,7 +619,6 @@
     $('dimLeftLabel').textContent = `${heightPx.value}px / ${heightCm.value}cm`;
   }
 
-  // ---------- upload ----------
   dropzone.addEventListener('click', () => fileInput.click());
   dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
   dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
@@ -608,12 +628,20 @@
   });
   fileInput.addEventListener('change', e => { if(e.target.files[0]) loadFile(e.target.files[0]); });
 
-  function loadFile(file){
-    const url = URL.createObjectURL(file);
+  function showNotice(text){
+    $('notice').textContent = text;
+    $('notice').hidden = !text;
+  }
+
+  async function loadFile(file){
+    showNotice('');
+    const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+    const heic = ToSpec.isHeic(file, head);
     const im = new Image();
     im.onload = () => {
       img = im;
       zoom = 1; offX = 0; offY = 0;
+      zoomSlider.value = 100;
       previewPanel.style.display = 'block';
       generateBtn.disabled = false;
       markDirty();
@@ -622,10 +650,12 @@
       updateChecklist();
       debouncedEstimate();
     };
-    im.src = url;
+    im.onerror = () => showNotice(heic
+      ? 'This looks like an iPhone photo (HEIC). Convert it to JPG, or open this page in Safari.'
+      : 'This file could not be opened as a photo. Please choose a JPG or PNG image.');
+    im.src = URL.createObjectURL(file);
   }
 
-  // ---------- frame sizing ----------
   function resizeFrameBox(){
     const ar = (+widthPx.value)/(+heightPx.value||1);
     const maxW = Math.min(frameBox.parentElement.clientWidth - 68, 360);
@@ -637,7 +667,6 @@
   }
   window.addEventListener('resize', () => { if(img){ resizeFrameBox(); drawPreview(); } });
 
-  // ---------- drag / zoom / fit mode ----------
   zoomSlider.addEventListener('input', () => {
     zoom = (+zoomSlider.value)/100;
     clampOffset();
@@ -697,7 +726,6 @@
   frameBox.addEventListener('touchmove', dragMove, {passive:false});
   frameBox.addEventListener('touchend', dragEnd);
 
-  // ---------- render (shared by preview + export) ----------
   function renderTo(targetCtx, cw, ch){
     const scale = (noCrop
       ? Math.min(cw/img.naturalWidth, ch/img.naturalHeight)
@@ -715,58 +743,21 @@
     renderTo(ctx, canvas.width, canvas.height);
   }
 
-  // ---------- DPI patch (JFIF APP0 header) ----------
-  function patchJpegDpi(arrayBuffer, dpi){
-    const bytes = new Uint8Array(arrayBuffer);
-    if(bytes[2]===0xFF && bytes[3]===0xE0 &&
-       bytes[6]===0x4A && bytes[7]===0x46 && bytes[8]===0x49 && bytes[9]===0x46 && bytes[10]===0x00){
-      bytes[13] = 1; // units = dots per inch
-      bytes[14] = (dpi>>8)&0xFF; bytes[15] = dpi&0xFF;
-      bytes[16] = (dpi>>8)&0xFF; bytes[17] = dpi&0xFF;
-      return { bytes, patched:true };
-    }
-    return { bytes, patched:false };
-  }
-
-  function canvasToBlob(cnv, quality){
-    return new Promise(res => cnv.toBlob(b => res(b), 'image/jpeg', quality));
-  }
-
-  async function findBestBlob(cnv, min, max){
-    const qualities = [0.95,0.9,0.85,0.8,0.75,0.7,0.65,0.6,0.5,0.4,0.3,0.2,0.12,0.08];
-    let best = null, closestBelowMax = null;
-    for(const q of qualities){
-      const blob = await canvasToBlob(cnv, q);
-      const kb = blob.size/1024;
-      if(kb <= max && (closestBelowMax===null || kb > closestBelowMax.kb)) closestBelowMax = {blob, kb, q};
-      if(kb >= min && kb <= max){ best = {blob, kb, q}; break; }
-    }
-    if(best) return best;
-    if(closestBelowMax) return closestBelowMax;
-    const blob = await canvasToBlob(cnv, 0.08);
-    return {blob, kb: blob.size/1024, q:0.08};
-  }
-
   async function exportImage(){
-    const w = +widthPx.value, h = +heightPx.value, dpi = +dpiInput.value;
-    const min = +minKb.value, max = +maxKb.value;
-
+    const w = +widthPx.value, h = +heightPx.value;
     const exportCanvas = document.createElement('canvas');
     exportCanvas.width = w; exportCanvas.height = h;
-    const ectx = exportCanvas.getContext('2d');
-    renderTo(ectx, w, h);
-
-    const result = await findBestBlob(exportCanvas, min, max);
-
-    const buf = await result.blob.arrayBuffer();
-    const {bytes, patched} = patchJpegDpi(buf, dpi);
-    const finalBlob = new Blob([bytes], {type:'image/jpeg'});
-    const finalKb = finalBlob.size/1024;
-
-    return { blob: finalBlob, kb: finalKb, w, h, dpi, patched, inRange: finalKb>=min && finalKb<=max };
+    renderTo(exportCanvas.getContext('2d'), w, h);
+    return ToSpec.encode(exportCanvas, { dpi:+dpiInput.value, minKb:+minKb.value, maxKb:+maxKb.value });
   }
 
-  // ---------- live estimated-size preview ----------
+  function fileName(r){
+    const names = { photo:'photo', sign:'signature', thumb:'thumb', decl:'declaration' };
+    const [exam, doc] = presetSelect.value.split('_');
+    const prefix = doc ? `${names[doc]}_${exam}` : 'custom';
+    return `${prefix}_${r.w}x${r.h}_${Math.round(r.kb)}kb.jpg`;
+  }
+
   function debounce(fn, ms){
     let t;
     return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
@@ -784,24 +775,19 @@
     estVal.textContent = 'calculating…';
     setDot('estDot', '');
 
-    const cnv = document.createElement('canvas');
-    cnv.width = w; cnv.height = h;
-    renderTo(cnv.getContext('2d'), w, h);
-    const result = await findBestBlob(cnv, min, max);
+    const result = await exportImage();
     if(token !== estimateToken) return; // a newer estimate superseded this one
 
-    const inRange = result.kb >= min && result.kb <= max;
-    estVal.textContent = `~${result.kb.toFixed(1)}KB`;
-    setDot('estDot', inRange ? 'ok' : 'bad');
+    estVal.textContent = `${result.kb.toFixed(1)}KB`;
+    setDot('estDot', result.ok ? 'ok' : 'bad');
   }
   const debouncedEstimate = debounce(updateEstimate, 350);
 
-  // ---------- checklist ----------
   function markDirty(){
     dirty = true;
     stamp.classList.remove('show','bad');
     setDot('chkKbDot','');
-    $('chkKbVal').textContent = 'not generated yet';
+    $('chkKbVal').textContent = img ? 'not generated yet' : 'Upload a photo to see this';
   }
   function setDot(id, state){
     const d = $(id);
@@ -810,10 +796,11 @@
     if(state==='bad') d.classList.add('bad');
   }
   function updateChecklist(){
+    if(!img) return;
     $('chkDimVal').textContent = `${widthPx.value}×${heightPx.value}px`;
     setDot('chkDimDot','ok');
     $('chkDpiVal').textContent = `${dpiInput.value} dpi`;
-    setDot('chkDpiDot', img ? null : null);
+    setDot('chkDpiDot', '');
   }
 
   generateBtn.addEventListener('click', async () => {
@@ -824,19 +811,24 @@
       const r = await exportImage();
       $('chkDimVal').textContent = `${r.w}×${r.h}px`;
       setDot('chkDimDot','ok');
-      $('chkDpiVal').textContent = r.patched ? `${r.dpi} dpi (embedded)` : `${r.dpi} dpi (not embedded)`;
-      setDot('chkDpiDot', r.patched ? 'ok' : 'bad');
+      $('chkDpiVal').textContent = `${r.dpi} dpi (embedded)`;
+      setDot('chkDpiDot', 'ok');
       $('chkKbVal').textContent = `${r.kb.toFixed(1)}KB`;
-      setDot('chkKbDot', r.inRange ? 'ok' : 'bad');
+      setDot('chkKbDot', r.ok ? 'ok' : 'bad');
 
-      stamp.textContent = r.inRange ? 'IN SPEC' : 'CHECK SIZE';
-      stamp.classList.remove('bad');
-      if(!r.inRange) stamp.classList.add('bad');
+      stamp.textContent = r.ok ? 'IN SPEC' : 'TOO BIG';
+      stamp.classList.toggle('bad', !r.ok);
       stamp.classList.add('show');
+
+      if(!r.ok){
+        showNotice(`This image is still ${r.kb.toFixed(0)} KB at the lowest quality, above your ${maxKb.value} KB limit, so nothing was downloaded. Try a smaller pixel size such as ${r.suggest.w}×${r.suggest.h}.`);
+        return;
+      }
+      showNotice('');
 
       const a = document.createElement('a');
       a.href = URL.createObjectURL(r.blob);
-      a.download = `photo_${r.w}x${r.h}_${Math.round(r.kb)}kb.jpg`;
+      a.download = fileName(r);
       document.body.appendChild(a); a.click(); a.remove();
 
       dirty = false;
@@ -846,7 +838,6 @@
     }
   });
 
-  // init
   updateTitleblock();
   updateChecklist();
   applyPreset(presetSelect.value);

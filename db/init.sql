@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS presets (
 -- notifications referenced in the client-side tool. Do not alter these numbers
 -- without checking the source notification.
 INSERT INTO presets (id, category, label, width_px, height_px, dpi, cm_width, cm_height, min_kb, max_kb, note, source) VALUES
-('ibps_photo', 'IBPS / Bank', 'Photo', 430, 400, 200, 3.5, 4.5, 20, 50,
+('ibps_photo', 'IBPS / Bank', 'Photo', 200, 230, 200, 3.5, 4.5, 20, 50,
     'Pixel size is mandated directly by IBPS.',
     'ibps.in recruitment notification (Guidelines for scanning & upload of documents)'),
 ('ibps_sign', 'IBPS / Bank', 'Signature', 140, 60, 200, 4.0, 2.0, 10, 20,

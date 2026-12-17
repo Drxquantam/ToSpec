@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToSpec size tests</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:32px auto;padding:0 16px;color:#16202e}
+li{padding:6px 0;border-bottom:1px solid #dde3ea;list-style:none}ul{padding:0}
+.pass::before{content:'PASS ';color:#0a7a45;font-weight:700}.fail::before{content:'FAIL ';color:#b3261e;font-weight:700}
+</style>
+</head>
+<body>
+<h1>ToSpec size tests</h1>
+<p id="summary">Running…</p>
+<ul id="list"></ul>
+<script>
+const results = [];
+function check(name, ok, detail = ''){
+  results.push({ name, ok:!!ok, detail });
+  const li = document.createElement('li');
+  li.className = ok ? 'pass' : 'fail';
+  li.textContent = `${name}${detail ? ' · ' + detail : ''}`;
+  document.getElementById('list').append(li);
+}
+function makeCanvas(w, h, kind){
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  x.fillStyle = kind === 'white' ? '#fff' : '#fdfdfc';
+  x.fillRect(0, 0, w, h);
+  if(kind === 'near-white'){
+    x.strokeStyle = '#222'; x.lineWidth = 1.5; x.beginPath();
+    x.moveTo(w*.2, h*.6); x.quadraticCurveTo(w*.4, h*.1, w*.6, h*.6); x.lineTo(w*.8, h*.4); x.stroke();
+  }
+  if(kind === 'noise'){
+    const d = x.getImageData(0, 0, w, h);
+    let s = 7;
+    for(let i = 0; i < d.data.length; i++) d.data[i] = i%4 === 3 ? 255 : (s = (s*16807)%2147483647)&255;
+    x.putImageData(d, 0, 0);
+  }
+  return c;
+}
+async function pixels(bytes){
+  const bmp = await createImageBitmap(new Blob([bytes], { type:'image/jpeg' }));
+  const c = document.createElement('canvas');
+  c.width = bmp.width; c.height = bmp.height;
+  const x = c.getContext('2d');
+  x.drawImage(bmp, 0, 0);
+  return { w:bmp.width, h:bmp.height, data:x.getImageData(0, 0, c.width, c.height).data };
+}
+const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+async function run(){
+  const html = await (await fetch('../docs/index.html')).text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const script = document.createElement('script');
+  script.textContent = doc.getElementById('engine').textContent + ';window.ToSpec = ToSpec;';
+  document.body.append(script);
+  const T = window.ToSpec;
+
+  doc.querySelectorAll('script,style').forEach(n => n.remove());
+  check('No leaked meta or title text in the page body', !/meta-viewport|title:\s*PHOTO SPEC|PENDING/.test(doc.body.textContent));
+
+  const specs = [
+    ['IBPS signature', 140, 60, 200, 10, 20], ['IBPS photo', 200, 230, 200, 20, 50],
+    ['IBPS thumb', 240, 240, 200, 20, 50], ['IBPS declaration', 800, 400, 200, 50, 100],
+    ['RRB signature', 413, 236, 300, 30, 49], ['UPSC signature', 450, 400, 300, 20, 100]
+  ];
+  for(const [name, w, h, dpi, min, max] of specs){
+    for(const kind of ['white', 'near-white', 'noise']){
+      const r = await T.encode(makeCanvas(w, h, kind), { dpi, minKb:min, maxKb:max });
+      if(!r.ok){ check(`${name} (${kind}) in range`, false, `${r.kb.toFixed(1)} KB`); continue; }
+      const p = await pixels(r.bytes);
+      const b = r.bytes;
+      const dpiOk = b[13] === 1 && (b[14]<<8|b[15]) === dpi && (b[16]<<8|b[17]) === dpi;
+      const size = (await r.blob.arrayBuffer()).byteLength;
+      check(`${name} (${kind}): ${w}×${h}, ${min}–${max} KB, ${dpi} DPI`,
+        p.w === w && p.h === h && dpiOk && size >= min*1024 && size <= max*1024 && size <= max*1000,
+        `${(size/1024).toFixed(2)} KB, quality ${r.quality}, ${r.padded ? 'padded' : 'not padded'}`);
+    }
+  }
+
+  const base = T.withDpi(await new Promise(res => makeCanvas(140, 60, 'near-white').toBlob(async x => res(new Uint8Array(await x.arrayBuffer())), 'image/jpeg', 1)), 200);
+  const ref = await pixels(base);
+  for(const extra of [1, 4, 5, 65536, 65537, 65538, 65540, 65541, 131074, 131077, 200000]){
+    const out = T.padTo(base, base.length + extra);
+    const p = await pixels(out);
+    check(`Padding by ${extra} bytes keeps every pixel`, out.length === base.length + Math.max(4, extra) && p.w === 140 && p.h === 60 && same(p.data, ref.data), `${out.length - base.length} bytes added`);
+  }
+  const noApp0 = new Uint8Array(base.length - 18);
+  noApp0.set(base.subarray(0, 2)); noApp0.set(base.subarray(20), 2);
+  const fixed = T.withDpi(noApp0, 200);
+  check('DPI header is added when the JPEG has none', fixed.length === base.length && (fixed[14]<<8|fixed[15]) === 200 && same((await pixels(fixed)).data, ref.data));
+
+  const big = await T.encode(makeCanvas(1600, 1600, 'noise'), { dpi:200, minKb:10, maxKb:20 });
+  check('Impossible size is reported, not downloaded', !big.ok && big.reason === 'too_big' && !big.blob && big.suggest.w < 1600, big.suggest && `suggests ${big.suggest.w}×${big.suggest.h}`);
+  check('HEIC is recognised by name, type and content',
+    T.isHeic({ name:'IMG_1.HEIC', type:'' }) && T.isHeic({ name:'a', type:'image/heif' }) &&
+    T.isHeic({ name:'a.jpg', type:'image/jpeg' }, new Uint8Array([0,0,0,24,...[...'ftypheic'].map(c => c.charCodeAt(0))])) && !T.isHeic({ name:'a.jpg', type:'image/jpeg' }, base));
+
+  const bad = results.filter(r => !r.ok).length;
+  document.getElementById('summary').textContent = bad ? `${bad} of ${results.length} failed` : `All ${results.length} checks passed`;
+  window.testResults = results;
+}
+run().catch(e => { document.getElementById('summary').textContent = 'Could not run: ' + e.message; window.testResults = [{ name:'run', ok:false, detail:e.message }]; });
+</script>
+</body>
+</html>
