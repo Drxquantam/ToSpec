@@ -7,6 +7,15 @@
 <meta name="description" content="Free tool to resize photos, signatures, thumb impressions and declarations to the pixel, KB and DPI rules of IBPS, SSC, UPSC and RRB forms. Files never leave your device.">
 <link rel="canonical" href="https://drxquantam.github.io/ToSpec/">
 <meta name="theme-color" content="#0f2338">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:title" content="ToSpec: exam photo and signature, resized to the exact spec">
+<meta property="og:description" content="Free. Sizes photos, signatures, thumb impressions and declarations for IBPS, SSC, UPSC and RRB forms. Files stay on your device.">
+<meta property="og:url" content="https://drxquantam.github.io/ToSpec/">
+<meta property="og:image" content="https://drxquantam.github.io/ToSpec/icons/icon-512.png">
+<meta property="og:type" content="website">
 <style>
 :root{
   --navy:#0f2338; --grid:rgba(139,178,214,.13);
@@ -1207,6 +1216,26 @@ async function start(){
   } catch(_){ choose(CUSTOM); note('presetFail'); }
 }
 start();
+
+let installEvent = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $('installBtn').hidden = false; });
+addEventListener('appinstalled', () => { installEvent = null; $('installBtn').hidden = true; });
+$('installBtn').onclick = async () => {
+  if(!installEvent) return;
+  installEvent.prompt();
+  await installEvent.userChoice.catch(() => {});
+  installEvent = null; $('installBtn').hidden = true;
+};
+if('serviceWorker' in navigator && window.isSecureContext){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+if(GOATCOUNTER_CODE !== 'GOATCOUNTER' + '_CODE'){
+  window.goatcounter = { no_onload:true };
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+  document.head.append(s);
+}
 })();
 </script>
 </body>

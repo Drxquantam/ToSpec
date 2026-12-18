@@ -33,6 +33,26 @@ ToSpec does it in one step. Pick your exam preset (taken from the official notif
 - Optional CDN scripts, both loaded with SRI hashes and only when needed:
   JSZip 3.10.2 (IBPS set ZIP) and heic2any 0.0.4 (iPhone photos).
 
+### Offline, pages and analytics
+
+- `docs/sw.js` caches the app, presets, icons, the exam pages and JSZip, so
+  the tool works with no internet after the first visit. The HEIC converter
+  (1.3 MB) is cached the first time someone uses it. Bump `VERSION` in
+  `sw.js` whenever you change cached files. Service workers need HTTPS or
+  `localhost`, so offline mode does not work over a plain `http://` LAN
+  address.
+- Exam pages (`docs/<slug>/index.html`), `sitemap.xml` and `robots.txt` are
+  generated from `presets.json` by `node tools/make-pages.mjs`. Run it after
+  editing presets and commit the output. Nothing needs it at runtime.
+- GitHub Pages serves this site under `/ToSpec/`, and crawlers only read
+  `robots.txt` at a domain root, so submit `sitemap.xml` in Google Search
+  Console instead (or move to a custom domain).
+- Analytics: set `GOATCOUNTER_CODE` near the top of the app script in
+  `docs/index.html` to your GoatCounter site code. Until then nothing is
+  loaded. Only download events are sent (`export-ibps-sign`, `check-pass`,
+  `check-fail`, `zip-ibps-set` and so on). Page views are switched off with
+  `no_onload`, GoatCounter sets no cookies, and no image data is ever sent.
+
 ### Tests
 
 Serve the repo root and open the test page:
