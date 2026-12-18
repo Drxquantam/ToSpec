@@ -99,6 +99,17 @@ async function run(){
     T.isHeic({ name:'IMG_1.HEIC', type:'' }) && T.isHeic({ name:'a', type:'image/heif' }) &&
     T.isHeic({ name:'a.jpg', type:'image/jpeg' }, new Uint8Array([0,0,0,24,...[...'ftypheic'].map(c => c.charCodeAt(0))])) && !T.isHeic({ name:'a.jpg', type:'image/jpeg' }, base));
 
+  const { presets } = await (await fetch('../docs/presets.json')).json();
+  for(const s of presets){
+    const keys = ['id','exam','document','w','h','dpi','minKb','maxKb','format','cmW','cmH','rules','explain_en','explain_hi','source_url','source_title','verified','notes'];
+    check(`Preset ${s.id} is complete and dated`, keys.every(k => k in s) && s.source_url.startsWith('https://') && (s.verified ? /^\d{4}-\d\d-\d\d$/.test(s.verified_on) && /\.pdf/.test(s.source_url) : s.verified_on === null) && s.rules.length === s.rules_hi.length && s.rejections_en.length === s.rejections_hi.length);
+    const r = await T.encode(makeCanvas(s.w, s.h, 'near-white'), s);
+    check(`Checker passes our own ${s.id} file`, r.ok && Object.values(T.checkFile(r.bytes, s).rows).every(x => x.ok));
+  }
+  const ibps = presets.find(s => s.id === 'ibps_sign');
+  const small = T.checkFile(base, ibps).rows;
+  check('Checker fails a file that is under the minimum KB', !small.kb.ok && small.px.ok && small.dpi.ok && small.format.ok);
+
   const bad = results.filter(r => !r.ok).length;
   document.getElementById('summary').textContent = bad ? `${bad} of ${results.length} failed` : `All ${results.length} checks passed`;
   window.testResults = results;

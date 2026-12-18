@@ -2,412 +2,289 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PHOTO SPEC — Exam Photo Formatter</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ToSpec: exam photo and signature, resized to the exact spec</title>
+<meta name="description" content="Free tool to resize photos, signatures, thumb impressions and declarations to the pixel, KB and DPI rules of IBPS, SSC, UPSC and RRB forms. Files never leave your device.">
+<link rel="canonical" href="https://drxquantam.github.io/ToSpec/">
+<meta name="theme-color" content="#0f2338">
 <style>
-  :root{
-    --bg: #0F2338;
-    --bg-panel: #15304A;
-    --bg-field: #0F2338;
-    --line: #2E5478;
-    --line-soft: rgba(139,178,214,0.16);
-    --text: #E7EEF5;
-    --text-dim: #8FA8C2;
-    --cyan: #6BE0D6;
-    --green: #7FD8A8;
-    --red: #FF6B5B;
-    --amber: #E8B75E;
-    --radius: 3px;
-  }
-  *{ box-sizing: border-box; }
-  html,body{ margin:0; padding:0; }
-  body{
-    background:
-      linear-gradient(var(--line-soft) 1px, transparent 1px) 0 0 / 28px 28px,
-      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px) 0 0 / 28px 28px,
-      var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    min-height: 100vh;
-    padding: 28px 20px 60px;
-  }
-  .wrap{ max-width: 1180px; margin: 0 auto; }
+:root{
+  --navy:#0f2338; --grid:rgba(139,178,214,.13);
+  --page:#eef2f6; --card:#fff; --ink:#14202e; --soft:#4b5b6c; --line:#d3dce5; --tint:#e9f1fb;
+  --accent:#0b57a4; --accent-ink:#083f78;
+  --ok:#0a6b3d; --ok-bg:#e6f5ec; --bad:#a3231a; --bad-bg:#fdecea; --warn:#7a4b00; --warn-bg:#fff4dc;
+  --r:16px; --r-s:10px;
+}
+*{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{ margin:0; background:var(--page); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Nirmala UI",sans-serif; padding-bottom:112px; }
+button,input,select{ font:inherit; color:inherit; }
+button{ cursor:pointer; }
+a{ color:var(--accent); }
+h1,h2,h3,p,ul{ margin:0; }
+:focus-visible{ outline:3px solid #f0a81c; outline-offset:2px; }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
-  .titleblock{
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--bg-panel);
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: stretch;
-    margin-bottom: 22px;
-    overflow: hidden;
-  }
-  .titleblock-main{ padding: 18px 22px; }
-  .titleblock-main h1{
-    font-family:'JetBrains Mono', monospace;
-    font-weight:700;
-    font-size: 22px;
-    letter-spacing: 0.06em;
-    margin: 0 0 4px;
-    color: var(--text);
-  }
-  .titleblock-main p{
-    margin:0; font-size: 13px; color: var(--text-dim); max-width: 520px; line-height:1.5;
-  }
-  .titleblock-fields{
-    display:grid; grid-template-columns: repeat(4, minmax(84px,1fr));
-    border-left: 1px solid var(--line);
-  }
-  .tb-field{
-    padding: 10px 14px;
-    border-left: 1px solid var(--line);
-    display:flex; flex-direction:column; justify-content:center; gap:3px;
-  }
-  .tb-field:first-child{ border-left:none; }
-  .tb-field .k{ font-size:9px; letter-spacing:0.12em; color:var(--text-dim); text-transform:uppercase; font-family:'JetBrains Mono',monospace;}
-  .tb-field .v{ font-size:14px; font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--cyan); }
+.top{ background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px,var(--navy); color:#fff; padding:14px 16px 26px; }
+.top-in{ max-width:1048px; margin:0 auto; } .wrap{ max-width:1080px; margin:0 auto; }
+.bar{ display:flex; align-items:center; gap:8px; }
+.brand{ font-weight:700; font-size:20px; margin-right:auto; color:#fff; text-decoration:none; }
+.ghost{ min-height:44px; padding:0 14px; border-radius:999px; border:1px solid rgba(255,255,255,.45); background:transparent; color:#fff; font-weight:600; display:inline-flex; align-items:center; text-decoration:none; }
+.ghost:hover{ background:rgba(255,255,255,.12); }
+.top :focus-visible{ outline-color:#ffd166; }
+.top h1{ font-size:clamp(25px,5.4vw,38px); line-height:1.18; margin:20px 0 8px; max-width:20ch; text-wrap:balance; }
+.top p{ color:#cbd9e6; max-width:58ch; }
 
-  .grid{
-    display:grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 20px;
-    align-items:start;
-  }
-  @media (max-width: 880px){
-    .grid{ grid-template-columns: 1fr; }
-    .titleblock{ grid-template-columns: 1fr; }
-    .titleblock-fields{ border-left:none; border-top:1px solid var(--line); grid-template-columns: repeat(4,1fr); }
-  }
+.wrap{ padding:0 16px; }
+.modes{ display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:var(--card); border-radius:var(--r); padding:5px; margin-top:-18px; box-shadow:0 2px 10px rgba(15,35,56,.12); }
+.modes button{ min-height:48px; border:0; border-radius:12px; background:transparent; font-weight:600; line-height:1.25; padding:6px; }
+.modes button[aria-pressed=true]{ background:var(--accent); color:#fff; }
 
-  .panel{
-    background: var(--bg-panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 18px;
-  }
-  .panel + .panel{ margin-top: 20px; }
-  .panel h2{
-    font-family:'JetBrains Mono',monospace;
-    font-size: 11px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color: var(--text-dim);
-    margin: 0 0 14px;
-    display:flex; align-items:center; gap:8px;
-  }
-  .panel h2::after{
-    content:''; flex:1; height:1px; background: var(--line);
-  }
+.steps{ display:flex; list-style:none; padding:0; margin:18px 0 16px; gap:6px; }
+.steps li{ flex:1; border-top:4px solid var(--line); padding-top:7px; color:var(--soft); font-size:14px; font-weight:600; line-height:1.3; }
+.steps li.done{ border-color:var(--accent); }
+.steps li.now{ border-color:var(--accent); color:var(--accent-ink); }
+.steps li.now span{ background:var(--accent); color:#fff; }
+.steps span{ display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--line); margin-right:5px; font-size:13px; color:var(--ink); }
 
-  .dropzone{
-    border: 1.5px dashed var(--line);
-    border-radius: var(--radius);
-    padding: 50px 20px;
-    text-align:center;
-    cursor:pointer;
-    transition: border-color .15s, background .15s;
-  }
-  .dropzone:hover, .dropzone.drag{ border-color: var(--cyan); background: rgba(107,224,214,0.05); }
-  .dropzone svg{ margin-bottom:12px; opacity:0.7; }
-  .dropzone .t1{ font-size:14px; font-weight:600; margin-bottom:4px; }
-  .dropzone .t2{ font-size:12px; color:var(--text-dim); }
+.cols{ display:grid; gap:16px; align-items:start; margin-top:16px; }
+.cols > div{ display:grid; gap:16px; min-width:0; }
+@media(min-width:900px){ .cols{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; } }
+.card{ background:var(--card); border-radius:var(--r); padding:18px; border:1px solid var(--line); min-width:0; }
+.card h2{ font-size:20px; line-height:1.3; margin-bottom:12px; }
+.card h3{ font-size:16px; margin:16px 0 6px; }
 
-  .frame-outer{
-    position:relative;
-    display:flex; align-items:center; justify-content:center;
-    padding: 34px 34px 46px;
-  }
-  .frame-box{
-    position:relative;
-    overflow:hidden;
-    border: 1px solid var(--cyan);
-    background:#081522;
-    touch-action:none;
-    cursor: grab;
-  }
-  .frame-box:active{ cursor:grabbing; }
-  .frame-box canvas{ display:block; width:100%; height:100%; }
+.chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{ min-height:44px; padding:0 16px; border-radius:999px; border:1.5px solid var(--line); background:#fff; font-weight:600; }
+.chip[aria-pressed=true]{ border-color:var(--accent); background:var(--accent); color:#fff; }
+.docs{ display:grid; gap:8px; margin-top:12px; }
+.doc{ display:flex; justify-content:space-between; align-items:center; gap:4px 12px; min-height:52px; padding:8px 14px; border:1.5px solid var(--line); border-radius:12px; background:#fff; text-align:left; flex-wrap:wrap; }
+.doc b{ font-weight:600; }
+.doc small{ font-size:14px; color:var(--soft); font-variant-numeric:tabular-nums; }
+.doc[aria-pressed=true]{ border-color:var(--accent); background:var(--tint); box-shadow:inset 0 0 0 1px var(--accent); }
 
-  .reg{ position:absolute; width:16px; height:16px; pointer-events:none; }
-  .reg::before,.reg::after{ content:''; position:absolute; background:var(--cyan); }
-  .reg::before{ width:16px; height:1px; top:7px; left:0; }
-  .reg::after{ width:1px; height:16px; left:7px; top:0; }
-  .reg.tl{ top:-8px; left:-8px; } .reg.tr{ top:-8px; right:-8px; }
-  .reg.bl{ bottom:-8px; left:-8px; } .reg.br{ bottom:-8px; right:-8px; }
+.badge:first-child{ margin-top:0; } #chooser:not([hidden]) + #info .badge{ margin-top:14px; }
+.badge{ border-radius:var(--r-s); padding:10px 12px; font-size:15px; background:var(--ok-bg); color:var(--ok); }
+.badge.warn{ background:var(--warn-bg); color:var(--warn); }
+.badge a{ color:inherit; font-weight:600; }
+.ask{ margin-top:16px; }
+.ask h3{ margin-top:0; font-size:17px; }
+details{ border-top:1px solid var(--line); margin-top:14px; }
+details + details{ margin-top:0; }
+summary{ min-height:48px; display:flex; align-items:center; font-weight:600; cursor:pointer; list-style:none; gap:8px; }
+summary::-webkit-details-marker{ display:none; }
+summary::after{ content:''; width:9px; height:9px; border:solid var(--accent); border-width:0 2.5px 2.5px 0; transform:rotate(45deg); margin:-4px 4px 0 auto; transition:transform .2s; flex:none; }
+details[open] > summary::after{ transform:rotate(225deg); margin-top:4px; }
+details ul{ padding-left:20px; margin-bottom:14px; }
+details li{ margin:5px 0; }
+details p{ margin-bottom:12px; }
+.small{ font-size:15px; color:var(--soft); }
+dl{ margin:0 0 14px; } dt{ font-weight:700; } dd{ margin:0 0 8px; }
 
-  .dim{ position:absolute; font-family:'JetBrains Mono',monospace; font-size:10px; color: var(--cyan); letter-spacing:0.02em; white-space:nowrap;}
-  .dim-top{ top:-26px; left:0; right:0; text-align:center; }
-  .dim-top .bar{ position:absolute; top:16px; left:0; right:0; height:1px; background:var(--line); }
-  .dim-top .bar::before,.dim-top .bar::after{ content:''; position:absolute; top:-3px; width:1px; height:7px; background:var(--line); }
-  .dim-top .bar::before{ left:0; } .dim-top .bar::after{ right:0; }
-  .dim-left{ top:0; bottom:0; left:-8px; writing-mode: vertical-rl; transform: rotate(180deg); display:flex; align-items:center; justify-content:center; }
+.drop{ display:grid; justify-items:center; gap:4px; text-align:center; border:2px dashed #8fa8c2; border-radius:14px; padding:30px 16px; background:#f8fafc; cursor:pointer; }
+.drop:hover,.drop.drag{ border-color:var(--accent); background:var(--tint); }
+.drop svg{ color:var(--accent); }
+.drop b{ font-size:18px; }
+input[type=file]:focus-visible + .drop,input[type=file]:focus-visible + .slot{ outline:3px solid #f0a81c; outline-offset:2px; }
+.seg{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+.slots{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.slot{ display:grid; place-items:center; min-height:96px; border:2px dashed #8fa8c2; border-radius:12px; cursor:pointer; font-weight:600; background:#f8fafc center/contain no-repeat; text-align:center; padding:6px; }
+.slot.full{ border-style:solid; border-color:var(--accent); align-items:end; font-size:14px; background-color:#fff; }
+.slot.full span{ background:var(--card); padding:0 6px; border-radius:6px; }
 
-  .stamp{
-    position:absolute; bottom:8px; right:8px;
-    border:2px solid var(--green); color:var(--green);
-    border-radius: 4px; padding: 4px 10px;
-    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:11px;
-    letter-spacing:0.08em;
-    transform: rotate(-6deg);
-    background: rgba(15,35,56,0.75);
-    opacity:0; transition: opacity .2s;
-    pointer-events:none;
-  }
-  .stamp.show{ opacity:1; }
-  .stamp.bad{ border-color:var(--red); color:var(--red); }
+.note{ border-radius:var(--r-s); padding:12px 14px; background:var(--bad-bg); color:var(--bad); margin-top:12px; }
+.note.info{ background:var(--tint); color:var(--accent-ink); }
+.note button{ margin-top:8px; }
 
-  .zoom-row{ display:flex; align-items:center; gap:10px; margin-top:14px; }
-  .zoom-row label{ font-size:11px; color:var(--text-dim); font-family:'JetBrains Mono',monospace; }
-  input[type=range]{ flex:1; accent-color: var(--cyan); }
-  .hint{ font-size:11px; color:var(--text-dim); margin-top:8px; text-align:center; }
+.stage{ position:relative; display:grid; place-items:center; padding:30px 12px 12px 34px; background:#f1f5f9; border-radius:12px; }
+.frame{ position:relative; background:#fff; box-shadow:0 0 0 1px #8fa8c2,0 4px 18px rgba(15,35,56,.15); touch-action:pan-y; cursor:grab; overflow:hidden; }
+.frame.move{ touch-action:none; } .frame:active{ cursor:grabbing; } .frame.fixed{ cursor:default; }
+.frame canvas{ display:block; width:100%; height:100%; }
+.dim{ position:absolute; font-size:14px; font-weight:600; color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+.dim.t{ top:4px; left:34px; right:12px; text-align:center; } .dim.l{ left:8px; top:30px; bottom:12px; writing-mode:vertical-rl; transform:rotate(180deg); text-align:center; }
+.tools{ display:grid; gap:4px; margin-top:12px; }
+.row{ display:flex; align-items:center; gap:12px; min-height:48px; }
+.row label{ flex:1; font-weight:600; } .row label small{ display:block; font-weight:400; color:var(--soft); font-size:14px; line-height:1.4; }
+.row input[type=checkbox]{ appearance:none; width:52px; height:30px; border-radius:99px; background:#8b9aab; position:relative; flex:none; margin:7px 0; cursor:pointer; transition:background .2s; }
+.row input[type=checkbox]::after{ content:''; position:absolute; width:24px; height:24px; border-radius:50%; background:#fff; left:3px; top:3px; transition:transform .2s; }
+.row input[type=checkbox]:checked{ background:var(--accent); } .row input[type=checkbox]:checked::after{ transform:translateX(22px); }
+.row input[type=range]{ flex:2; accent-color:var(--accent); min-height:44px; min-width:0; }
+.btn{ min-height:48px; padding:10px 20px; border-radius:12px; border:1.5px solid var(--accent); background:var(--accent); color:#fff; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; text-align:center; }
+.btn:hover{ background:var(--accent-ink); } .btn:disabled{ background:#d5dde5; border-color:#d5dde5; color:#55636f; cursor:not-allowed; }
+.btn.alt{ background:#fff; color:var(--accent); } .btn.alt:hover{ background:var(--tint); }
+.btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+.field label{ display:block; font-size:15px; font-weight:600; margin-bottom:4px; }
+.field input,.text{ width:100%; min-height:48px; border:1.5px solid #8b9aab; border-radius:10px; padding:0 12px; background:#fff; }
 
-  .field-row{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px; }
-  .field{ display:flex; flex-direction:column; gap:5px; }
-  .field label{ font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-dim); font-family:'JetBrains Mono',monospace; }
-  .field input, .field select{
-    background: var(--bg-field);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    color: var(--text);
-    font-family:'JetBrains Mono',monospace;
-    font-size: 14px;
-    padding: 9px 10px;
-    outline:none;
-    width:100%;
-  }
-  .field input:focus, .field select:focus{ border-color: var(--cyan); }
-  .unit{ font-size:11px; color:var(--text-dim); margin-left:2px; font-family:'JetBrains Mono',monospace;}
+.work{ position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:0; transition:opacity .25s; border-radius:12px; }
+.work.on{ opacity:1; }
+.work .scan{ position:absolute; left:0; right:0; top:0; height:100%; transform:translateY(-100%); background:linear-gradient(transparent 60%,rgba(11,87,164,.28)); border-bottom:3px solid var(--accent); }
+.work.on .scan{ animation:scan .7s ease-in-out infinite alternate; }
+.work p{ position:absolute; left:50%; bottom:14px; transform:translateX(-50%); background:var(--navy); color:#fff; padding:8px 14px; border-radius:99px; font-weight:600; white-space:nowrap; display:flex; gap:9px; align-items:center; font-size:15px; }
+.ring{ width:18px; height:18px; border-radius:50%; border:3px solid rgba(255,255,255,.3); border-top-color:#fff; animation:spin .8s linear infinite; }
+@keyframes scan{ from{ transform:translateY(-100%); } to{ transform:translateY(0); } }
+@keyframes spin{ to{ transform:rotate(1turn); } }
 
-  .lock-row{ display:flex; align-items:center; gap:8px; margin: 2px 0 16px; font-size:12px; color:var(--text-dim); }
-  .lock-row input{ accent-color: var(--cyan); }
+.done-card{ border:2px solid var(--ok); }
+.done-head{ display:flex; gap:14px; align-items:center; }
+.done-head h2{ margin:0; } .done-head p{ font-weight:600; font-variant-numeric:tabular-nums; }
+.tick{ width:52px; height:52px; flex:none; } .tick circle{ fill:var(--ok); } .tick path{ fill:none; stroke:#fff; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:40; }
+.play .tick{ animation:pop .45s cubic-bezier(.2,1.5,.5,1) both; } .play .tick path{ animation:tick .35s .2s ease-out both; }
+.play .facts li{ animation:rise .3s both; } .play .facts li:nth-child(1){ animation-delay:.15s; } .play .facts li:nth-child(2){ animation-delay:.27s; } .play .facts li:nth-child(3){ animation-delay:.39s; } .play .facts li:nth-child(4){ animation-delay:.51s; }
+@keyframes pop{ from{ transform:scale(.4); opacity:0; } } @keyframes tick{ from{ stroke-dashoffset:40; } to{ stroke-dashoffset:0; } } @keyframes rise{ from{ transform:translateY(8px); opacity:0; } }
+.facts{ list-style:none; padding:0; margin:12px 0 0; } .facts li{ padding:5px 0 5px 28px; position:relative; } .facts li::before{ content:'✓'; position:absolute; left:4px; color:var(--ok); font-weight:700; }
 
-  select{ appearance:none; -webkit-appearance:none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%238FA8C2'/></svg>"); background-repeat:no-repeat; background-position: right 10px center; padding-right: 26px; }
+.checks{ list-style:none; padding:0; margin:14px 0 0; }
+.checks li{ display:grid; grid-template-columns:32px 1fr; padding:11px 0; border-top:1px solid var(--line); }
+.checks small{ display:block; color:var(--soft); font-size:15px; }
+.verdict{ font-size:18px; font-weight:700; border-radius:var(--r-s); padding:12px 14px; margin-top:14px; }
+.verdict.ok{ background:var(--ok-bg); color:var(--ok); } .verdict.bad{ background:var(--bad-bg); color:var(--bad); }
 
-  .preset-note{
-    font-size:11px; color:var(--text-dim); line-height:1.5; margin: -4px 0 12px;
-    padding-left:10px; border-left:2px solid var(--line);
-  }
-  .preset-note a{ color:var(--cyan); }
-  .disclaimer{
-    font-size:11px; color:var(--amber); background: rgba(232,183,94,0.08);
-    border:1px solid rgba(232,183,94,0.35); border-radius:var(--radius);
-    padding:9px 11px; line-height:1.5; margin-bottom:16px;
-  }
+.set{ list-style:none; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:4px; }
+.set button{ width:100%; min-height:88px; border:1.5px solid var(--line); border-radius:12px; background:#fff; font-size:14px; font-weight:600; line-height:1.25; padding:6px 4px; display:grid; justify-items:center; align-content:center; gap:6px; overflow-wrap:anywhere; }
+.set button[aria-current=step]{ border-color:var(--accent); background:var(--tint); box-shadow:inset 0 0 0 1px var(--accent); }
+.set img,.set i{ height:34px; max-width:100%; object-fit:contain; font-style:normal; display:grid; place-items:center; font-size:20px; color:var(--soft); }
+.set .ok{ color:var(--ok); }
 
-  .notice{
-    font-size:13px; line-height:1.5; color:var(--text); background:rgba(255,107,91,0.12);
-    border:1px solid var(--red); border-radius:var(--radius); padding:11px 13px; margin-top:12px;
-  }
+.dock{ position:fixed; left:0; right:0; bottom:0; background:rgba(255,255,255,.97); border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); z-index:5; box-shadow:0 -4px 16px rgba(15,35,56,.08); }
+.dock-in{ max-width:1048px; margin:0 auto; display:flex; align-items:center; gap:12px; }
+.dock p{ flex:1; font-size:15px; line-height:1.35; min-width:0; font-variant-numeric:tabular-nums; }
+.dock .btn{ min-width:150px; }
+footer{ margin:24px 0 8px; font-size:15px; color:var(--soft); display:grid; gap:10px; }
+footer strong{ color:var(--ink); }
+footer nav{ display:flex; flex-wrap:wrap; gap:0 16px; } footer nav a{ min-height:44px; display:inline-flex; align-items:center; }
 
-  .btn{
-    width:100%; padding:13px 16px; border-radius:var(--radius); border:1px solid var(--cyan);
-    background: var(--cyan); color:#0B1E30; font-family:'JetBrains Mono',monospace;
-    font-weight:700; font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
-    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
-    transition: opacity .15s, transform .1s;
-  }
-  .btn:hover{ opacity:0.9; }
-  .btn:active{ transform: scale(0.99); }
-  .btn:disabled{ opacity:0.4; cursor:not-allowed; }
-  .btn.secondary{ background:transparent; color:var(--cyan); }
-
-  .check-row{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 10px 0; border-top: 1px solid var(--line-soft);
-    font-size: 12.5px;
-  }
-  .check-row:first-of-type{ border-top:none; }
-  .check-row .lbl{ color: var(--text-dim); }
-  .check-row .val{ font-family:'JetBrains Mono',monospace; display:flex; align-items:center; gap:6px; }
-  .dot{ width:8px; height:8px; border-radius:50%; background: var(--line); flex:none; }
-  .dot.ok{ background: var(--green); box-shadow:0 0 6px var(--green); }
-  .dot.bad{ background: var(--red); box-shadow:0 0 6px var(--red); }
-
-  .footnote{
-    text-align:center; font-size:11px; color:var(--text-dim); margin-top:26px; line-height:1.6;
-  }
-  .footnote strong{ color: var(--text); }
-
-  a.dl-link{ color:var(--cyan); text-decoration:none; border-bottom:1px dotted var(--cyan); }
+@media(max-width:560px){
+  .set{ grid-template-columns:1fr 1fr; }
+  .top h1{ margin-top:14px; }
+  .steps li{ font-size:13px; } .steps span{ display:grid; margin-bottom:3px; }
+  .card{ padding:16px 14px; }
+  .modes button{ font-size:15px; }
+}
+@media(prefers-reduced-motion:reduce){
+  *{ transition:none !important; scroll-behavior:auto !important; }
+  .work .scan{ display:none; }
+  .play .tick,.play .tick path,.play .facts li{ animation:none !important; }
+}
+.file{ overflow-wrap:anywhere; margin-top:8px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <div class="titleblock">
-    <div class="titleblock-main">
-      <h1>PHOTO SPEC</h1>
-      <p>Format a photo or signature to an exact pixel size, DPI, physical size and file-size range — everything happens in your browser, nothing is uploaded anywhere.</p>
+<header class="top">
+  <div class="top-in">
+    <div class="bar">
+      <a class="brand" href="./">ToSpec</a>
+      <button class="ghost" id="installBtn" type="button" data-i18n="install" hidden></button>
+      <button class="ghost" id="langBtn" type="button"></button>
     </div>
-    <div class="titleblock-fields">
-      <div class="tb-field"><span class="k">Size</span><span class="v" id="tbSize"></span></div>
-      <div class="tb-field"><span class="k">DPI</span><span class="v" id="tbDpi"></span></div>
-      <div class="tb-field"><span class="k">Physical</span><span class="v" id="tbCm"></span></div>
-      <div class="tb-field"><span class="k">Target KB</span><span class="v" id="tbKb"></span></div>
-    </div>
+    <h1 data-i18n="h1"></h1>
+    <p data-i18n="sub"></p>
   </div>
-
-  <div class="grid">
+</header>
+<main class="wrap">
+  <div class="modes" role="group" data-i18n-label="modes">
+    <button type="button" data-mode="make" data-i18n="modeMake"></button>
+    <button type="button" data-mode="check" data-i18n="modeCheck"></button>
+    <button type="button" data-mode="set" data-i18n="modeSet"></button>
+  </div>
+  <ol class="steps" id="steps">
+    <li><span>1</span><b data-i18n="s1"></b></li>
+    <li><span>2</span><b data-i18n="s2"></b></li>
+    <li><span>3</span><b data-i18n="s3"></b></li>
+    <li><span>4</span><b data-i18n="s4"></b></li>
+  </ol>
+  <p class="sr" id="live" role="status" aria-live="polite"></p>
+  <div class="cols">
     <div>
-      <div class="panel" id="uploadPanel">
-        <h2>01 · Source Image</h2>
-        <div class="dropzone" id="dropzone">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6BE0D6" stroke-width="1.6"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          <div class="t1">Drop a photo here, or click to browse</div>
-          <div class="t2">JPG or PNG · processed locally, never uploaded</div>
+      <section class="card" id="setCard" hidden>
+        <h2 data-i18n="setTitle"></h2>
+        <ol class="set" id="setList"></ol>
+        <div class="btns" id="setEnd" hidden>
+          <button class="btn" id="zipBtn" type="button" data-i18n="zip"></button>
+          <button class="btn alt" id="setReset" type="button" data-i18n="setReset"></button>
         </div>
-        <div class="notice" id="notice" role="alert" hidden></div>
-        <input type="file" id="fileInput" accept="image/*" style="display:none">
-      </div>
-
-      <div class="panel" id="previewPanel" style="display:none;">
-        <h2>02 · Frame &amp; Crop</h2>
-        <div class="frame-outer">
-          <div class="dim dim-top"><span id="dimTopLabel"></span><div class="bar"></div></div>
-          <div class="dim dim-left"><span id="dimLeftLabel"></span></div>
-          <div class="frame-box" id="frameBox">
-            <div class="reg tl"></div><div class="reg tr"></div><div class="reg bl"></div><div class="reg br"></div>
-            <canvas id="previewCanvas"></canvas>
-            <div class="stamp" id="stamp"></div>
-          </div>
+        <div class="note" id="setNote" role="alert" hidden></div>
+      </section>
+      <section class="card" id="chooseCard">
+        <div id="chooser">
+          <h2 data-i18n="choose"></h2>
+          <div class="chips" id="exams" role="group" data-i18n-label="exam"></div>
+          <div class="docs" id="docs" role="group" data-i18n-label="document"></div>
         </div>
-        <div class="lock-row" style="margin-top:14px;">
-          <input type="checkbox" id="fitMode">
-          <label for="fitMode">Fit without cropping (pads with white instead)</label>
-        </div>
-        <div class="zoom-row" id="zoomRow">
-          <label>ZOOM</label>
-          <input type="range" id="zoomSlider" min="100" max="300" value="100">
-        </div>
-        <div class="hint" id="frameHint">Drag the photo inside the frame to reposition it</div>
-      </div>
+        <div id="info"></div>
+        <details><summary data-i18n="glossary"></summary>
+          <dl>
+            <dt>px</dt><dd data-i18n="gPx"></dd>
+            <dt>cm</dt><dd data-i18n="gCm"></dd>
+            <dt>DPI</dt><dd data-i18n="gDpi"></dd>
+            <dt>KB</dt><dd data-i18n="gKb"></dd>
+          </dl>
+        </details>
+      </section>
     </div>
-
     <div>
-      <div class="panel">
-        <h2>03 · Target Spec</h2>
-
-        <div class="field" style="margin-bottom:10px;">
-          <label>Starting point</label>
-          <select id="presetSelect">
-            <option value="custom">Custom</option>
-            <optgroup label="IBPS / Bank PO, Clerk, SO, RRB — ibps.in">
-              <option value="ibps_photo">Photo — 200×230px, 20–50KB</option>
-              <option value="ibps_sign">Signature — 140×60px, 10–20KB</option>
-              <option value="ibps_thumb">Left thumb impression — 240×240px, 20–50KB</option>
-              <option value="ibps_decl">Handwritten declaration — 800×400px, 50–100KB</option>
-            </optgroup>
-            <optgroup label="SSC — CGL / CHSL / MTS / GD etc. — ssc.nic.in">
-              <option value="ssc_photo" selected>Photo — 3.5×4.5cm, 20–50KB</option>
-              <option value="ssc_sign">Signature — ~4×2cm, 10–20KB</option>
-            </optgroup>
-            <optgroup label="UPSC — CSE / NDA / CDS etc. — upsconline.nic.in">
-              <option value="upsc_photo">Photo — 20–200KB</option>
-              <option value="upsc_sign">Triple signature — 350–500px, 20–100KB</option>
-            </optgroup>
-          </select>
+      <section class="card" id="uploadCard">
+        <h2 id="uploadTitle"></h2>
+        <div class="seg" id="tripleSeg" role="group" data-i18n-label="tripleHow" hidden>
+          <button class="chip" type="button" data-triple="one" data-i18n="tripleOne"></button>
+          <button class="chip" type="button" data-triple="three" data-i18n="tripleThree"></button>
         </div>
-        <div class="preset-note" id="presetNote"></div>
-
-        <div class="disclaimer">
-          ⚠ The presets above are read directly from each body's official notification PDF (linked below), not from third-party blogs. But exam-to-exam sub-categories vary and specs change every cycle — always cross-check the exact numbers against your own notification before final submission.
+        <div id="oneUpload">
+          <input class="sr" type="file" id="file" accept="image/*,.heic,.heif">
+          <label class="drop" id="drop" for="file">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            <b id="dropTitle"></b><span class="small" data-i18n="dropHint"></span>
+          </label>
         </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label>Width <span class="unit">(px)</span></label>
-            <input type="number" id="widthPx" value="413" min="10">
+        <div class="slots" id="slots" hidden></div>
+        <div class="note" id="note" role="alert" hidden></div>
+        <div id="checkOut" hidden></div>
+      </section>
+      <section class="card done-card" id="done" tabindex="-1" hidden></section>
+      <section class="card" id="adjust" hidden>
+        <h2 data-i18n="adjust"></h2>
+        <div class="stage" id="stage">
+          <span class="dim t" id="dimW"></span><span class="dim l" id="dimH"></span>
+          <div class="frame" id="frame" tabindex="0" role="group" data-i18n-label="frameLabel"><canvas id="preview"></canvas></div>
+          <div class="work" id="work"><div class="scan"></div><p><span class="ring"></span><span id="workText"></span></p></div>
+        </div>
+        <p class="small" id="frameHint"></p>
+        <div class="tools">
+          <div class="row" id="cleanRow"><label for="clean"><span data-i18n="clean"></span><small data-i18n="cleanHint"></small></label><input type="checkbox" id="clean" role="switch"></div>
+          <div class="row"><label for="fit"><span data-i18n="fit"></span><small data-i18n="fitHint"></small></label><input type="checkbox" id="fit" role="switch"></div>
+          <div class="row"><label for="zoom" data-i18n="zoom"></label><input type="range" id="zoom" min="100" max="300" value="100"></div>
+          <div class="row"><button class="btn alt" id="rotate" type="button" data-i18n="rotate"></button></div>
+        </div>
+      </section>
+      <section class="card" id="sizes">
+        <details id="advanced" style="margin:0;border:0"><summary data-i18n="advanced"></summary>
+          <p class="small" data-i18n="advancedHint"></p>
+          <div class="grid2">
+            <div class="field"><label for="w" data-i18n="wPx"></label><input type="number" inputmode="numeric" id="w" min="10" max="5000"></div>
+            <div class="field"><label for="h" data-i18n="hPx"></label><input type="number" inputmode="numeric" id="h" min="10" max="5000"></div>
+            <div class="field"><label for="wcm" data-i18n="wCm"></label><input type="number" inputmode="decimal" id="wcm" step="0.01" min="0.1"></div>
+            <div class="field"><label for="hcm" data-i18n="hCm"></label><input type="number" inputmode="decimal" id="hcm" step="0.01" min="0.1"></div>
+            <div class="field"><label for="dpi">DPI</label><input type="number" inputmode="numeric" id="dpi" min="50" max="1200"></div>
+            <div></div>
+            <div class="field"><label for="minKb" data-i18n="minKb"></label><input type="number" inputmode="numeric" id="minKb" min="1"></div>
+            <div class="field"><label for="maxKb" data-i18n="maxKb"></label><input type="number" inputmode="numeric" id="maxKb" min="2"></div>
           </div>
-          <div class="field">
-            <label>Height <span class="unit">(px)</span></label>
-            <input type="number" id="heightPx" value="531" min="10">
-          </div>
-        </div>
-
-        <div class="lock-row">
-          <input type="checkbox" id="lockAspect" checked>
-          <label for="lockAspect">Lock aspect ratio when editing size</label>
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label>DPI
-            </label>
-            <input type="number" id="dpiInput" value="300" min="50">
-          </div>
-          <div class="field"></div>
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label>Width <span class="unit">(cm)</span></label>
-            <input type="number" id="widthCm" value="3.5" step="0.1" min="0.1">
-          </div>
-          <div class="field">
-            <label>Height <span class="unit">(cm)</span></label>
-            <input type="number" id="heightCm" value="4.5" step="0.1" min="0.1">
-          </div>
-        </div>
-        <div class="hint" style="text-align:left; margin:-4px 0 16px;">
-          cm is just px ÷ DPI shown for print reference — it won't always match a notification's separately-stated cm figure (different aspect ratio), and it isn't checked below. Pixel size + file size (KB) are what almost every portal actually validates.
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label>Min size <span class="unit">(KB)</span></label>
-            <input type="number" id="minKb" value="20" min="1">
-          </div>
-          <div class="field">
-            <label>Max size <span class="unit">(KB)</span></label>
-            <input type="number" id="maxKb" value="50" min="1">
-          </div>
-        </div>
-
-        <div class="check-row" id="estRow" style="display:none;">
-          <span class="lbl">Estimated output size</span>
-          <span class="val"><span id="estVal"></span><span class="dot" id="estDot"></span></span>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h2>04 · Compliance</h2>
-        <div class="check-row">
-          <span class="lbl">Pixel dimensions</span>
-          <span class="val"><span id="chkDimVal">Upload a photo to see this</span><span class="dot" id="chkDimDot"></span></span>
-        </div>
-        <div class="check-row">
-          <span class="lbl">DPI tag embedded</span>
-          <span class="val"><span id="chkDpiVal">Upload a photo to see this</span><span class="dot" id="chkDpiDot"></span></span>
-        </div>
-        <div class="check-row">
-          <span class="lbl">File size in range</span>
-          <span class="val"><span id="chkKbVal">Upload a photo to see this</span><span class="dot" id="chkKbDot"></span></span>
-        </div>
-      </div>
-
-      <div class="panel">
-        <button class="btn" id="generateBtn" disabled>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M12 16l-4-4M12 16l4-4"/><path d="M4 18v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          Generate &amp; Download
-        </button>
-      </div>
+          <div class="row"><label for="lock" data-i18n="lock"></label><input type="checkbox" id="lock" role="switch" checked></div>
+          <button class="btn alt" id="resetSpec" type="button" data-i18n="resetSpec" hidden></button>
+        </details>
+      </section>
     </div>
   </div>
-
-  <div class="footnote">
-    <strong>Nothing leaves your device.</strong> The photo is resized and compressed entirely in your browser using the Canvas API — no server, no upload, no storage.<br>
-    Physical size (cm) is derived from pixels ÷ DPI — it only matters for how the image would print, not for the file itself.
-    <br><br>
-    <strong>Preset sources</strong> — pulled directly from official notification PDFs, not resizer blogs:
-    IBPS &amp; SBI bank exams via <a class="dl-link" href="https://ibps.in" target="_blank" rel="noopener">ibps.in</a> recruitment notifications ·
-    SSC exams via <a class="dl-link" href="https://ssc.nic.in" target="_blank" rel="noopener">ssc.nic.in</a> ·
-    UPSC via <a class="dl-link" href="https://upsconline.nic.in/ngrp/assets/PDF/instruction-photo-signature-upload-upsc.pdf" target="_blank" rel="noopener">upsconline.nic.in</a> instructions PDF.
-    Specs change every notification cycle — treat presets as a fast starting point, not a substitute for reading your own notification.
-  </div>
-</div>
+  <footer>
+    <p><strong data-i18n="privacy"></strong></p>
+    <p data-i18n="disclaimer"></p>
+    <nav id="pages" data-i18n-label="guides"></nav>
+    <div><a class="btn alt" id="share" target="_blank" rel="noopener" data-i18n="share"></a></div>
+  </footer>
+</main>
+<div class="dock" id="dock"><div class="dock-in"><p id="dockText"></p><button class="btn" id="go" type="button" disabled></button></div></div>
 
 <script id="engine">
 const ToSpec = (function(){
@@ -485,9 +362,16 @@ const ToSpec = (function(){
       if(candidate.length <= lim.max){ bytes = candidate; quality = q; break; }
     }
     if(!bytes){
-      const scale = Math.sqrt(lim.max/smallest.length)*0.95;
-      return { ok:false, reason:'too_big', kb:smallest.length/1024, w, h, dpi,
-        suggest:{ w:Math.max(10, Math.floor(w*scale)), h:Math.max(10, Math.floor(h*scale)) } };
+      let sw = w, sh = h, size = smallest.length;
+      for(let i=0; i<12 && size > lim.max && sw > 12 && sh > 12; i++){
+        const k = Math.min(0.9, Math.sqrt(lim.max/size)*0.95);
+        sw = Math.max(10, Math.floor(sw*k)); sh = Math.max(10, Math.floor(sh*k));
+        const c = document.createElement('canvas');
+        c.width = sw; c.height = sh;
+        c.getContext('2d').drawImage(cnv, 0, 0, sw, sh);
+        size = (await canvasToBytes(c, QUALITIES[QUALITIES.length-1])).length*1.04;
+      }
+      return { ok:false, reason:'too_big', kb:smallest.length/1024, w, h, dpi, suggest:{ w:sw, h:sh } };
     }
     const padded = bytes.length < lim.min;
     if(padded){ onStage('pad'); bytes = padTo(bytes, lim.target); }
@@ -502,345 +386,827 @@ const ToSpec = (function(){
     return /^ftyp(heic|heix|hevc|hevx|heim|heis|mif1|msf1)$/.test(tag);
   }
 
-  return { QUALITIES, withDpi, padTo, byteLimits, encode, isHeic };
+  function readInfo(bytes){
+    const u16 = o => (bytes[o]<<8)|bytes[o+1];
+    const u32 = o => ((bytes[o]<<24)|(bytes[o+1]<<16)|(bytes[o+2]<<8)|bytes[o+3])>>>0;
+    const text = (o, n) => String.fromCharCode(...bytes.subarray(o, o+n));
+    const info = { format:'unknown', w:null, h:null, dpi:null };
+    if(bytes[0]===0xFF && bytes[1]===0xD8){
+      info.format = 'jpg';
+      let exifDpi = null, p = 2;
+      while(p + 4 <= bytes.length){
+        if(bytes[p] !== 0xFF){ p++; continue; }
+        const m = bytes[p+1];
+        if(m===0xFF){ p++; continue; }
+        if(m===0xD9 || m===0xDA) break;
+        if(m===0x01 || (m>=0xD0 && m<=0xD8)){ p += 2; continue; }
+        const len = u16(p+2), d = p+4;
+        if(m===0xE0 && text(d,4)==='JFIF' && bytes[d+7]){
+          const density = u16(d+8);
+          info.dpi = bytes[d+7]===2 ? Math.round(density*2.54) : density;
+        }
+        if(m===0xE1 && text(d,4)==='Exif') exifDpi = readExifDpi(bytes.subarray(d+6, p+2+len));
+        if(m>=0xC0 && m<=0xCF && m!==0xC4 && m!==0xC8 && m!==0xCC){ info.h = u16(d+1); info.w = u16(d+3); }
+        p += 2 + len;
+      }
+      if(!info.dpi || info.dpi < 2) info.dpi = exifDpi;
+    } else if(u32(0)===0x89504E47){
+      info.format = 'png'; info.w = u32(16); info.h = u32(20);
+      let p = 8;
+      while(p + 12 <= bytes.length){
+        const type = text(p+4, 4);
+        if(type==='pHYs' && bytes[p+16]===1) info.dpi = Math.round(u32(p+8)*0.0254);
+        if(type==='IDAT' || type==='IEND') break;
+        p += 12 + u32(p);
+      }
+    } else if(text(0,4)==='%PDF') info.format = 'pdf';
+    else if(text(0,4)==='RIFF' && text(8,4)==='WEBP') info.format = 'webp';
+    else if(text(0,3)==='GIF') info.format = 'gif';
+    else if(text(0,2)==='BM') info.format = 'bmp';
+    else if(isHeic({}, bytes.subarray(0,16))) info.format = 'heic';
+    return info;
+  }
+
+  function readExifDpi(t){
+    if(t.length < 8) return null;
+    const v = new DataView(t.buffer, t.byteOffset, t.byteLength);
+    const le = v.getUint16(0)===0x4949;
+    try{
+      const ifd = v.getUint32(4, le), n = v.getUint16(ifd, le);
+      let dpi = null, unit = 2;
+      for(let i=0; i<n; i++){
+        const o = ifd + 2 + i*12, tag = v.getUint16(o, le);
+        if(tag===0x011A){ const r = v.getUint32(o+8, le); dpi = v.getUint32(r, le)/v.getUint32(r+4, le); }
+        if(tag===0x0128) unit = v.getUint16(o+8, le);
+      }
+      return dpi && isFinite(dpi) ? Math.round(unit===3 ? dpi*2.54 : dpi) : null;
+    } catch(_){ return null; }
+  }
+
+  function checkFile(bytes, spec){
+    const i = readInfo(bytes), kb = bytes.length/1024, r = spec.px_check || { mode:'none' };
+    const known = i.w > 0 && i.h > 0;
+    const px = known && (
+      r.mode==='exact' ? i.w===r.w && i.h===r.h :
+      r.mode==='min' ? i.w>=r.w && i.h>=r.h :
+      r.mode==='range' ? Math.min(i.w,i.h)>=r.min && Math.max(i.w,i.h)<=r.max :
+      r.mode==='ratio' ? Math.abs((i.w/i.h)/(r.w/r.h) - 1) <= 0.1 : true);
+    return { info:i, kb, rows:{
+      format:{ ok:i.format==='jpg' }, px:{ ok:!!px },
+      kb:{ ok:kb>=spec.minKb && kb<=spec.maxKb },
+      dpi:{ ok:!spec.dpi_min || (i.dpi||0)>=spec.dpi_min }
+    } };
+  }
+
+  function newCanvas(w, h){
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
+    const x = c.getContext('2d', { willReadFrequently:true });
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    x.imageSmoothingQuality = 'high';
+    return [c, x];
+  }
+
+  function toCanvas(img, maxSide = 2600){
+    const iw = img.naturalWidth||img.width, ih = img.naturalHeight||img.height;
+    const s = Math.min(1, maxSide/Math.max(iw, ih));
+    const [c, x] = newCanvas(iw*s, ih*s);
+    x.drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  }
+
+  function rotate(src){
+    const [c, x] = newCanvas(src.height, src.width);
+    x.translate(c.width, 0); x.rotate(Math.PI/2);
+    x.drawImage(src, 0, 0);
+    return c;
+  }
+
+  function draw(src, w, h, view = {}){
+    const { fit = false, zoom = 1, offX = 0, offY = 0 } = view;
+    const base = fit ? Math.min(w/src.width, h/src.height) : Math.max(w/src.width, h/src.height);
+    const s = base*zoom, dw = src.width*s, dh = src.height*s;
+    let from = src;
+    while(from.width*0.5 > dw && from.width > 2 && from.height > 2){
+      const [half, hx] = newCanvas(from.width/2, from.height/2);
+      hx.drawImage(from, 0, 0, half.width, half.height);
+      from = half;
+    }
+    const [c, x] = newCanvas(w, h);
+    x.drawImage(from, (c.width-dw)/2 + offX*c.width, (c.height-dh)/2 + offY*c.height, dw, dh);
+    return c;
+  }
+
+  function cleanSignature(src){
+    const c = toCanvas(src, 1400), w = c.width, h = c.height, n = w*h;
+    const x = c.getContext('2d'), im = x.getImageData(0, 0, w, h), d = im.data;
+    const g = new Uint8Array(n);
+    for(let i=0, p=0; i<n; i++, p+=4) g[i] = (d[p]*77 + d[p+1]*150 + d[p+2]*29)>>8;
+
+    const tile = Math.max(12, Math.round(Math.max(w, h)/18));
+    const cols = Math.ceil(w/tile), rows = Math.ceil(h/tile);
+    const raw = new Float32Array(cols*rows), bg = new Float32Array(cols*rows);
+    for(let ty=0; ty<rows; ty++) for(let tx=0; tx<cols; tx++){
+      const hist = new Uint32Array(256);
+      let count = 0;
+      for(let y=ty*tile; y<Math.min(h,(ty+1)*tile); y++) for(let xx=tx*tile; xx<Math.min(w,(tx+1)*tile); xx++){ hist[g[y*w+xx]]++; count++; }
+      let need = count*0.2, v = 255;
+      while(v>1 && (need -= hist[v]) > 0) v--;
+      raw[ty*cols+tx] = v;
+    }
+    for(let ty=0; ty<rows; ty++) for(let tx=0; tx<cols; tx++){
+      let sum = 0, k = 0;
+      for(let a=-1; a<=1; a++) for(let b=-1; b<=1; b++){
+        const yy = ty+a, xx = tx+b;
+        if(yy>=0 && yy<rows && xx>=0 && xx<cols){ sum += raw[yy*cols+xx]; k++; }
+      }
+      bg[ty*cols+tx] = Math.max(raw[ty*cols+tx], sum/k, 24);
+    }
+
+    const norm = new Uint8Array(n), hist = new Uint32Array(256);
+    for(let y=0; y<h; y++){
+      const fy = Math.max(0, Math.min(rows-1, y/tile-0.5)), y0 = Math.floor(fy), y1 = Math.min(rows-1, y0+1), wy = fy-y0;
+      for(let xx=0; xx<w; xx++){
+        const fx = Math.max(0, Math.min(cols-1, xx/tile-0.5)), x0 = Math.floor(fx), x1 = Math.min(cols-1, x0+1), wx = fx-x0;
+        const b = (bg[y0*cols+x0]*(1-wx) + bg[y0*cols+x1]*wx)*(1-wy) + (bg[y1*cols+x0]*(1-wx) + bg[y1*cols+x1]*wx)*wy;
+        const v = Math.min(255, g[y*w+xx]/b*255)|0;
+        norm[y*w+xx] = v; hist[v]++;
+      }
+    }
+    let total = 0, best = -1, cut = 180, wB = 0, sB = 0;
+    for(let v=0; v<256; v++) total += v*hist[v];
+    for(let v=0; v<256; v++){
+      wB += hist[v]; sB += v*hist[v];
+      const wF = n-wB;
+      if(!wB || !wF) continue;
+      const diff = sB/wB - (total-sB)/wF, score = wB*wF*diff*diff;
+      if(score > best){ best = score; cut = v; }
+    }
+    cut = Math.max(110, Math.min(205, cut));
+
+    const label = new Int32Array(n), stack = new Int32Array(n), parts = [];
+    for(let i=0; i<n; i++){
+      if(label[i] || norm[i] >= cut) continue;
+      const id = parts.length+1;
+      let top = 0, area = 0, x0 = w, x1 = 0, y0 = h, y1 = 0;
+      stack[top++] = i; label[i] = id;
+      while(top){
+        const q = stack[--top], qx = q%w, qy = (q-qx)/w;
+        area++;
+        if(qx<x0) x0 = qx; if(qx>x1) x1 = qx; if(qy<y0) y0 = qy; if(qy>y1) y1 = qy;
+        for(let a=-1; a<=1; a++) for(let b=-1; b<=1; b++){
+          const nx = qx+b, ny = qy+a;
+          if(nx<0 || ny<0 || nx>=w || ny>=h) continue;
+          const t = ny*w+nx;
+          if(!label[t] && norm[t] < cut){ label[t] = id; stack[top++] = t; }
+        }
+      }
+      parts.push({ area, x0, x1, y0, y1, edge:x0<=1 || y0<=1 || x1>=w-2 || y1>=h-2 });
+    }
+    const minArea = Math.max(8, n*0.00002);
+    let keep = parts.map(p => p.area >= minArea);
+    const inner = parts.reduce((s, p, i) => s + (keep[i] && !p.edge ? p.area : 0), 0);
+    if(inner >= n*0.0008) keep = keep.map((k, i) => k && !parts[i].edge);
+    let x0 = w, x1 = -1, y0 = h, y1 = -1, ink = 0, inkSum = 0;
+    for(let i=0; i<n; i++){ const l = label[i]; if(l && keep[l-1]){ ink++; inkSum += norm[i]; } }
+    parts.forEach((p, i) => { if(keep[i]){ x0 = Math.min(x0,p.x0); x1 = Math.max(x1,p.x1); y0 = Math.min(y0,p.y0); y1 = Math.max(y1,p.y1); } });
+    if(x1 < 0 || ink < 20) return null;
+
+    const lo = Math.min(cut-20, inkSum/ink), hi = cut + (255-cut)*0.35;
+    for(let y=0; y<h; y++) for(let xx=0; xx<w; xx++){
+      const i = y*w+xx;
+      let near = false;
+      for(let a=-2; a<=2 && !near; a++) for(let b=-2; b<=2; b++){
+        const ny = y+a, nx = xx+b;
+        if(ny<0 || nx<0 || ny>=h || nx>=w) continue;
+        const l = label[ny*w+nx];
+        if(l && keep[l-1]){ near = true; break; }
+      }
+      const v = near ? Math.max(0, Math.min(1, (norm[i]-lo)/(hi-lo)))*235 + 20 : 255;
+      const o = v > 250 ? 255 : v;
+      d[i*4] = d[i*4+1] = d[i*4+2] = o; d[i*4+3] = 255;
+    }
+    x.putImageData(im, 0, 0);
+    const iw = x1-x0+1, ih = y1-y0+1, m = Math.max(2, Math.round(Math.max(iw, ih)*0.03));
+    const [out, ox] = newCanvas(iw+m*2, ih+m*2);
+    ox.drawImage(c, x0, y0, iw, ih, m, m, iw, ih);
+    return out;
+  }
+
+  function stack(list, w, h){
+    const k = 2, [c, x] = newCanvas(w*k, h*k);
+    const gap = h*k*0.06, rowH = (h*k - gap*(list.length+1))/list.length, rowW = w*k*0.9;
+    list.forEach((s, i) => {
+      const f = Math.min(rowW/s.width, rowH/s.height), dw = s.width*f, dh = s.height*f;
+      x.drawImage(s, (c.width-dw)/2, gap + i*(rowH+gap) + (rowH-dh)/2, dw, dh);
+    });
+    return c;
+  }
+
+  return { QUALITIES, withDpi, padTo, byteLimits, encode, isHeic, readInfo, checkFile, toCanvas, rotate, draw, cleanSignature, stack };
 })();
 </script>
-<script>
+<script id="app">
 (function(){
-  const $ = id => document.getElementById(id);
-  const dropzone = $('dropzone'), fileInput = $('fileInput');
-  const previewPanel = $('previewPanel'), frameBox = $('frameBox'), canvas = $('previewCanvas');
-  const ctx = canvas.getContext('2d');
-  const stamp = $('stamp');
-  const widthPx = $('widthPx'), heightPx = $('heightPx'), dpiInput = $('dpiInput');
-  const widthCm = $('widthCm'), heightCm = $('heightCm');
-  const minKb = $('minKb'), maxKb = $('maxKb');
-  const lockAspect = $('lockAspect'), presetSelect = $('presetSelect');
-  const zoomSlider = $('zoomSlider'), zoomRow = $('zoomRow'), frameHint = $('frameHint');
-  const fitModeCheckbox = $('fitMode');
-  const generateBtn = $('generateBtn');
-  const estRow = $('estRow'), estVal = $('estVal');
-
-  let img = null;
-  let zoom = 1;
-  let offX = 0, offY = 0;
-  let dragging = false, lastX = 0, lastY = 0;
-  let dirty = true;
-  let noCrop = false;
-
-  const PRESETS = {
-    ibps_photo: { w:200, h:230, dpi:200, cmW:3.5, cmH:4.5, minKb:20, maxKb:50,
-      note: "Pixel size is mandated directly by IBPS.",
-      source: "ibps.in recruitment notification (Guidelines for scanning &amp; upload of documents)" },
-    ibps_sign: { w:140, h:60, dpi:200, cmW:4.0, cmH:2.0, minKb:10, maxKb:20,
-      note: "Not in capital letters — cursive/running handwriting only.",
-      source: "ibps.in recruitment notification" },
-    ibps_thumb:{ w:240, h:240, dpi:200, cmW:3.0, cmH:3.0, minKb:20, maxKb:50,
-      note: "Left thumb, black or blue ink on plain white paper.",
-      source: "ibps.in recruitment notification" },
-    ibps_decl: { w:800, h:400, dpi:200, cmW:10.0, cmH:5.0, minKb:50, maxKb:100,
-      note: "Handwritten declaration text, English only, not in capitals.",
-      source: "ibps.in recruitment notification" },
-    ssc_photo: { w:413, h:531, dpi:300, cmW:3.5, cmH:4.5, minKb:20, maxKb:50,
-      note: "SSC's notification fixes only the 3.5×4.5cm size and 20–50KB — exact pixel count isn't mandated, so any DPI works. 300 DPI is used here as a sensible default.",
-      source: "ssc.nic.in official notification PDF" },
-    ssc_sign: { w:472, h:236, dpi:300, cmW:4.0, cmH:2.0, minKb:10, maxKb:20,
-      note: "cm size varies by which SSC exam: most notifications say 4×2cm, some say 4×3cm or 6×2cm. Check your specific notification before finalizing.",
-      source: "ssc.nic.in official notification PDF" },
-    upsc_photo:{ w:350, h:450, dpi:300, cmW:2.96, cmH:3.81, minKb:20, maxKb:200,
-      note: "UPSC's official instructions specify no pixel or cm size at all — only 20–200KB, JPG, and that the face must fill 75% of the frame. Pixel size shown here is just a reasonable starting point.",
-      source: "upsconline.nic.in — Instructions for uploading the Photo & Signature (PDF)" },
-    upsc_sign: { w:450, h:400, dpi:300, cmW:3.81, cmH:3.39, minKb:20, maxKb:100,
-      note: "This is the scan containing all three stacked signatures, not a single signature. Official spec: both width and height between 350–500px, 20–100KB.",
-      source: "upsconline.nic.in — Instructions for uploading the Photo & Signature (PDF)" },
-  };
-
-  function pxFromCm(cm, dpi){ return Math.round((cm/2.54)*dpi); }
-  function cmFromPx(px, dpi){ return +((px/dpi)*2.54).toFixed(2); }
-
-  function syncCmFromPx(){
-    const dpi = +dpiInput.value || 200;
-    widthCm.value = cmFromPx(+widthPx.value||1, dpi);
-    heightCm.value = cmFromPx(+heightPx.value||1, dpi);
+const STR = {
+  en:{
+    title:'ToSpec: exam photo and signature, resized to the exact spec', lang:'हिन्दी', install:'Install',
+    h1:'Your exam photo and signature, sized right', sub:'Pick your exam, add a photo, and download a file that matches the form’s rules. Free, and it works on your phone.',
+    modes:'What do you want to do?', modeMake:'Make a file', modeCheck:'Check a file', modeSet:'IBPS full set',
+    s1:'Choose', s2:'Upload', s3:'Adjust', s4:'Download',
+    choose:'Choose your exam and document', exam:'Exam', document:'Document', custom:'Other', customDoc:'Set my own size',
+    customInfo:'Type the sizes from your notification under “Change the sizes”.',
+    verified:'✓ From official notice · Last checked: {date}', openNotice:'Open the notice (PDF)', unverified:'⚠ Not yet verified, check your notification', sourceTried:'Where to look',
+    asking:'What is this asking for?', rules:'Exact rules', reject:'Common rejection reasons', rejectSrc:'Where these come from',
+    glossary:'px, cm, DPI, KB: what they mean', gPx:'Dots that make up the image. 200 × 230 px means 200 dots across and 230 down.', gCm:'The printed size. It is only px ÷ DPI × 2.54.', gDpi:'Dots per inch when printed. It is a label inside the file and does not change how the image looks on screen.', gKb:'How heavy the file is. Portals reject files that are too heavy or too light.',
+    uploadTitle:'Add your {doc}', uploadCheck:'Add the file you want to check', drop:'Choose a photo', dropAgain:'Choose a different photo', dropCheck:'Choose a file', dropHint:'JPG, PNG or iPhone photo (HEIC). It stays on your device.',
+    tripleHow:'How will you add the signatures?', tripleOne:'One photo of all three', tripleThree:'Three separate photos', slot:'Signature {n}', change:'Change {n}',
+    heicWork:'Converting iPhone photo…', opening:'Opening your photo…',
+    heicFail:'This looks like an iPhone photo (HEIC). Convert it to JPG, or open this page in Safari.', openFail:'This file could not be opened as a photo. Choose a JPG or PNG image.', pdfFail:'This is a PDF. Take a photo or screenshot of the page and choose that instead.',
+    adjust:'Adjust', frameLabel:'Preview. Use arrow keys to move the photo, plus and minus to zoom.', hintMove:'Drag the photo to move it inside the frame.', hintFit:'The whole photo fits. Empty space is filled with white.',
+    clean:'Clean signature', cleanHint:'Makes the paper white and the ink dark, then fills the box', cleanWork:'Cleaning your signature…', cleanFail:'We could not find a signature in this photo. Try a brighter, closer photo on plain white paper.',
+    fit:'Show the whole photo', fitHint:'Nothing is cut off. White fills the gaps', zoom:'Zoom', rotate:'Rotate',
+    advanced:'Change the sizes', advancedHint:'These are already set for your document. Change them only if your notification says something different.', wPx:'Width (px)', hPx:'Height (px)', wCm:'Width (cm)', hCm:'Height (cm)', minKb:'Smallest (KB)', maxKb:'Largest (KB)', lock:'Keep the same shape', resetSpec:'Back to the preset sizes', badSpec:'Check the sizes. Each box needs a number, and the largest KB must be more than the smallest.',
+    dockEmpty:'Upload a photo to see the file size', dockWait:'Working out the file size…', dockOk:'{w}×{h} px · {kb} KB', dockBad:'Too big: {kb} KB', dockEdited:'sizes changed by you',
+    go:'Download', goNext:'Save and continue', working:'Working…',
+    wResize:'Resizing to {w}×{h}…', wCompress:'Compressing to {min}–{max} KB…', wPad:'Filling up to {min} KB…',
+    doneTitle:'Ready for {exam}', doneCustom:'Your file is ready', doneSum:'{w}×{h} px · {kb} KB · {dpi} DPI', fSize:'Resized to {w}×{h} pixels', fKb:'{kb} KB, inside {min}–{max} KB', fPad:'Filled up to the minimum KB without changing the picture', fDpi:'{dpi} DPI added', saved:'Saved as {name}', again:'Download again', another:'Make another',
+    tooBig:'Even at the lowest quality this is {kb} KB, above the {max} KB limit, so we did not download it. A smaller size will fit.', useSize:'Use {w}×{h} px', failed:'Something went wrong while making the file. Try again, or choose a smaller photo.',
+    checkOk:'This file matches the size rules.', checkBad:'This file does not match yet.', cFormat:'File type', cPx:'Pixel size', cKb:'File size', cDpi:'DPI', found:'Yours: {a}', needs:'Needs: {b}', none:'not stated', unknown:'could not be read', anyPx:'any size', ratioPx:'about {w} × {h} cm shape', minPx:'at least {w}×{h} px', rangePx:'{min}–{max} px each side', anyDpi:'no rule', minDpi:'{n} or more', fixIt:'Fix it', fixed:'Fixed. The new file was downloaded and this is its result.', pass:'Pass', fail:'Fail',
+    setTitle:'IBPS: photo, signature, thumb, declaration', setStep:'Step {n} of 4', zip:'Download all 4 (ZIP)', setReset:'Start the next candidate', setDone:'All 4 files are ready. Download them together.', zipFail:'The ZIP tool could not load. Connect to the internet once and try again.', zipSaved:'ZIP downloaded with 4 files.',
+    privacy:'Your files never leave your device. We only count downloads, anonymously.', disclaimer:'ToSpec is free and is not run by any exam body. Rules change every cycle, so check the numbers against your own notification before you submit.', guides:'Guides for each exam', share:'Share this tool on WhatsApp', shareMsg:'This free tool sizes your exam photo and signature for IBPS, SSC, UPSC and RRB forms. Files stay on your phone: ',
+    presetFail:'The exam list could not load. Check your connection and refresh the page.',
+    photo:'photo', signature:'signature', thumb:'thumb impression', declaration:'declaration', image:'photo'
+  },
+  hi:{
+    title:'ToSpec: परीक्षा की फोटो और हस्ताक्षर, सही साइज़ में', lang:'English', install:'इंस्टॉल करें',
+    h1:'परीक्षा की फोटो और हस्ताक्षर, बिल्कुल सही साइज़ में', sub:'अपनी परीक्षा चुनें, फोटो डालें और फॉर्म के नियमों के हिसाब से बनी फाइल डाउनलोड करें। मुफ्त है और फोन पर चलता है।',
+    modes:'आप क्या करना चाहते हैं?', modeMake:'फाइल बनाएँ', modeCheck:'फाइल जाँचें', modeSet:'IBPS पूरा सेट',
+    s1:'चुनें', s2:'अपलोड', s3:'ठीक करें', s4:'डाउनलोड',
+    choose:'परीक्षा और दस्तावेज़ चुनें', exam:'परीक्षा', document:'दस्तावेज़', custom:'अन्य', customDoc:'अपना साइज़ डालें',
+    customInfo:'अपनी अधिसूचना में दिए साइज़ “साइज़ बदलें” में लिखें।',
+    verified:'✓ आधिकारिक अधिसूचना से · आखिरी जाँच: {date}', openNotice:'अधिसूचना खोलें (PDF)', unverified:'⚠ अभी जाँचा नहीं गया, अपनी अधिसूचना देखें', sourceTried:'यहाँ देखें',
+    asking:'यहाँ क्या माँगा जा रहा है?', rules:'पूरे नियम', reject:'अस्वीकार होने के आम कारण', rejectSrc:'ये कारण कहाँ से लिए गए',
+    glossary:'px, cm, DPI, KB का मतलब', gPx:'इमेज जिन बिंदुओं से बनती है। 200 × 230 px यानी चौड़ाई में 200 और ऊँचाई में 230 बिंदु।', gCm:'छपने पर साइज़। यह सिर्फ px ÷ DPI × 2.54 है।', gDpi:'छपने पर हर इंच में बिंदु। यह फाइल के अंदर लिखा एक लेबल है, इससे स्क्रीन पर इमेज नहीं बदलती।', gKb:'फाइल कितनी भारी है। बहुत भारी या बहुत हल्की फाइल पोर्टल नहीं लेता।',
+    uploadTitle:'अपनी फोटो डालें: {doc}', uploadCheck:'जाँचने के लिए फाइल चुनें', drop:'फोटो चुनें', dropAgain:'दूसरी फोटो चुनें', dropCheck:'फाइल चुनें', dropHint:'JPG, PNG या iPhone फोटो (HEIC)। फाइल आपके फोन या कंप्यूटर में ही रहती है।',
+    tripleHow:'हस्ताक्षर कैसे डालेंगे?', tripleOne:'तीनों की एक फोटो', tripleThree:'तीन अलग फोटो', slot:'हस्ताक्षर {n}', change:'{n} बदलें',
+    heicWork:'iPhone फोटो बदली जा रही है…', opening:'फोटो खुल रही है…',
+    heicFail:'यह iPhone की फोटो (HEIC) लगती है। इसे JPG में बदलें, या यह पेज Safari में खोलें।', openFail:'यह फाइल फोटो की तरह नहीं खुली। JPG या PNG इमेज चुनें।', pdfFail:'यह PDF है। पेज की फोटो या स्क्रीनशॉट लेकर उसे चुनें।',
+    adjust:'ठीक करें', frameLabel:'प्रीव्यू। फोटो खिसकाने के लिए ऐरो बटन, ज़ूम के लिए प्लस और माइनस दबाएँ।', hintMove:'फ्रेम के अंदर फोटो को खींचकर सही जगह लाएँ।', hintFit:'पूरी फोटो दिख रही है। खाली जगह सफेद है।',
+    clean:'हस्ताक्षर साफ करें', cleanHint:'कागज सफेद और स्याही गहरी करके बॉक्स भरता है', cleanWork:'हस्ताक्षर साफ हो रहे हैं…', cleanFail:'इस फोटो में हस्ताक्षर नहीं मिले। सादे सफेद कागज की पास से, अच्छी रोशनी में फोटो लें।',
+    fit:'पूरी फोटो दिखाएँ', fitHint:'कुछ नहीं कटेगा। खाली जगह सफेद रहेगी', zoom:'ज़ूम', rotate:'घुमाएँ',
+    advanced:'साइज़ बदलें', advancedHint:'ये आपके दस्तावेज़ के हिसाब से पहले से भरे हैं। अधिसूचना में कुछ और लिखा हो तभी बदलें।', wPx:'चौड़ाई (px)', hPx:'ऊँचाई (px)', wCm:'चौड़ाई (सेमी)', hCm:'ऊँचाई (सेमी)', minKb:'कम से कम (KB)', maxKb:'ज़्यादा से ज़्यादा (KB)', lock:'आकार का अनुपात वही रखें', resetSpec:'पहले वाले साइज़ वापस लाएँ', badSpec:'साइज़ जाँचें। हर खाने में संख्या होनी चाहिए, और ज़्यादा से ज़्यादा KB कम से कम KB से बड़ा हो।',
+    dockEmpty:'फाइल का साइज़ देखने के लिए फोटो डालें', dockWait:'फाइल का साइज़ निकाल रहे हैं…', dockOk:'{w}×{h} px · {kb} KB', dockBad:'बहुत बड़ी: {kb} KB', dockEdited:'साइज़ आपने बदले हैं',
+    go:'डाउनलोड करें', goNext:'सेव करके आगे बढ़ें', working:'बन रही है…',
+    wResize:'{w}×{h} साइज़ कर रहे हैं…', wCompress:'{min}–{max} KB में ला रहे हैं…', wPad:'{min} KB तक बढ़ा रहे हैं…',
+    doneTitle:'{exam} के लिए तैयार', doneCustom:'आपकी फाइल तैयार है', doneSum:'{w}×{h} px · {kb} KB · {dpi} DPI', fSize:'साइज़ {w}×{h} पिक्सेल किया', fKb:'{kb} KB, {min}–{max} KB के अंदर', fPad:'फोटो बदले बिना KB को न्यूनतम सीमा तक बढ़ाया', fDpi:'{dpi} DPI जोड़ा', saved:'इस नाम से सेव हुई: {name}', again:'फिर से डाउनलोड करें', another:'एक और बनाएँ',
+    tooBig:'सबसे कम क्वालिटी पर भी यह {kb} KB है, जबकि सीमा {max} KB है, इसलिए डाउनलोड नहीं की। छोटा साइज़ ठीक रहेगा।', useSize:'{w}×{h} px करें', failed:'फाइल बनाते समय गड़बड़ी हुई। फिर कोशिश करें, या छोटी फोटो चुनें।',
+    checkOk:'यह फाइल साइज़ के नियमों के हिसाब से सही है।', checkBad:'यह फाइल अभी सही नहीं है।', cFormat:'फाइल का प्रकार', cPx:'पिक्सेल साइज़', cKb:'फाइल का साइज़', cDpi:'DPI', found:'आपकी: {a}', needs:'चाहिए: {b}', none:'लिखा नहीं है', unknown:'पढ़ा नहीं जा सका', anyPx:'कोई भी साइज़', ratioPx:'लगभग {w} × {h} सेमी का आकार', minPx:'कम से कम {w}×{h} px', rangePx:'हर तरफ {min}–{max} px', anyDpi:'कोई नियम नहीं', minDpi:'{n} या ज़्यादा', fixIt:'ठीक करें', fixed:'ठीक हो गई। नई फाइल डाउनलोड हो गई है, यह उसी का नतीजा है।', pass:'सही', fail:'गलत',
+    setTitle:'IBPS: फोटो, हस्ताक्षर, अंगूठा, घोषणा', setStep:'4 में से चरण {n}', zip:'चारों डाउनलोड करें (ZIP)', setReset:'अगले उम्मीदवार से शुरू करें', setDone:'चारों फाइलें तैयार हैं। एक साथ डाउनलोड करें।', zipFail:'ZIP टूल नहीं खुला। एक बार इंटरनेट से जुड़कर फिर कोशिश करें।', zipSaved:'4 फाइलों वाली ZIP डाउनलोड हो गई।',
+    privacy:'आपकी फाइलें आपके फोन या कंप्यूटर से बाहर नहीं जातीं। हम सिर्फ डाउनलोड गिनते हैं, बिना पहचान के।', disclaimer:'ToSpec मुफ्त है और किसी परीक्षा संस्था का नहीं है। नियम हर बार बदल सकते हैं, इसलिए जमा करने से पहले अपनी अधिसूचना से मिला लें।', guides:'हर परीक्षा की गाइड', share:'WhatsApp पर शेयर करें', shareMsg:'यह मुफ्त टूल IBPS, SSC, UPSC और RRB फॉर्म के लिए फोटो और हस्ताक्षर सही साइज़ में बनाता है। फाइलें आपके फोन में ही रहती हैं: ',
+    presetFail:'परीक्षाओं की सूची नहीं खुली। इंटरनेट देखें और पेज रिफ्रेश करें।',
+    photo:'फोटो', signature:'हस्ताक्षर', thumb:'अंगूठे का निशान', declaration:'घोषणा पत्र', image:'फोटो'
   }
-  function syncPxFromCm(){
-    const dpi = +dpiInput.value || 200;
-    widthPx.value = pxFromCm(+widthCm.value||1, dpi);
-    heightPx.value = pxFromCm(+heightCm.value||1, dpi);
-  }
-  let targetAspect = (+widthPx.value)/(+heightPx.value);
+};
 
-  widthPx.addEventListener('input', () => {
-    if(lockAspect.checked){ heightPx.value = Math.round(+widthPx.value / targetAspect); }
-    else{ targetAspect = (+widthPx.value)/(+heightPx.value||1); }
-    syncCmFromPx(); markDirty(); updateTitleblock(); drawPreview(); updateChecklist(); debouncedEstimate();
+const GOATCOUNTER_CODE = 'GOATCOUNTER_CODE';
+const SITE = 'https://drxquantam.github.io/ToSpec/';
+const CDN = {
+  zip:['https://cdn.jsdelivr.net/npm/jszip@3.10.2/dist/jszip.min.js','sha384-DdGlNq+wVXAn83gXqwyeFHB7iyXy6L0rLrNzgDmhKWPjiJLg9vj6qosYmZmkMfQ+'],
+  heic:['https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js','sha384-OTofQ0MEeiSgh62havBcemCIK0gqj809wX6UA0uPISNMRnR6NZyCdGzX3SbLrgwL']
+};
+const PAGES = [
+  ['ibps-po-clerk-photo-signature-thumb-declaration','IBPS'],['ssc-signature-10-20-kb','SSC'],
+  ['upsc-cse-photo-signature','UPSC'],['rrb-signature-30-49-kb','RRB']
+];
+const SET_IDS = ['ibps_photo','ibps_sign','ibps_thumb','ibps_decl'];
+const CUSTOM = { id:'custom', exam:'custom', kind:'custom', w:350, h:450, dpi:200, minKb:20, maxKb:50, format:'jpg', px_check:{ mode:'exact', w:350, h:450 }, dpi_min:null };
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try{ return localStorage.getItem(k); } catch(_){ return null; } },
+  set(k, v){ try{ localStorage.setItem(k, v); } catch(_){} }
+};
+const params = new URLSearchParams(location.search);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let lang = [params.get('lang'), store.get('tospec-lang')].find(l => l==='en' || l==='hi') || 'en';
+let presets = [], preset = CUSTOM, spec = { ...CUSTOM }, edited = false;
+let mode = ['make','check','set'].includes(params.get('mode')) ? params.get('mode') : 'make';
+let base = null, source = null, touched = false;
+let view = { fit:false, zoom:1, offX:0, offY:0 };
+let triple = 'one', slots = [null,null,null], cleanOn = false;
+let result = null, busy = false, loadToken = 0, estToken = 0, estTimer = 0;
+let checked = null, setStep = 0, setFiles = {}, noteKey = null, infoKey = '', drag = null;
+
+const t = (key, vars = {}) => (STR[lang][key] ?? STR.en[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+const tr = (p, key) => (lang==='hi' && p[key.replace(/_en$/, '')+'_hi']) || p[key];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c]);
+const fmtKb = kb => kb < 10 ? kb.toFixed(1) : String(Math.round(kb));
+const docName = p => p.id==='custom' ? t('image') : lang==='hi' ? p.document_hi : p.document.toLowerCase();
+const examName = e => e==='custom' ? t('custom') : e;
+const fmtDate = d => new Date(d+'T00:00:00').toLocaleDateString(lang==='hi' ? 'hi-IN' : 'en-GB', { day:'numeric', month:'short', year:'numeric' });
+const isTriple = () => preset.id==='upsc_sign' && mode!=='check';
+const canClean = () => preset.kind==='signature' || preset.id==='custom';
+const freshView = () => ({ fit:preset.kind!=='photo' && preset.id!=='custom', zoom:1, offX:0, offY:0 });
+const setComplete = () => SET_IDS.every(id => setFiles[id]);
+const nextFrame = () => new Promise(r => setTimeout(r, 16));
+
+function say(text){ $('live').textContent = ''; setTimeout(() => { $('live').textContent = text; }, 30); }
+function note(key, vars, opts = {}){
+  noteKey = key ? { key, vars, opts } : null;
+  const n = $('note');
+  n.hidden = !key;
+  n.className = 'note' + (opts.info ? ' info' : '');
+  n.textContent = key ? t(key, vars) : '';
+  if(key && opts.action){
+    const b = document.createElement('button');
+    b.className = 'btn'; b.type = 'button'; b.textContent = t(opts.action.key, opts.action.vars);
+    b.onclick = opts.action.run;
+    n.append(document.createElement('br'), b);
+  }
+}
+function track(name){
+  if(GOATCOUNTER_CODE === 'GOATCOUNTER' + '_CODE') return;
+  try{ window.goatcounter?.count?.({ path:name, title:name, event:true }); } catch(_){}
+}
+function loadScript([src, integrity], global){
+  if(window[global]) return Promise.resolve(window[global]);
+  return new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = src; s.integrity = integrity; s.crossOrigin = 'anonymous';
+    s.onload = () => ok(window[global]);
+    s.onerror = () => { s.remove(); no(new Error('script')); };
+    document.head.append(s);
   });
-  heightPx.addEventListener('input', () => {
-    if(lockAspect.checked){ widthPx.value = Math.round(+heightPx.value * targetAspect); }
-    else{ targetAspect = (+widthPx.value)/(+heightPx.value||1); }
-    syncCmFromPx(); markDirty(); updateTitleblock(); drawPreview(); updateChecklist(); debouncedEstimate();
+}
+
+function applyText(){
+  document.documentElement.lang = lang;
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-label]').forEach(n => n.setAttribute('aria-label', t(n.dataset.i18nLabel)));
+  $('langBtn').textContent = t('lang');
+  $('langBtn').lang = lang==='hi' ? 'en' : 'hi';
+  $('share').href = 'https://wa.me/?text=' + encodeURIComponent(t('shareMsg') + SITE);
+  $('pages').innerHTML = PAGES.map(([slug, exam]) => `<a href="${slug}/">${exam}</a>`).join('');
+  if(noteKey) note(noteKey.key, noteKey.vars, noteKey.opts);
+  render();
+}
+
+function choose(p, keepImage = true){
+  const before = preset;
+  preset = p; spec = { ...p }; edited = false; result = null;
+  if(p.id==='custom') $('advanced').open = true;
+  if(before.id==='upsc_sign' && p.id!=='upsc_sign'){ triple = 'one'; slots = [null,null,null]; }
+  if(!canClean() || !keepImage) cleanOn = false;
+  if(!keepImage) base = null;
+  view = freshView();
+  note(null);
+  fillSpec();
+  refreshSource();
+  if(checked) runCheck(checked.bytes, checked.file, false);
+  render();
+}
+
+function fillSpec(){
+  $('w').value = spec.w; $('h').value = spec.h; $('dpi').value = spec.dpi;
+  $('minKb').value = spec.minKb; $('maxKb').value = spec.maxKb;
+  fillCm();
+}
+function fillCm(){
+  const cm = px => +((px/spec.dpi)*2.54).toFixed(2);
+  if(document.activeElement !== $('wcm')) $('wcm').value = cm(spec.w);
+  if(document.activeElement !== $('hcm')) $('hcm').value = cm(spec.h);
+}
+const specOk = () => [spec.w, spec.h].every(v => v>=10 && v<=5000) && spec.dpi>=1 && spec.dpi<=65535 && spec.minKb>0 && spec.maxKb>spec.minKb;
+
+function onSpec(id){
+  const v = +$(id).value, keep = $('lock').checked, r = preset.id==='custom' && !keep ? 1 : lockRatio;
+  if(v > 0 && ['w','h','wcm','hcm'].includes(id)){
+    const px = Math.max(1, Math.round(id.endsWith('cm') ? v/2.54*(spec.dpi||1) : v));
+    if(id[0]==='w'){ spec.w = px; if(keep) spec.h = Math.max(1, Math.round(px/r)); }
+    else { spec.h = px; if(keep) spec.w = Math.max(1, Math.round(px*r)); }
+    if(id!=='w') $('w').value = spec.w;
+    if(id!=='h') $('h').value = spec.h;
+  }
+  if(id==='w' || id==='h') spec[id] = v > 0 ? Math.round(v) : 0;
+  if(['dpi','minKb','maxKb'].includes(id)) spec[id] = v;
+  if(spec.dpi > 0) fillCm();
+  if(preset.id==='custom') spec.px_check = { mode:'exact', w:spec.w, h:spec.h };
+  edited = preset.id!=='custom' && ['w','h','dpi','minKb','maxKb'].some(k => spec[k]!==preset[k]);
+  result = null;
+  if(isTriple() && triple==='three' && specOk()) refreshSource();
+  render();
+}
+let lockRatio = 1;
+['w','h','wcm','hcm'].forEach(id => $(id).addEventListener('focus', () => { lockRatio = spec.w/spec.h || 1; }));
+
+async function decode(file){
+  const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+  const heic = ToSpec.isHeic(file, head);
+  if(String.fromCharCode(...head.subarray(0,4))==='%PDF') throw new Error('pdfFail');
+  try{ return ToSpec.toCanvas(await toImage(file)); }
+  catch(_){ if(!heic) throw new Error('openFail'); }
+  note('heicWork', {}, { info:true });
+  try{
+    const heic2any = await loadScript(CDN.heic, 'heic2any');
+    const out = await heic2any({ blob:file, toType:'image/jpeg', quality:0.95 });
+    return ToSpec.toCanvas(await toImage(Array.isArray(out) ? out[0] : out));
+  } catch(_){ throw new Error('heicFail'); }
+}
+function toImage(blob){
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(blob), im = new Image();
+    im.onload = () => { ok(im); setTimeout(() => URL.revokeObjectURL(url), 5000); };
+    im.onerror = () => { URL.revokeObjectURL(url); no(new Error('decode')); };
+    im.src = url;
   });
-  widthCm.addEventListener('input', () => {
-    if(lockAspect.checked){ heightCm.value = (+widthCm.value / targetAspect).toFixed(2); }
-    syncPxFromCm(); targetAspect = (+widthPx.value)/(+heightPx.value||1);
-    markDirty(); updateTitleblock(); drawPreview(); updateChecklist(); debouncedEstimate();
-  });
-  heightCm.addEventListener('input', () => {
-    if(lockAspect.checked){ widthCm.value = (+heightCm.value * targetAspect).toFixed(2); }
-    syncPxFromCm(); targetAspect = (+widthPx.value)/(+heightPx.value||1);
-    markDirty(); updateTitleblock(); drawPreview(); updateChecklist(); debouncedEstimate();
-  });
-  dpiInput.addEventListener('input', () => {
-    syncCmFromPx();
-    markDirty(); updateTitleblock(); drawPreview(); updateChecklist(); debouncedEstimate();
-  });
-  [minKb,maxKb].forEach(el => el.addEventListener('input', () => { markDirty(); updateTitleblock(); updateChecklist(); debouncedEstimate(); }));
+}
 
-  function applyPreset(key){
-    const p = PRESETS[key];
-    const note = $('presetNote');
-    if(!p){ note.style.display='none'; return; }
-    widthPx.value = p.w; heightPx.value = p.h; dpiInput.value = p.dpi;
-    syncCmFromPx();
-    minKb.value = p.minKb; maxKb.value = p.maxKb;
-    targetAspect = p.w/p.h;
-    note.style.display = 'block';
-    note.innerHTML = `${p.note}<br><span style="opacity:.7">Source: ${p.source}</span>`;
-    markDirty(); updateTitleblock(); if(img){ resizeFrameBox(); drawPreview(); } updateChecklist(); debouncedEstimate();
+async function openFile(file, slot = null){
+  if(!file) return false;
+  touched = true;
+  const token = ++loadToken;
+  note('opening', {}, { info:true });
+  try{
+    const c = await decode(file);
+    if(token !== loadToken) return false;
+    if(slot !== null) slots[slot] = c; else base = c;
+    note(null);
+    view = { ...view, zoom:1, offX:0, offY:0 };
+    result = null;
+    refreshSource();
+    render();
+    if(source && mode!=='check') $('adjust').scrollIntoView({ block:'nearest' });
+    return true;
+  } catch(e){
+    if(token === loadToken) note(STR.en[e.message] ? e.message : 'openFail');
+    return false;
   }
-  presetSelect.addEventListener('change', () => applyPreset(presetSelect.value));
+}
 
-  function updateTitleblock(){
-    $('tbSize').textContent = `${widthPx.value}×${heightPx.value}px`;
-    $('tbDpi').textContent = `${dpiInput.value}`;
-    $('tbCm').textContent = `${widthCm.value}×${heightCm.value}cm`;
-    $('tbKb').textContent = `${minKb.value}–${maxKb.value}KB`;
-    $('dimTopLabel').textContent = `${widthPx.value}px / ${widthCm.value}cm`;
-    $('dimLeftLabel').textContent = `${heightPx.value}px / ${heightCm.value}cm`;
+function refreshSource(){
+  if(isTriple() && triple==='three'){
+    source = slots.every(Boolean) ? ToSpec.stack(slots.map(s => ToSpec.cleanSignature(s) || s), spec.w, spec.h) : null;
+    view = { ...view, fit:true };
+    return;
   }
-
-  dropzone.addEventListener('click', () => fileInput.click());
-  dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
-  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
-  dropzone.addEventListener('drop', e => {
-    e.preventDefault(); dropzone.classList.remove('drag');
-    if(e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
-  });
-  fileInput.addEventListener('change', e => { if(e.target.files[0]) loadFile(e.target.files[0]); });
-
-  function showNotice(text){
-    $('notice').textContent = text;
-    $('notice').hidden = !text;
+  source = base;
+  if(base && cleanOn){
+    const c = ToSpec.cleanSignature(base);
+    if(c){ source = c; view = { fit:true, zoom:1, offX:0, offY:0 }; }
+    else { cleanOn = false; note('cleanFail'); }
   }
+}
 
-  async function loadFile(file){
-    showNotice('');
-    const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
-    const heic = ToSpec.isHeic(file, head);
-    const im = new Image();
-    im.onload = () => {
-      img = im;
-      zoom = 1; offX = 0; offY = 0;
-      zoomSlider.value = 100;
-      previewPanel.style.display = 'block';
-      generateBtn.disabled = false;
-      markDirty();
-      resizeFrameBox();
-      drawPreview();
-      updateChecklist();
-      debouncedEstimate();
-    };
-    im.onerror = () => showNotice(heic
-      ? 'This looks like an iPhone photo (HEIC). Convert it to JPG, or open this page in Safari.'
-      : 'This file could not be opened as a photo. Please choose a JPG or PNG image.');
-    im.src = URL.createObjectURL(file);
-  }
+function clamp(){
+  const s = (view.fit ? Math.min : Math.max)(spec.w/source.width, spec.h/source.height)*view.zoom;
+  const mx = Math.max(0, (source.width*s-spec.w)/2)/spec.w, my = Math.max(0, (source.height*s-spec.h)/2)/spec.h;
+  view.offX = Math.max(-mx, Math.min(mx, view.offX));
+  view.offY = Math.max(-my, Math.min(my, view.offY));
+}
+function paint(){
+  if(!source || !specOk()) return;
+  clamp();
+  const room = $('stage').clientWidth - 46, ar = spec.w/spec.h;
+  if(room <= 0) return;
+  let w = Math.min(room, 400), h = w/ar;
+  if(h > 320){ h = 320; w = h*ar; }
+  const f = $('frame'), c = $('preview'), k = Math.min(2, devicePixelRatio||1);
+  f.style.width = w+'px'; f.style.height = h+'px';
+  c.width = Math.round(w*k); c.height = Math.round(h*k);
+  c.getContext('2d').drawImage(ToSpec.draw(source, c.width, c.height, view), 0, 0);
+  const movable = !view.fit || view.zoom > 1;
+  f.classList.toggle('move', movable); f.classList.toggle('fixed', !movable);
+  $('frameHint').textContent = t(movable ? 'hintMove' : 'hintFit');
+}
 
-  function resizeFrameBox(){
-    const ar = (+widthPx.value)/(+heightPx.value||1);
-    const maxW = Math.min(frameBox.parentElement.clientWidth - 68, 360);
-    let w = maxW, h = w/ar;
-    if(h > 440){ h = 440; w = h*ar; }
-    frameBox.style.width = w+'px';
-    frameBox.style.height = h+'px';
-    canvas.width = w; canvas.height = h;
-  }
-  window.addEventListener('resize', () => { if(img){ resizeFrameBox(); drawPreview(); } });
+async function build(onStage = () => {}){
+  onStage('resize');
+  const s = { ...spec }, p = preset;
+  const c = ToSpec.draw(source, s.w, s.h, view);
+  const r = await ToSpec.encode(c, s, onStage);
+  if(!r.ok) return r;
+  const kind = { photo:'photo', signature:'signature', thumb:'thumb', declaration:'declaration' }[p.kind];
+  const name = `${kind ? kind+'_'+p.exam.toLowerCase() : 'custom'}_${r.w}x${r.h}_${Math.round(r.kb)}kb.jpg`;
+  return { ...r, spec:s, preset:p, name };
+}
+function save(blob, name){
+  const a = document.createElement('a'), url = URL.createObjectURL(blob);
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
 
-  zoomSlider.addEventListener('input', () => {
-    zoom = (+zoomSlider.value)/100;
-    clampOffset();
-    markDirty(); drawPreview(); debouncedEstimate();
-  });
-
-  fitModeCheckbox.addEventListener('change', () => {
-    noCrop = fitModeCheckbox.checked;
-    zoom = 1; offX = 0; offY = 0;
-    zoomSlider.value = 100;
-    zoomSlider.disabled = noCrop;
-    zoomRow.style.opacity = noCrop ? '0.4' : '1';
-    frameHint.textContent = noCrop
-      ? 'Whole image fits inside the frame — no dragging or zooming needed'
-      : 'Drag the photo inside the frame to reposition it';
-    markDirty();
-    if(img){ drawPreview(); }
-    updateChecklist(); debouncedEstimate();
-  });
-
-  function frameFitScale(){
-    const fw = canvas.width, fh = canvas.height;
-    return noCrop
-      ? Math.min(fw/img.naturalWidth, fh/img.naturalHeight)
-      : Math.max(fw/img.naturalWidth, fh/img.naturalHeight);
-  }
-  function clampOffset(){
-    if(noCrop){ offX = 0; offY = 0; return; }
-    const fw = canvas.width, fh = canvas.height;
-    const scale = frameFitScale()*zoom;
-    const dw = img.naturalWidth*scale, dh = img.naturalHeight*scale;
-    const maxOffX = Math.max(0, (dw-fw)/2)/fw;
-    const maxOffY = Math.max(0, (dh-fh)/2)/fh;
-    offX = Math.max(-maxOffX, Math.min(maxOffX, offX));
-    offY = Math.max(-maxOffY, Math.min(maxOffY, offY));
-  }
-
-  function ptr(e){ return e.touches ? {x:e.touches[0].clientX,y:e.touches[0].clientY} : {x:e.clientX,y:e.clientY}; }
-  function dragStart(e){ if(!img || noCrop) return; dragging=true; const p=ptr(e); lastX=p.x; lastY=p.y; }
-  function dragMove(e){
-    if(!dragging || !img || noCrop) return;
-    e.preventDefault();
-    const p = ptr(e);
-    const dx = p.x-lastX, dy = p.y-lastY;
-    lastX=p.x; lastY=p.y;
-    offX += dx/canvas.width; offY += dy/canvas.height;
-    clampOffset();
-    drawPreview();
-    markDirty();
-    debouncedEstimate();
-  }
-  function dragEnd(){ dragging=false; }
-  frameBox.addEventListener('mousedown', dragStart);
-  window.addEventListener('mousemove', dragMove);
-  window.addEventListener('mouseup', dragEnd);
-  frameBox.addEventListener('touchstart', dragStart, {passive:true});
-  frameBox.addEventListener('touchmove', dragMove, {passive:false});
-  frameBox.addEventListener('touchend', dragEnd);
-
-  function renderTo(targetCtx, cw, ch){
-    const scale = (noCrop
-      ? Math.min(cw/img.naturalWidth, ch/img.naturalHeight)
-      : Math.max(cw/img.naturalWidth, ch/img.naturalHeight)) * zoom;
-    const dw = img.naturalWidth*scale, dh = img.naturalHeight*scale;
-    const x = (cw-dw)/2 + offX*cw;
-    const y = (ch-dh)/2 + offY*ch;
-    targetCtx.fillStyle = '#fff';
-    targetCtx.fillRect(0,0,cw,ch);
-    targetCtx.drawImage(img, x, y, dw, dh);
-  }
-
-  function drawPreview(){
-    if(!img) return;
-    renderTo(ctx, canvas.width, canvas.height);
-  }
-
-  async function exportImage(){
-    const w = +widthPx.value, h = +heightPx.value;
-    const exportCanvas = document.createElement('canvas');
-    exportCanvas.width = w; exportCanvas.height = h;
-    renderTo(exportCanvas.getContext('2d'), w, h);
-    return ToSpec.encode(exportCanvas, { dpi:+dpiInput.value, minKb:+minKb.value, maxKb:+maxKb.value });
-  }
-
-  function fileName(r){
-    const names = { photo:'photo', sign:'signature', thumb:'thumb', decl:'declaration' };
-    const [exam, doc] = presetSelect.value.split('_');
-    const prefix = doc ? `${names[doc]}_${exam}` : 'custom';
-    return `${prefix}_${r.w}x${r.h}_${Math.round(r.kb)}kb.jpg`;
-  }
-
-  function debounce(fn, ms){
-    let t;
-    return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
-  }
-
-  let estimateToken = 0;
-  async function updateEstimate(){
-    if(!img){ estRow.style.display = 'none'; return; }
-    const w = +widthPx.value, h = +heightPx.value;
-    const min = +minKb.value, max = +maxKb.value;
-    if(!(w > 0) || !(h > 0) || !(min > 0) || !(max > 0)){ estRow.style.display = 'none'; return; }
-
-    const token = ++estimateToken;
-    estRow.style.display = 'flex';
-    estVal.textContent = 'calculating…';
-    setDot('estDot', '');
-
-    const result = await exportImage();
-    if(token !== estimateToken) return; // a newer estimate superseded this one
-
-    estVal.textContent = `${result.kb.toFixed(1)}KB`;
-    setDot('estDot', result.ok ? 'ok' : 'bad');
-  }
-  const debouncedEstimate = debounce(updateEstimate, 350);
-
-  function markDirty(){
-    dirty = true;
-    stamp.classList.remove('show','bad');
-    setDot('chkKbDot','');
-    $('chkKbVal').textContent = img ? 'not generated yet' : 'Upload a photo to see this';
-  }
-  function setDot(id, state){
-    const d = $(id);
-    d.classList.remove('ok','bad');
-    if(state==='ok') d.classList.add('ok');
-    if(state==='bad') d.classList.add('bad');
-  }
-  function updateChecklist(){
-    if(!img) return;
-    $('chkDimVal').textContent = `${widthPx.value}×${heightPx.value}px`;
-    setDot('chkDimDot','ok');
-    $('chkDpiVal').textContent = `${dpiInput.value} dpi`;
-    setDot('chkDpiDot', '');
-  }
-
-  generateBtn.addEventListener('click', async () => {
-    if(!img) return;
-    generateBtn.disabled = true;
-    generateBtn.textContent = 'Generating…';
+function estimate(){
+  clearTimeout(estTimer);
+  const token = ++estToken;
+  if(!source || !specOk() || result) return;
+  estTimer = setTimeout(async () => {
     try{
-      const r = await exportImage();
-      $('chkDimVal').textContent = `${r.w}×${r.h}px`;
-      setDot('chkDimDot','ok');
-      $('chkDpiVal').textContent = `${r.dpi} dpi (embedded)`;
-      setDot('chkDpiDot', 'ok');
-      $('chkKbVal').textContent = `${r.kb.toFixed(1)}KB`;
-      setDot('chkKbDot', r.ok ? 'ok' : 'bad');
+      const r = await build();
+      if(token !== estToken || result) return;
+      $('dockText').textContent = t(r.ok ? 'dockOk' : 'dockBad', { w:r.w, h:r.h, kb:fmtKb(r.kb) }) + (edited ? ` (${t('dockEdited')})` : '');
+    } catch(_){}
+  }, 350);
+}
 
-      stamp.textContent = r.ok ? 'IN SPEC' : 'TOO BIG';
-      stamp.classList.toggle('bad', !r.ok);
-      stamp.classList.add('show');
+async function run(){
+  if(!source || busy || !specOk()) return null;
+  busy = true; touched = true;
+  note(null); renderDock();
+  const work = $('work'), vars = { w:spec.w, h:spec.h, min:spec.minKb, max:spec.maxKb };
+  const stage = s => { $('workText').textContent = t({ resize:'wResize', compress:'wCompress', pad:'wPad' }[s], vars); };
+  work.classList.add('on'); stage('resize');
+  const started = performance.now();
+  let r = null;
+  try{
+    await nextFrame();
+    r = await build(stage);
+  } catch(_){ note('failed'); }
+  busy = false;
+  setTimeout(() => work.classList.remove('on'), calm.matches ? 0 : Math.max(0, 700-(performance.now()-started)));
+  if(r && !r.ok){
+    const small = r.suggest;
+    note('tooBig', { kb:fmtKb(r.kb), max:spec.maxKb }, { action:{ key:'useSize', vars:small, run:() => {
+      spec.w = small.w; spec.h = small.h; edited = preset.id!=='custom'; fillSpec(); note(null); render();
+    } } });
+    $('note').scrollIntoView({ block:'center' });
+    r = null;
+  }
+  result = r;
+  render();
+  return r;
+}
 
-      if(!r.ok){
-        showNotice(`This image is still ${r.kb.toFixed(0)} KB at the lowest quality, above your ${maxKb.value} KB limit, so nothing was downloaded. Try a smaller pixel size such as ${r.suggest.w}×${r.suggest.h}.`);
-        return;
-      }
-      showNotice('');
+async function goClick(){
+  const r = await run();
+  if(!r) return;
+  const event = 'export-'+preset.id.replace(/_/g, '-');
+  if(mode==='set'){
+    setFiles[preset.id] = r;
+    track(event);
+    const next = SET_IDS.findIndex(id => !setFiles[id]);
+    if(next >= 0){ gotoSet(next); say(t('setStep', { n:next+1 })); }
+    else { base = source = result = null; render(); say(t('setDone')); }
+    $('setCard').scrollIntoView({ block:'start' });
+    return;
+  }
+  save(r.blob, r.name);
+  track(event);
+  showDone(true);
+}
 
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(r.blob);
-      a.download = fileName(r);
-      document.body.appendChild(a); a.click(); a.remove();
+function showDone(play){
+  const d = $('done'), r = result;
+  d.hidden = !(r && mode==='make');
+  if(d.hidden) return;
+  const v = { w:r.w, h:r.h, kb:fmtKb(r.kb), dpi:r.dpi, min:r.spec.minKb, max:r.spec.maxKb, exam:r.preset.exam, name:r.name };
+  const title = t(r.preset.id==='custom' ? 'doneCustom' : 'doneTitle', v);
+  const facts = ['fSize','fKb', ...(r.padded ? ['fPad'] : []), 'fDpi'];
+  d.innerHTML = `<div class="done-head"><svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26"/><path d="M15 27l8 8 15-17"/></svg><div><h2>${esc(title)}</h2><p>${esc(t('doneSum', v)).replace(v.kb+' KB', `<span id="countKb">${v.kb}</span> KB`)}</p></div></div>
+    <ul class="facts">${facts.map(f => `<li>${esc(t(f, v))}</li>`).join('')}</ul><p class="small file">${esc(t('saved', v))}</p>
+    <div class="btns"><button class="btn" type="button" id="againBtn">${esc(t('again'))}</button><button class="btn alt" type="button" id="anotherBtn">${esc(t('another'))}</button></div>`;
+  $('againBtn').onclick = () => save(r.blob, r.name);
+  $('anotherBtn').onclick = () => { base = source = result = null; slots = [null,null,null]; cleanOn = false; render(); scrollTo({ top:0 }); };
+  d.classList.toggle('play', !!play);
+  if(!play) return;
+  d.focus({ preventScroll:true }); d.scrollIntoView({ block:'nearest' });
+  say(`${title}. ${t('doneSum', v)}`);
+  if(calm.matches) return;
+  const n = $('countKb'), start = performance.now();
+  const tick = now => {
+    const k = Math.min(1, (now-start)/600);
+    n.textContent = k===1 ? v.kb : Math.round(r.kb*(1-Math.pow(1-k, 3)));
+    if(k < 1 && n.isConnected) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 
-      dirty = false;
-    } finally {
-      generateBtn.disabled = false;
-      generateBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M12 16l-4-4M12 16l4-4"/><path d="M4 18v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Generate &amp; Download';
-    }
+async function checkUpload(file){
+  if(!file) return;
+  touched = true;
+  runCheck(new Uint8Array(await file.arrayBuffer()), file, true);
+}
+function runCheck(bytes, file, count, fixed = false){
+  const c = ToSpec.checkFile(bytes, spec);
+  checked = { bytes, file, c, fixed };
+  if(count) track(Object.values(c.rows).every(r => r.ok) ? 'check-pass' : 'check-fail');
+  renderCheck(count);
+}
+function renderCheck(announce){
+  const out = $('checkOut');
+  out.hidden = mode!=='check' || !checked;
+  if(out.hidden) return;
+  const { c, fixed } = checked, i = c.info, r = spec.px_check || { mode:'none' };
+  const ok = Object.values(c.rows).every(x => x.ok);
+  const px = { exact:`${r.w}×${r.h} px`, min:t('minPx', r), range:t('rangePx', r), ratio:t('ratioPx', r), none:t('anyPx') }[r.mode];
+  const rows = [
+    ['format','cFormat', i.format==='unknown' ? t('unknown') : i.format.toUpperCase(), 'JPG'],
+    ['px','cPx', i.w ? `${i.w}×${i.h} px` : t('unknown'), px],
+    ['kb','cKb', `${c.kb.toFixed(1)} KB`, `${spec.minKb}–${spec.maxKb} KB`],
+    ['dpi','cDpi', i.dpi ? String(i.dpi) : t('none'), spec.dpi_min ? t('minDpi', { n:spec.dpi_min }) : t('anyDpi')]
+  ];
+  out.innerHTML = `<p class="verdict ${ok ? 'ok' : 'bad'}">${esc(t(fixed && ok ? 'fixed' : ok ? 'checkOk' : 'checkBad'))}</p><ul class="checks">${rows.map(([k, label, a, b]) =>
+    `<li><span role="img" aria-label="${t(c.rows[k].ok ? 'pass' : 'fail')}">${c.rows[k].ok ? '✅' : '❌'}</span><div><b>${esc(t(label))}</b><small>${esc(t('found', { a }))} · ${esc(t('needs', { b }))}</small></div></li>`).join('')}</ul>${ok ? '' : `<div class="btns"><button class="btn" type="button" id="fixBtn">${esc(t('fixIt'))}</button></div>`}`;
+  if(!ok) $('fixBtn').onclick = fixIt;
+  if(announce) say(t(ok ? 'checkOk' : 'checkBad'));
+}
+async function fixIt(){
+  $('fixBtn').disabled = true; $('fixBtn').textContent = t('working');
+  cleanOn = false;
+  view = freshView();
+  const r = await openFile(checked.file) ? await run() : null;
+  if(!r){ renderCheck(); return; }
+  save(r.blob, r.name);
+  track('export-'+preset.id.replace(/_/g, '-'));
+  runCheck(r.bytes, new File([r.blob], r.name, { type:'image/jpeg' }), false, true);
+  say(t('fixed'));
+}
+
+function gotoSet(i){
+  setStep = i;
+  const p = presets.find(x => x.id===SET_IDS[i]);
+  if(p) choose(p, false);
+}
+async function zipSet(){
+  const n = $('setNote');
+  n.hidden = true;
+  $('zipBtn').disabled = true;
+  try{
+    const JSZip = await loadScript(CDN.zip, 'JSZip');
+    const z = new JSZip();
+    SET_IDS.forEach(id => z.file(setFiles[id].name, setFiles[id].blob));
+    save(await z.generateAsync({ type:'blob' }), 'ibps_documents.zip');
+    track('zip-ibps-set');
+    say(t('zipSaved'));
+  } catch(_){ n.textContent = t('zipFail'); n.hidden = false; }
+  $('zipBtn').disabled = false;
+}
+
+function render(){
+  const p = preset, allSet = mode==='set' && setComplete() && !source, tri = isTriple();
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode===mode));
+  $('setCard').hidden = mode!=='set';
+  $('chooser').hidden = mode==='set';
+  $('exams').innerHTML = [...new Set(presets.map(x => x.exam)), 'custom'].map(e =>
+    `<button class="chip" type="button" data-exam="${e}" aria-pressed="${e===p.exam}">${esc(examName(e))}</button>`).join('');
+  $('docs').innerHTML = presets.filter(x => x.exam===p.exam).map(x =>
+    `<button class="doc" type="button" data-doc="${x.id}" aria-pressed="${x.id===p.id}"><b>${esc(tr(x,'document'))}</b><small>${x.w}×${x.h} px · ${x.minKb}–${x.maxKb} KB</small></button>`).join('');
+  renderInfo();
+  if(mode==='set') renderSet(allSet);
+  $('tripleSeg').hidden = !tri;
+  document.querySelectorAll('[data-triple]').forEach(b => b.setAttribute('aria-pressed', b.dataset.triple===triple));
+  $('oneUpload').hidden = tri && triple==='three';
+  $('slots').hidden = !(tri && triple==='three');
+  if(!$('slots').hidden) renderSlots();
+  $('uploadCard').hidden = $('chooseCard').hidden = allSet;
+  $('uploadTitle').textContent = mode==='check' ? t('uploadCheck') : t('uploadTitle', { doc:docName(p) });
+  $('dropTitle').textContent = t(mode==='check' ? 'dropCheck' : base ? 'dropAgain' : 'drop');
+  $('adjust').hidden = mode==='check' || !source;
+  $('sizes').hidden = mode==='check' ? p.id!=='custom' : allSet;
+  $('cleanRow').hidden = !canClean() || (tri && triple==='three');
+  $('clean').checked = cleanOn; $('fit').checked = view.fit;
+  $('zoom').value = Math.round(view.zoom*100);
+  $('resetSpec').hidden = !edited;
+  $('dimW').textContent = `${spec.w} px`; $('dimH').textContent = `${spec.h} px`;
+  if(!specOk()) note('badSpec'); else if(noteKey?.key==='badSpec') note(null);
+  paint(); showDone(false); renderCheck(); renderDock(); estimate();
+  const step = result || allSet ? 4 : source ? 3 : touched ? 2 : 1;
+  $('steps').hidden = mode==='check';
+  [...$('steps').children].forEach((li, i) => {
+    li.className = i+1 < step ? 'done' : i+1===step ? 'now' : '';
+    if(i+1===step) li.setAttribute('aria-current','step'); else li.removeAttribute('aria-current');
   });
+}
+function renderDock(){
+  $('dock').hidden = mode==='check' || (mode==='set' && setComplete() && !source);
+  $('go').disabled = !source || busy || !specOk();
+  $('go').textContent = t(busy ? 'working' : mode==='set' ? 'goNext' : 'go');
+  $('dockText').textContent = !source ? t('dockEmpty') : result ? t('dockOk', { w:result.w, h:result.h, kb:fmtKb(result.kb) }) : t('dockWait');
+}
+function renderSet(allSet){
+  $('setList').innerHTML = SET_IDS.map((id, i) => {
+    const x = presets.find(q => q.id===id), f = setFiles[id];
+    if(f && !f.url) f.url = URL.createObjectURL(f.blob);
+    return `<li><button type="button" data-step="${i}" ${i===setStep && !allSet ? 'aria-current="step"' : ''}>${f ? `<img src="${f.url}" alt="">` : `<i>${i+1}</i>`}<span>${f ? '<span class="ok">✓</span> ' : ''}${esc(x ? tr(x,'document') : '')}</span></button></li>`;
+  }).join('');
+  $('setEnd').hidden = !setComplete();
+}
+function renderSlots(){
+  $('slots').innerHTML = slots.map((s, i) => `<div><input class="sr" type="file" id="slot${i}" data-slot="${i}" accept="image/*,.heic,.heif"><label class="slot ${s ? 'full' : ''}" for="slot${i}"><span>${esc(t(s ? 'change' : 'slot', { n:i+1 }))}</span></label></div>`).join('');
+  slots.forEach((s, i) => {
+    if(!s) return;
+    const k = Math.min(1, 220/s.width);
+    $('slots').children[i].querySelector('label').style.backgroundImage = `url(${ToSpec.draw(s, s.width*k, s.height*k, { fit:true }).toDataURL('image/jpeg', .7)})`;
+  });
+}
+function renderInfo(){
+  const p = preset, key = p.id+lang;
+  if(key===infoKey) return;
+  infoKey = key;
+  if(p.id==='custom'){ $('info').innerHTML = `<p class="ask">${esc(t('customInfo'))}</p>`; return; }
+  const li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`, n = tr(p,'notes');
+  $('info').innerHTML = `<div class="badge ${p.verified ? '' : 'warn'}">${esc(p.verified ? t('verified', { date:fmtDate(p.verified_on) }) : t('unverified'))}<br><a href="${esc(p.source_url)}" target="_blank" rel="noopener">${esc(t(p.verified ? 'openNotice' : 'sourceTried'))}</a> <span>(${esc(p.source_title)})</span></div>
+    <div class="ask"><h3>${esc(t('asking'))}</h3><p>${esc(tr(p,'explain_en'))}</p></div>
+    <details ${innerWidth >= 900 ? 'open' : ''}><summary>${esc(t('rules'))}</summary>${li(tr(p,'rules'))}${n ? `<p class="small">${esc(n)}</p>` : ''}</details>
+    <details><summary>${esc(t('reject'))}</summary>${li(tr(p,'rejections_en'))}<p class="small"><a href="${esc(p.rejections_url)}" target="_blank" rel="noopener">${esc(t('rejectSrc'))}</a></p></details>`;
+}
 
-  updateTitleblock();
-  updateChecklist();
-  applyPreset(presetSelect.value);
+$('langBtn').onclick = () => { lang = lang==='hi' ? 'en' : 'hi'; store.set('tospec-lang', lang); applyText(); };
+document.querySelectorAll('[data-mode]').forEach(b => { b.onclick = () => {
+  if(mode===b.dataset.mode) return;
+  mode = b.dataset.mode; result = null; note(null); touched = true;
+  if(mode==='set'){ const i = SET_IDS.findIndex(id => !setFiles[id]); if(i>=0) gotoSet(i); else base = source = null; }
+  if(mode==='check'){ base = source = null; cleanOn = false; if(edited){ spec = { ...preset }; edited = false; fillSpec(); } }
+  render();
+}; });
+$('exams').onclick = e => {
+  const x = e.target.closest('[data-exam]')?.dataset.exam;
+  if(!x) return;
+  touched = true;
+  choose(x==='custom' ? CUSTOM : presets.find(p => p.exam===x));
+  $('exams').querySelector(`[data-exam="${x}"]`)?.focus();
+};
+$('docs').onclick = e => {
+  const id = e.target.closest('[data-doc]')?.dataset.doc;
+  if(!id) return;
+  touched = true;
+  choose(presets.find(p => p.id===id));
+  $('docs').querySelector(`[data-doc="${id}"]`)?.focus();
+};
+$('setList').onclick = e => { const b = e.target.closest('[data-step]'); if(b) gotoSet(+b.dataset.step); };
+$('zipBtn').onclick = zipSet;
+$('setReset').onclick = () => {
+  Object.values(setFiles).forEach(f => f.url && URL.revokeObjectURL(f.url));
+  setFiles = {}; gotoSet(0); scrollTo({ top:0 });
+};
+document.querySelectorAll('[data-triple]').forEach(b => { b.onclick = () => {
+  if(triple===b.dataset.triple) return;
+  triple = b.dataset.triple; result = null; note(null); cleanOn = false;
+  refreshSource(); render();
+}; });
+$('slots').addEventListener('change', e => { if(e.target.dataset.slot) openFile(e.target.files[0], +e.target.dataset.slot); });
+const pick = f => mode==='check' ? checkUpload(f) : openFile(f);
+$('file').addEventListener('change', e => { pick(e.target.files[0]); e.target.value = ''; });
+['dragover','dragleave','drop'].forEach(type => $('drop').addEventListener(type, e => {
+  e.preventDefault();
+  $('drop').classList.toggle('drag', type==='dragover');
+  if(type==='drop') pick(e.dataTransfer.files[0]);
+}));
+['dragover','drop'].forEach(type => window.addEventListener(type, e => e.preventDefault()));
+$('clean').onchange = async e => {
+  cleanOn = e.target.checked; result = null; note(null);
+  if(cleanOn){ $('workText').textContent = t('cleanWork'); $('work').classList.add('on'); await nextFrame(); await nextFrame(); }
+  else view = freshView();
+  refreshSource(); render();
+  setTimeout(() => $('work').classList.remove('on'), calm.matches ? 0 : 450);
+};
+$('fit').onchange = e => { view = { fit:e.target.checked, zoom:1, offX:0, offY:0 }; result = null; render(); };
+$('zoom').oninput = e => { view.zoom = e.target.value/100; result = null; render(); };
+$('rotate').onclick = () => {
+  if(!source) return;
+  if(isTriple() && triple==='three') slots = slots.map(ToSpec.rotate); else base = ToSpec.rotate(base);
+  view = { ...view, zoom:1, offX:0, offY:0 }; result = null;
+  refreshSource(); render();
+};
+['w','h','wcm','hcm','dpi','minKb','maxKb'].forEach(id => $(id).addEventListener('input', () => onSpec(id)));
+$('resetSpec').onclick = () => { spec = { ...preset }; edited = false; result = null; fillSpec(); render(); };
+$('go').onclick = goClick;
+
+function move(dx, dy){
+  view.offX += dx; view.offY += dy;
+  if(result){ result = null; render(); } else { paint(); estimate(); }
+}
+$('frame').addEventListener('pointerdown', e => {
+  if(!$('frame').classList.contains('move')) return;
+  drag = [e.clientX, e.clientY]; $('frame').setPointerCapture(e.pointerId);
+});
+$('frame').addEventListener('pointermove', e => {
+  if(!drag) return;
+  move((e.clientX-drag[0])/$('frame').clientWidth, (e.clientY-drag[1])/$('frame').clientHeight);
+  drag = [e.clientX, e.clientY];
+});
+['pointerup','pointercancel'].forEach(x => $('frame').addEventListener(x, () => { drag = null; }));
+$('frame').addEventListener('keydown', e => {
+  const d = { ArrowLeft:[-.02,0], ArrowRight:[.02,0], ArrowUp:[0,-.02], ArrowDown:[0,.02] }[e.key];
+  if(d && $('frame').classList.contains('move')){ e.preventDefault(); move(...d); }
+  if(['+','=','-'].includes(e.key)){ e.preventDefault(); view.zoom = Math.max(1, Math.min(3, view.zoom+(e.key==='-' ? -.1 : .1))); result = null; render(); }
+});
+window.addEventListener('resize', paint);
+
+async function start(){
+  applyText();
+  try{
+    const r = await fetch('presets.json');
+    if(!r.ok) throw new Error('presets');
+    presets = (await r.json()).presets;
+    const want = mode==='set' ? 'ibps_photo' : params.get('preset') || 'ibps_photo';
+    touched = !!params.get('preset');
+    choose(want==='custom' ? CUSTOM : presets.find(p => p.id===want) || presets[0]);
+  } catch(_){ choose(CUSTOM); note('presetFail'); }
+}
+start();
 })();
 </script>
 </body>

@@ -4,12 +4,43 @@
 
 ToSpec does it in one step. Pick your exam preset (taken from the official notification PDFs), crop, and download a JPEG that passes the portal's checks. It comes in two forms:
 
-- **`frontend/index.html`**: a zero-install browser tool. The image never leaves your device.
+- **`docs/`**: a zero-install browser tool, served by GitHub Pages. The image never leaves your device.
 - **`api/`**: a FastAPI service with the same logic, plus **batch processing** (many photos → one zip) that a browser-only version can't do.
 
 ![ToSpec: preset picker, crop frame and compliance checks](docs/screenshot.png)
 
 **Stack:** FastAPI · Pillow · SQLAlchemy + asyncpg · PostgreSQL · Docker Compose · vanilla JS + Canvas API
+
+## Web app (`docs/`)
+
+- `docs/index.html` holds the whole app: markup, styles and script, with no
+  framework and no build step. The image engine sits in its own
+  `<script id="engine">` block, so the tests can load exactly the code the
+  page runs.
+- `docs/presets.json` holds every preset: sizes, plain-language rules and
+  explainers in English and Hindi, rejection reasons, the official source URL
+  (with page number), `verified` and `verified_on`. Change values there, and
+  only after reading the official notice.
+- **Minimum KB is always reached.** If a small image is still under the
+  minimum at quality 1.0, the file is padded with JPEG comment (COM) segments
+  placed after the JFIF header. The pixels do not change. The target is the
+  minimum + 1 KB, or the middle of the range when it is narrow.
+- **KB means both 1000 and 1024 bytes, safely.** Portals differ, so the
+  output is at least `minKb × 1024` bytes and, when the range allows, at most
+  `maxKb × 1000` bytes, which passes either reading.
+- A file that is still too big at the lowest quality is never downloaded.
+  The user gets a pixel size that was tested to fit.
+- Optional CDN scripts, both loaded with SRI hashes and only when needed:
+  JSZip 3.10.2 (IBPS set ZIP) and heic2any 0.0.4 (iPhone photos).
+
+### Tests
+
+Serve the repo root and open the test page:
+
+```bash
+python -m http.server 8080
+# then open http://localhost:8080/tests/size.test.html
+```
 
 ## Highlights
 
@@ -25,8 +56,10 @@ ToSpec does it in one step. Pick your exam preset (taken from the official notif
   the presets table)
 - `db/init.sql` — creates and seeds the `presets` table on first Postgres
   startup
-- `frontend/index.html` — the original client-side tool, unmodified, kept
-  here for convenience
+- `docs/` — the web app and the single source for it (GitHub Pages serves
+  this folder). `frontend/` was a copy and has been removed
+- `tests/size.test.html` — browser tests for the size, padding, DPI and
+  checker logic
 - `docker-compose.yml` — `api` + `db` services
 
 ## Logic parity with the client-side tool
@@ -132,9 +165,9 @@ curl -X POST http://localhost:8000/presets \
   }'
 ```
 
-## Wiring the existing HTML frontend to this API
+## Wiring the web app to this API
 
-`frontend/index.html` currently does everything client-side and never makes
+`docs/index.html` currently does everything client-side and never makes
 a network call. To point it at this API instead of (or alongside) its local
 Canvas logic, the only place to touch is the `exportImage()` function and the
 `generateBtn` click handler — replace the local canvas encode with a
