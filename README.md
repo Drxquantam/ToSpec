@@ -11,6 +11,13 @@ ToSpec does it in one step. Pick your exam preset (taken from the official notif
 
 **Stack:** FastAPI · Pillow · SQLAlchemy + asyncpg · PostgreSQL · Docker Compose · vanilla JS + Canvas API
 
+## Browser extension (`extension/`)
+
+ToSpec Vault keeps your links and documents on your device and attaches them to
+job and exam forms, resized to each field's limits. It reuses the web app's
+engine and presets. See [extension/README.md](extension/README.md) for how to
+load it, what each permission is for, and the Aadhaar, PAN and bank rules.
+
 ## Web app (`docs/`)
 
 - `docs/index.html` holds the whole app: markup, styles and script, with no

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workday-style test form</title>
+<style>
+body{ font:16px/1.5 system-ui,sans-serif; max-width:720px; margin:24px auto; padding:0 16px; color:#16202e; }
+[data-automation-id="file-upload-drop-zone"]{ border:2px dashed #8fa8c2; border-radius:8px; padding:24px; text-align:center; margin:8px 0; }
+button{ min-height:40px; padding:0 16px; }
+li{ margin:4px 0; }
+</style>
+</head>
+<body>
+<h1>My Experience</h1>
+<p>This page imitates a Workday application: file inputs are hidden, sit inside a drop zone, show up after the page loads, and the page keeps its own list of uploaded files.</p>
+<div id="app">Loading…</div>
+<script>
+const state = { resume:[], cover:[] };
+function section(key, title, help){
+  return `<section data-automation-id="${key}Section"><h2>${title}</h2>
+    <div data-automation-id="file-upload-drop-zone"><p>${help}</p>
+      <button type="button" data-automation-id="select-files" data-for="${key}">Select files</button>
+      <input type="file" data-automation-id="file-upload-input-ref" data-key="${key}" style="display:none" ${key === 'cover' ? 'multiple' : ''}>
+    </div><ul data-automation-id="${key}-list"></ul></section>`;
+}
+setTimeout(() => {
+  document.getElementById('app').innerHTML =
+    section('resume', 'Resume/CV', 'Drop file here or select. Max file size 5MB. Accepted: PDF, DOC, DOCX') +
+    section('cover', 'Cover letter and other documents', 'Upload documents (PDF only, max 1 MB each)');
+  document.querySelectorAll('[data-automation-id="select-files"]').forEach(b => b.onclick = () => document.querySelector(`input[data-key="${b.dataset.for}"]`).click());
+  document.querySelectorAll('input[data-key]').forEach(i => i.addEventListener('change', () => {
+    state[i.dataset.key].push(...[...i.files].map(f => `${f.name} (${(f.size/1024).toFixed(1)} KB)`));
+    document.querySelector(`[data-automation-id="${i.dataset.key}-list"]`).innerHTML = state[i.dataset.key].map(x => `<li data-automation-id="uploaded">${x}</li>`).join('');
+  }));
+}, 1200);
+</script>
+</body>
+</html>

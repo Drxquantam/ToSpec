@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToSpec Vault</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar"><b class="brand">ToSpec Vault</b><button class="ghost" id="langBtn" type="button"></button></div>
+  <p data-i18n="tagline"></p>
+</header>
+<nav class="tabs" role="tablist" data-i18n-label="sections">
+  <button role="tab" type="button" data-tab="page" data-i18n="tabPage"></button>
+  <button role="tab" type="button" data-tab="links" data-i18n="tabLinks"></button>
+  <button role="tab" type="button" data-tab="docs" data-i18n="tabDocs"></button>
+  <button role="tab" type="button" data-tab="settings" data-i18n="tabSettings"></button>
+</nav>
+<main>
+  <p class="sr" id="live" role="status" aria-live="polite"></p>
+  <div class="note" id="note" role="alert" hidden></div>
+  <section id="page" role="tabpanel"></section>
+  <section id="links" role="tabpanel" hidden></section>
+  <section id="docs" role="tabpanel" hidden></section>
+  <section id="settings" role="tabpanel" hidden></section>
+</main>
+<input class="sr" type="file" id="fileInput" tabindex="-1" aria-hidden="true">
+<input class="sr" type="file" id="importInput" accept=".zip,application/zip" tabindex="-1" aria-hidden="true">
+<script src="lib/rules.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/db.js"></script>
+<script src="lib/pdf.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>
