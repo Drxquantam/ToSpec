@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToSpec Vault</title>
+<link rel="stylesheet" href="dock.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand">Vault</span>
+  <span class="count" id="count"></span>
+  <button class="icon" type="button" id="setBtn" data-act="settings" aria-label="Settings" aria-pressed="false"></button>
+  <button class="icon" type="button" id="foldBtn" data-act="collapse" aria-label="Collapse to the edge (Esc)" title="Collapse (Esc)"></button>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importInput" accept="application/json,.json" hidden>
+<script src="lib/rules.js"></script>
+<script src="vault.js"></script>
+</body>
+</html>

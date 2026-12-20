@@ -1,65 +1,61 @@
-const FILES = ['lib/rules.js', 'content.js'];
-const SELF = chrome.runtime.getURL('');
+const SCRIPT = 'dock.js';
+const EVERY = 'vault-every-site';
 
-chrome.runtime.onInstalled.addListener(() => {
-  chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick:false }).catch(() => {});
-});
+async function migrate(){
+  const have = await chrome.storage.local.get('nodes');
+  if(Array.isArray(have.nodes)) return;
+  const nodes = await new Promise(ok => {
+    let r;
+    try{ r = indexedDB.open('tospec-vault'); } catch(_){ return ok([]); }
+    r.onupgradeneeded = () => { r.transaction.abort(); };
+    r.onerror = () => ok([]);
+    r.onsuccess = () => {
+      const db = r.result;
+      if(!db.objectStoreNames.contains('nodes')){ db.close(); return ok([]); }
+      const q = db.transaction('nodes').objectStore('nodes').getAll();
+      q.onsuccess = () => { db.close(); ok(q.result || []); };
+      q.onerror = () => { db.close(); ok([]); };
+    };
+  });
+  await chrome.storage.local.set({ nodes });
+}
 
-async function inject(tabId){
+chrome.runtime.onInstalled.addListener(() => { migrate(); });
+chrome.runtime.onStartup.addListener(() => { migrate(); });
+
+async function toggle(tab, how = 'toggle'){
+  if(!tab?.id) return;
   try{
-    await chrome.scripting.executeScript({ target:{ tabId, allFrames:true }, files:FILES });
-    return { ok:true };
+    await chrome.scripting.executeScript({ target:{ tabId:tab.id }, files:[SCRIPT] });
+    await chrome.tabs.sendMessage(tab.id, { type:'dock', how });
   } catch(_){
-    try{
-      await chrome.scripting.executeScript({ target:{ tabId }, files:FILES });
-      return { ok:true, topOnly:true };
-    } catch(e){ return { ok:false, error:String(e.message || e) }; }
+    const [open] = await chrome.tabs.query({ url:chrome.runtime.getURL('dock.html') + '*' });
+    if(open) return chrome.windows.update(open.windowId, { focused:true });
+    chrome.windows.create({ url:chrome.runtime.getURL('dock.html?window=1'), type:'popup', width:400, height:720 });
   }
 }
 
-async function frames(tabId){
-  const key = 'fields:' + tabId;
-  return (await chrome.storage.session.get(key))[key] || {};
+chrome.action.onClicked.addListener(tab => toggle(tab));
+chrome.commands.onCommand.addListener((cmd, tab) => { if(cmd === 'toggle-dock') toggle(tab); });
+
+async function setEverySite(on){
+  const have = await chrome.scripting.getRegisteredContentScripts({ ids:[EVERY] });
+  if(have.length) await chrome.scripting.unregisterContentScripts({ ids:[EVERY] });
+  if(on) await chrome.scripting.registerContentScripts([{ id:EVERY, matches:['https://*/*', 'http://*/*'], js:[SCRIPT], runAt:'document_idle', persistAcrossSessions:true }]);
 }
 
-function siteId(origin){
-  return 'vault-' + [...origin].reduce((h, c) => (h*31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
-}
-
-async function setAlwaysOn(origin, on){
-  const id = siteId(origin);
-  const have = await chrome.scripting.getRegisteredContentScripts({ ids:[id] });
-  if(have.length) await chrome.scripting.unregisterContentScripts({ ids:[id] });
-  if(on) await chrome.scripting.registerContentScripts([{ id, matches:[origin + '/*'], js:FILES, allFrames:true, runAt:'document_idle', persistAcrossSessions:true }]);
-}
-
-chrome.tabs.onRemoved.addListener(tabId => chrome.storage.session.remove('fields:' + tabId));
-chrome.tabs.onUpdated.addListener((tabId, info) => { if(info.status === 'loading') chrome.storage.session.remove('fields:' + tabId); });
+chrome.permissions.onRemoved.addListener(p => { if(p.origins?.length) setEverySite(false).catch(() => {}); });
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
-  const fromPage = !!sender.tab && sender.id === chrome.runtime.id && !String(sender.url || '').startsWith(SELF);
-  const fromUs = String(sender.url || '').startsWith(SELF);
-  if(fromPage && msg.type === 'pick') chrome.sidePanel.open({ tabId:sender.tab.id }).catch(() => {});
+  if(!String(sender.url || '').startsWith(chrome.runtime.getURL(''))) return false;
   (async () => {
-    if(fromPage && msg.type === 'fields'){
-      const all = await frames(sender.tab.id);
-      all[sender.frameId] = { host:String(msg.host || ''), origin:/^https?:\/\//.test(msg.origin) ? msg.origin : null, fields:Array.isArray(msg.fields) ? msg.fields.slice(0, 50) : [], at:Date.now() };
-      for(const f of Object.keys(all)) if(f !== String(sender.frameId) && Date.now() - all[f].at > 600000) delete all[f];
-      await chrome.storage.session.set({ ['fields:' + sender.tab.id]:all });
-      return { ok:true };
-    }
-    if(fromPage && (msg.type === 'pick' || msg.type === 'drop')){
-      const pending = { tabId:sender.tab.id, frameId:sender.frameId, fieldId:msg.fieldId, docId:msg.docId || null, at:Date.now() };
-      await chrome.storage.session.set({ pending });
-      return { ok:true };
-    }
-    if(fromUs && msg.type === 'inject') return inject(msg.tabId);
-    if(fromUs && msg.type === 'frames') return frames(msg.tabId);
-    if(fromUs && msg.type === 'alwaysOn'){ await setAlwaysOn(msg.origin, msg.on); return { ok:true }; }
-    if(fromUs && msg.type === 'resetAll'){
-      const all = await chrome.scripting.getRegisteredContentScripts();
-      if(all.length) await chrome.scripting.unregisterContentScripts({ ids:all.map(s => s.id) });
-      await chrome.storage.session.clear();
+    if(msg.type === 'everySite'){ await setEverySite(!!msg.on); return { ok:true }; }
+    if(msg.type === 'everySiteState') return { on:(await chrome.scripting.getRegisteredContentScripts({ ids:[EVERY] })).length > 0 };
+    if(msg.type === 'resetAll'){
+      await setEverySite(false);
+      await chrome.storage.local.clear();
+      await chrome.storage.local.set({ nodes:[] });
+      await new Promise(ok => { const r = indexedDB.deleteDatabase('tospec-vault'); r.onsuccess = r.onerror = r.onblocked = () => ok(); });
       return { ok:true };
     }
     return { ok:false };
