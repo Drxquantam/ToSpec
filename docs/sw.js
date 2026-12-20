@@ -1,6 +1,6 @@
-const VERSION = 'tospec-v2-1';
+const VERSION = 'tospec-v3-1';
 const SHELL = [
-  './', 'index.html', 'presets.json', 'manifest.json',
+  './', 'index.html', 'presets.json', 'manifest.json', 'fonts/bricolage.woff2',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
   'ibps-po-clerk-photo-signature-thumb-declaration/', 'ssc-signature-10-20-kb/', 'upsc-cse-photo-signature/', 'rrb-signature-30-49-kb/',
   'https://cdn.jsdelivr.net/npm/jszip@3.10.2/dist/jszip.min.js'
