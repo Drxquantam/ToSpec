@@ -8,14 +8,14 @@
 </head>
 <body>
 <header class="top">
-  <div class="bar"><b class="brand">ToSpec Vault</b><button class="ghost" id="langBtn" type="button"></button></div>
-  <p data-i18n="tagline"></p>
+  <b class="brand">Vault</b>
+  <button class="pill" id="langBtn" type="button"></button>
+  <button class="icon ghost" id="gearBtn" type="button" data-tab="settings"></button>
 </header>
 <nav class="tabs" role="tablist" data-i18n-label="sections">
-  <button role="tab" type="button" data-tab="page" data-i18n="tabPage"></button>
-  <button role="tab" type="button" data-tab="links" data-i18n="tabLinks"></button>
-  <button role="tab" type="button" data-tab="docs" data-i18n="tabDocs"></button>
-  <button role="tab" type="button" data-tab="settings" data-i18n="tabSettings"></button>
+  <button role="tab" type="button" data-tab="page"><span data-i18n="tabPage"></span><span class="n"></span></button>
+  <button role="tab" type="button" data-tab="links"><span data-i18n="tabLinks"></span><span class="n"></span></button>
+  <button role="tab" type="button" data-tab="docs"><span data-i18n="tabDocs"></span><span class="n"></span></button>
 </nav>
 <main>
   <p class="sr" id="live" role="status" aria-live="polite"></p>
@@ -23,7 +23,7 @@
   <section id="page" role="tabpanel"></section>
   <section id="links" role="tabpanel" hidden></section>
   <section id="docs" role="tabpanel" hidden></section>
-  <section id="settings" role="tabpanel" hidden></section>
+  <section id="settings" hidden></section>
 </main>
 <input class="sr" type="file" id="fileInput" tabindex="-1" aria-hidden="true">
 <input class="sr" type="file" id="importInput" accept=".zip,application/zip" tabindex="-1" aria-hidden="true">

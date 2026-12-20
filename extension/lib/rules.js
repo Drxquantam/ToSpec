@@ -25,12 +25,12 @@
     let m = s.match(new RegExp(`(\\d+(?:[.,]\\d+)?)\\s*${KB}?\\s*(?:-|–|—|to|and|~)\\s*(\\d+(?:[.,]\\d+)?)\\s*${KB}`, 'i'));
     if(m){ out.minKb = toKb(m[1], m[2] || m[4]); out.maxKb = toKb(m[3], m[4]); }
     if(out.maxKb === null){
-      m = s.match(new RegExp(`(?:max(?:imum)?|up\\s*to|upto|not\\s+(?:more\\s+than|exceed(?:ing)?)|less\\s+than|under|within|limit|≤|<=?)[^0-9]{0,24}?(\\d+(?:[.,]\\d+)?)\\s*${KB}`, 'i'))
+      m = s.match(new RegExp(`(?:max(?:imum)?|up\\s*to|upto|(?:not|no)\\s+(?:more\\s+than|exceed(?:ing)?)|less\\s+than|under|within|limit|≤|<=?)[^0-9]{0,24}?(\\d+(?:[.,]\\d+)?)\\s*${KB}`, 'i'))
         || s.match(new RegExp(`(\\d+(?:[.,]\\d+)?)\\s*${KB}\\s*(?:max(?:imum)?|or\\s+less|limit)`, 'i'));
       if(m) out.maxKb = toKb(m[1], m[2]);
     }
     if(out.minKb === null){
-      m = s.match(new RegExp(`(?:min(?:imum)?|at\\s+least|more\\s+than|not\\s+less\\s+than)[^0-9]{0,24}?(\\d+(?:[.,]\\d+)?)\\s*${KB}`, 'i'));
+      m = s.match(new RegExp(`(?:min(?:imum)?|at\\s+least|(?<!\\b(?:not|no)\\s+)more\\s+than|not\\s+less\\s+than)[^0-9]{0,24}?(\\d+(?:[.,]\\d+)?)\\s*${KB}`, 'i'));
       if(m) out.minKb = toKb(m[1], m[2]);
     }
     m = s.match(/(\d{2,4})\s*(?:px|pixels?)?\s*[x×*]\s*(\d{2,4})(?!\s*(?:cm|mm|in|inch))\s*(px|pixels?)?/i);

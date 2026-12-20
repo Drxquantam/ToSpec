@@ -1,60 +1,77 @@
 const STR = {
   en:{
-    lang:'हिन्दी', tagline:'Your links and documents, on this device only.', sections:'Sections',
-    tabPage:'This page', tabLinks:'Links', tabDocs:'Documents', tabSettings:'Settings',
-    noFields:'No upload fields found on this page yet.', connect:'Connect to this page', connectHint:'If nothing happens, click the ToSpec Vault icon in the toolbar and choose “Open Vault on this page”.', cannot:'This page can’t be used with extensions (for example the Chrome Web Store or a browser settings page).',
-    field:'Upload field', detected:'Found on the page', nothingFound:'No limits found on the page', anyType:'any file type', maxKb:'up to {n} KB', minKb:'at least {n} KB', px:'{w}×{h} px', official:'Using official {exam} limits',
-    change:'Change the limits', types:'File types (for example jpg, pdf)', min:'Smallest (KB)', max:'Largest (KB)', w:'Width (px)', h:'Height (px)', saveLimits:'Use these limits', resetLimits:'Back to what the page says',
-    pickDoc:'Document to attach', noDocs:'Add documents in the Documents tab first.', attach:'Attach', show:'Show on page', working:'Preparing…',
-    attached:'Attached {name} ({kb} KB).', attachFail:'The page did not accept the file. Try clicking the upload box on the page first, then attach again.', gone:'This upload field is no longer on the page. Reload the page and try again.',
-    needImage:'This field takes images only, and this document is a PDF. Add a JPG version of it.', wrongType:'This field does not accept {type} files.', pdfTooBig:'This PDF is {kb} KB, above the {max} KB limit. Add a smaller version of it.', tooBig:'This can’t be made small enough for {max} KB at {w}×{h} px.', heic:'iPhone photos (HEIC) can’t be converted here. Convert it on the ToSpec website first.', openFail:'This image could not be opened.',
-    asking:'What is this asking for?', rules:'Rules', aadhaarField:'This field asks for Aadhaar.', digilocker:'Use DigiLocker',
+    lang:'हिन्दी', settings:'Settings', sections:'Sections',
+    tabPage:'This page', tabLinks:'Links', tabDocs:'Files',
+    noFields:'No upload boxes found on this page', connect:'Scan this page', connectHint:'Open a form with an upload box, then press Scan.', cannot:'Browser pages like the Chrome Web Store can’t be scanned.',
+    field:'Upload box', anyType:'Any file', maxKb:'≤ {n}', minKb:'≥ {n}', px:'{w}×{h} px', official:'{exam} official size',
+    change:'Change the limits', types:'File types', min:'Min KB', max:'Max KB', w:'Width px', h:'Height px', saveLimits:'Use these limits', resetLimits:'Use the page’s limits',
+    noDocs:'Add files in the Files tab first.', attach:'Attach', show:'Find on page', working:'Fitting…',
+    attached:'Attached {name}, {kb} KB', attachFail:'The page didn’t take the file. Click its upload box once, then attach again.', gone:'This upload box is gone. Reload the page and scan again.',
+    needImage:'This box takes images only. Add a JPG of this document.', wrongType:'This box doesn’t take {type} files.', pdfTooBig:'This PDF is {kb} KB and the box allows {max} KB. Add a smaller copy.', tooBig:'Can’t get this under {max} KB at {w}×{h} px.', heic:'iPhone photos (HEIC) can’t be converted here. Convert it on the ToSpec website first.', openFail:'This image couldn’t be opened.',
+    asking:'What is this asking for?', digilocker:'Use DigiLocker',
     blocked_aadhaar:'For your safety, ToSpec Vault doesn’t store Aadhaar. Use DigiLocker when a form asks for it.', blocked_pan:'For your safety, ToSpec Vault doesn’t store PAN card details.', blocked_bank:'For your safety, ToSpec Vault doesn’t store bank account details.',
-    linksTitle:'Your links', linksEmpty:'Keep the links forms ask for: GitHub, each project’s repo and live link, LinkedIn, portfolio, Drive files.', starter:'Start with GitHub, LinkedIn, LeetCode, Portfolio', addGroup:'Add a link or group', addChild:'Add inside', title:'Name', url:'Link (optional for a group)', save:'Save', cancel:'Cancel', copy:'Copy', copied:'Copied', edit:'Edit', up:'Move up', down:'Move down', del:'Delete', sure:'Tap again to delete', badUrl:'Links must start with https:// or http://', needTitle:'Give it a name.',
-    docsTitle:'Your documents', docsHint:'Degree, marksheets, certificates, photo, signature and resume versions. Drag one onto a page, or use “Attach” on the This page tab.', cat:'Type', label:'Name it (for example “Resume, on-campus”)', addFile:'Choose a file', added:'Saved {name}.', tooLarge:'Files must be under 25 MB.', download:'Save a copy',
+    ghTitle:'Bring in your GitHub', ghHint:'Adds your profile, every public repo and its live site.', ghUser:'GitHub username', ghImport:'Import', ghSync:'Sync', ghChange:'Change', ghSynced:'@{login}, {n} repos', ghWorking:'Importing…', ghDone:'Imported {n} repos from @{login}.', ghNotFound:'No GitHub account called “{login}”.', ghLimit:'GitHub is limiting requests right now. Try again in an hour.', ghFail:'Couldn’t reach GitHub. Check your connection and try again.', ghBad:'Usernames use letters, numbers and single dashes.',
+    search:'Search links', noMatch:'No links match “{q}”.', starter:'Or start with LinkedIn, LeetCode and Portfolio',
+    addLink:'Add a link', addChild:'Add inside', title:'Name', url:'Link', urlHint:'Leave empty to make a group', save:'Save', cancel:'Cancel', copy:'Copy', copied:'Copied', open:'Open', edit:'Edit', up:'Move up', down:'Move down', del:'Delete', sure:'Delete for sure', more:'More for {name}', expand:'Show what’s inside {name}', inside:'{n} inside', badUrl:'Links start with https:// or http://', needTitle:'Give it a name.', live:'Live site',
+    addTitle:'Add a file', cat:'Type', label:'Name (optional)', labelHint:'Resume, on-campus', addFile:'Choose file', added:'Saved {name}.', tooLarge:'Files must be under 25 MB.', download:'Save a copy', filesEmpty:'Your resume, degree, marksheets, photo and signature go here. Drag any of them onto a form.',
     cat_resume:'Resume', cat_degree:'Degree', cat_marksheet:'Marksheet', cat_certificate:'Certificate', cat_photo:'Photo or signature', cat_other:'Other',
-    alwaysTitle:'Run on a site automatically', alwaysHint:'Normally the Vault only reads a page after you click its icon there. You can let it run by itself on sites you trust.', alwaysOn:'Always run on {site}', alwaysNone:'Open a site and connect to it first.', sites:'Sites where it runs by itself', remove:'Stop',
-    backupTitle:'Backup', backupHint:'Save everything to one ZIP file, or bring a backup back.', exportBtn:'Export backup', importBtn:'Import backup', exported:'Backup saved.', imported:'Imported {n} items.', skipped:'{n} items were skipped for your safety.', badBackup:'This is not a ToSpec Vault backup.',
-    wipeTitle:'Delete everything', wipeHint:'Removes every link, document and setting from this device. This can’t be undone.', wipe:'Delete everything', wipeSure:'Yes, delete everything', wiped:'Everything was deleted.',
-    privacyTitle:'Privacy and permissions', p1:'Documents and links never leave this device. There is no account, no sync and no server.', p2:'Aadhaar, PAN and bank details are never stored, by design. Use DigiLocker for government ID checks.', p3:'Permissions: side panel (this panel), storage (your settings), active tab and scripting (read upload fields on a page only after you click the icon there).'
+    alwaysTitle:'Scan sites automatically', alwaysHint:'Only for sites you trust. Otherwise the Vault reads a page only after you press Scan.', alwaysOn:'Always scan {site}', alwaysNone:'Scan a site first to add it here.', remove:'Stop',
+    backupTitle:'Backup', backupHint:'One ZIP with every link and file.', exportBtn:'Export', importBtn:'Import', exported:'Backup saved.', imported:'Imported {n} items.', skipped:'{n} skipped for your safety.', badBackup:'This isn’t a ToSpec Vault backup.',
+    wipeTitle:'Delete everything', wipeHint:'Removes every link, file and setting from this device. This can’t be undone.', wipe:'Delete everything', wipeSure:'Yes, delete everything', wiped:'Everything was deleted.',
+    privacyTitle:'Privacy', p1:'Your files and links stay on this device. No account, no sync, no server.', p2:'Aadhaar, PAN and bank details are never stored. Use DigiLocker for ID checks.', p3:'GitHub import only sends the username you type to GitHub.'
   },
   hi:{
-    lang:'English', tagline:'आपके लिंक और दस्तावेज़, सिर्फ इसी डिवाइस पर।', sections:'हिस्से',
-    tabPage:'यह पेज', tabLinks:'लिंक', tabDocs:'दस्तावेज़', tabSettings:'सेटिंग',
-    noFields:'इस पेज पर अभी कोई अपलोड खाना नहीं मिला।', connect:'इस पेज से जोड़ें', connectHint:'कुछ न हो तो टूलबार में ToSpec Vault आइकन दबाएँ और “इस पेज पर Vault खोलें” चुनें।', cannot:'इस पेज पर एक्सटेंशन नहीं चलते (जैसे Chrome Web Store या ब्राउज़र सेटिंग)।',
-    field:'अपलोड खाना', detected:'पेज पर मिला', nothingFound:'पेज पर कोई सीमा नहीं मिली', anyType:'कोई भी फाइल', maxKb:'{n} KB तक', minKb:'कम से कम {n} KB', px:'{w}×{h} px', official:'{exam} की आधिकारिक सीमा लगाई',
-    change:'सीमा बदलें', types:'फाइल के प्रकार (जैसे jpg, pdf)', min:'कम से कम (KB)', max:'ज़्यादा से ज़्यादा (KB)', w:'चौड़ाई (px)', h:'ऊँचाई (px)', saveLimits:'यही सीमा लगाएँ', resetLimits:'पेज वाली सीमा वापस लाएँ',
-    pickDoc:'कौन सा दस्तावेज़ जोड़ें', noDocs:'पहले “दस्तावेज़” में फाइल डालें।', attach:'जोड़ें', show:'पेज पर दिखाएँ', working:'तैयार कर रहे हैं…',
-    attached:'{name} ({kb} KB) जोड़ दी।', attachFail:'पेज ने फाइल नहीं ली। पहले पेज पर अपलोड वाला खाना दबाएँ, फिर दोबारा जोड़ें।', gone:'यह अपलोड खाना अब पेज पर नहीं है। पेज रीलोड करके फिर कोशिश करें।',
-    needImage:'यह खाना सिर्फ इमेज लेता है, और यह दस्तावेज़ PDF है। इसका JPG वाला रूप जोड़ें।', wrongType:'यह खाना {type} फाइल नहीं लेता।', pdfTooBig:'यह PDF {kb} KB की है, जबकि सीमा {max} KB है। इसका छोटा रूप जोड़ें।', tooBig:'{w}×{h} px पर इसे {max} KB तक छोटा नहीं किया जा सकता।', heic:'iPhone फोटो (HEIC) यहाँ नहीं बदल सकती। पहले ToSpec वेबसाइट पर बदलें।', openFail:'यह इमेज नहीं खुली।',
-    asking:'यहाँ क्या माँगा जा रहा है?', rules:'नियम', aadhaarField:'यह खाना आधार माँग रहा है।', digilocker:'DigiLocker इस्तेमाल करें',
+    lang:'English', settings:'सेटिंग', sections:'हिस्से',
+    tabPage:'यह पेज', tabLinks:'लिंक', tabDocs:'फाइलें',
+    noFields:'इस पेज पर कोई अपलोड खाना नहीं मिला', connect:'पेज स्कैन करें', connectHint:'अपलोड खाने वाला फॉर्म खोलें, फिर स्कैन दबाएँ।', cannot:'Chrome Web Store जैसे ब्राउज़र पेज स्कैन नहीं होते।',
+    field:'अपलोड खाना', anyType:'कोई भी फाइल', maxKb:'≤ {n}', minKb:'≥ {n}', px:'{w}×{h} px', official:'{exam} का आधिकारिक साइज़',
+    change:'सीमा बदलें', types:'फाइल के प्रकार', min:'कम से कम KB', max:'ज़्यादा से ज़्यादा KB', w:'चौड़ाई px', h:'ऊँचाई px', saveLimits:'यही सीमा लगाएँ', resetLimits:'पेज वाली सीमा लगाएँ',
+    noDocs:'पहले “फाइलें” में फाइल डालें।', attach:'जोड़ें', show:'पेज पर दिखाएँ', working:'साइज़ कर रहे हैं…',
+    attached:'{name} जोड़ दी, {kb} KB', attachFail:'पेज ने फाइल नहीं ली। उसके अपलोड खाने को एक बार दबाएँ, फिर दोबारा जोड़ें।', gone:'यह अपलोड खाना अब नहीं है। पेज रीलोड करके फिर स्कैन करें।',
+    needImage:'यह खाना सिर्फ इमेज लेता है। इस दस्तावेज़ का JPG डालें।', wrongType:'यह खाना {type} फाइल नहीं लेता।', pdfTooBig:'यह PDF {kb} KB की है और सीमा {max} KB है। छोटी कॉपी डालें।', tooBig:'{w}×{h} px पर इसे {max} KB से कम नहीं किया जा सकता।', heic:'iPhone फोटो (HEIC) यहाँ नहीं बदलती। पहले ToSpec वेबसाइट पर बदलें।', openFail:'यह इमेज नहीं खुली।',
+    asking:'यहाँ क्या माँगा जा रहा है?', digilocker:'DigiLocker इस्तेमाल करें',
     blocked_aadhaar:'आपकी सुरक्षा के लिए ToSpec Vault आधार नहीं रखता। फॉर्म माँगे तो DigiLocker इस्तेमाल करें।', blocked_pan:'आपकी सुरक्षा के लिए ToSpec Vault PAN कार्ड की जानकारी नहीं रखता।', blocked_bank:'आपकी सुरक्षा के लिए ToSpec Vault बैंक खाते की जानकारी नहीं रखता।',
-    linksTitle:'आपके लिंक', linksEmpty:'फॉर्म में माँगे जाने वाले लिंक रखें: GitHub, हर प्रोजेक्ट का repo और live लिंक, LinkedIn, portfolio, Drive फाइलें।', starter:'GitHub, LinkedIn, LeetCode, Portfolio से शुरू करें', addGroup:'लिंक या ग्रुप जोड़ें', addChild:'इसके अंदर जोड़ें', title:'नाम', url:'लिंक (ग्रुप के लिए ज़रूरी नहीं)', save:'सेव करें', cancel:'रद्द करें', copy:'कॉपी', copied:'कॉपी हो गया', edit:'बदलें', up:'ऊपर', down:'नीचे', del:'हटाएँ', sure:'हटाने के लिए फिर दबाएँ', badUrl:'लिंक https:// या http:// से शुरू होना चाहिए', needTitle:'इसे एक नाम दें।',
-    docsTitle:'आपके दस्तावेज़', docsHint:'डिग्री, मार्कशीट, सर्टिफिकेट, फोटो, हस्ताक्षर और रिज़्यूमे के अलग-अलग रूप। किसी को पेज पर खींचकर छोड़ें, या “यह पेज” में “जोड़ें” दबाएँ।', cat:'प्रकार', label:'नाम दें (जैसे “रिज़्यूमे, ऑन-कैंपस”)', addFile:'फाइल चुनें', added:'{name} सेव हो गई।', tooLarge:'फाइल 25 MB से छोटी होनी चाहिए।', download:'कॉपी सेव करें',
+    ghTitle:'अपना GitHub जोड़ें', ghHint:'आपकी प्रोफाइल, हर पब्लिक repo और उसकी live साइट जुड़ जाएगी।', ghUser:'GitHub यूज़रनेम', ghImport:'जोड़ें', ghSync:'फिर से लाएँ', ghChange:'बदलें', ghSynced:'@{login}, {n} repo', ghWorking:'ला रहे हैं…', ghDone:'@{login} से {n} repo आ गए।', ghNotFound:'“{login}” नाम का GitHub अकाउंट नहीं मिला।', ghLimit:'GitHub अभी रोक रहा है। एक घंटे बाद कोशिश करें।', ghFail:'GitHub तक नहीं पहुँच पाए। इंटरनेट देखकर फिर कोशिश करें।', ghBad:'यूज़रनेम में अक्षर, अंक और एक-एक डैश ही होते हैं।',
+    search:'लिंक खोजें', noMatch:'“{q}” से कोई लिंक नहीं मिला।', starter:'या LinkedIn, LeetCode और Portfolio से शुरू करें',
+    addLink:'लिंक जोड़ें', addChild:'इसके अंदर जोड़ें', title:'नाम', url:'लिंक', urlHint:'ग्रुप बनाने के लिए खाली छोड़ें', save:'सेव करें', cancel:'रद्द करें', copy:'कॉपी', copied:'कॉपी हो गया', open:'खोलें', edit:'बदलें', up:'ऊपर', down:'नीचे', del:'हटाएँ', sure:'पक्का हटाएँ', more:'{name} के विकल्प', expand:'{name} के अंदर देखें', inside:'अंदर {n}', badUrl:'लिंक https:// या http:// से शुरू होता है', needTitle:'इसे एक नाम दें।', live:'Live साइट',
+    addTitle:'फाइल जोड़ें', cat:'प्रकार', label:'नाम (ज़रूरी नहीं)', labelHint:'रिज़्यूमे, ऑन-कैंपस', addFile:'फाइल चुनें', added:'{name} सेव हो गई।', tooLarge:'फाइल 25 MB से छोटी होनी चाहिए।', download:'कॉपी सेव करें', filesEmpty:'रिज़्यूमे, डिग्री, मार्कशीट, फोटो और हस्ताक्षर यहाँ रखें। किसी को भी फॉर्म पर खींचकर छोड़ें।',
     cat_resume:'रिज़्यूमे', cat_degree:'डिग्री', cat_marksheet:'मार्कशीट', cat_certificate:'सर्टिफिकेट', cat_photo:'फोटो या हस्ताक्षर', cat_other:'अन्य',
-    alwaysTitle:'किसी साइट पर अपने आप चलाएँ', alwaysHint:'आम तौर पर Vault किसी पेज को तभी पढ़ता है जब आप वहाँ उसका आइकन दबाते हैं। भरोसे वाली साइटों पर इसे अपने आप चलने दे सकते हैं।', alwaysOn:'{site} पर हमेशा चलाएँ', alwaysNone:'पहले कोई साइट खोलकर उससे जोड़ें।', sites:'जिन साइटों पर अपने आप चलता है', remove:'बंद करें',
-    backupTitle:'बैकअप', backupHint:'सब कुछ एक ZIP फाइल में सेव करें, या बैकअप वापस लाएँ।', exportBtn:'बैकअप सेव करें', importBtn:'बैकअप वापस लाएँ', exported:'बैकअप सेव हो गया।', imported:'{n} चीज़ें वापस आ गईं।', skipped:'आपकी सुरक्षा के लिए {n} चीज़ें छोड़ दी गईं।', badBackup:'यह ToSpec Vault का बैकअप नहीं है।',
-    wipeTitle:'सब कुछ हटाएँ', wipeHint:'इस डिवाइस से हर लिंक, दस्तावेज़ और सेटिंग हटा देता है। यह वापस नहीं होगा।', wipe:'सब कुछ हटाएँ', wipeSure:'हाँ, सब कुछ हटाएँ', wiped:'सब कुछ हटा दिया गया।',
-    privacyTitle:'प्राइवेसी और अनुमतियाँ', p1:'दस्तावेज़ और लिंक इस डिवाइस से बाहर नहीं जाते। कोई अकाउंट, सिंक या सर्वर नहीं है।', p2:'आधार, PAN और बैंक की जानकारी कभी नहीं रखी जाती। सरकारी पहचान के लिए DigiLocker इस्तेमाल करें।', p3:'अनुमतियाँ: साइड पैनल (यह पैनल), स्टोरेज (आपकी सेटिंग), एक्टिव टैब और स्क्रिप्टिंग (पेज के अपलोड खाने सिर्फ तब पढ़ना जब आप वहाँ आइकन दबाएँ)।'
+    alwaysTitle:'साइट अपने आप स्कैन करें', alwaysHint:'सिर्फ भरोसे वाली साइटों के लिए। वरना Vault पेज तभी पढ़ता है जब आप स्कैन दबाते हैं।', alwaysOn:'{site} हमेशा स्कैन करें', alwaysNone:'पहले कोई साइट स्कैन करें।', remove:'बंद करें',
+    backupTitle:'बैकअप', backupHint:'हर लिंक और फाइल एक ZIP में।', exportBtn:'सेव करें', importBtn:'वापस लाएँ', exported:'बैकअप सेव हो गया।', imported:'{n} चीज़ें वापस आ गईं।', skipped:'सुरक्षा के लिए {n} छोड़ी गईं।', badBackup:'यह ToSpec Vault का बैकअप नहीं है।',
+    wipeTitle:'सब कुछ हटाएँ', wipeHint:'इस डिवाइस से हर लिंक, फाइल और सेटिंग हटा देता है। यह वापस नहीं होगा।', wipe:'सब कुछ हटाएँ', wipeSure:'हाँ, सब कुछ हटाएँ', wiped:'सब कुछ हटा दिया गया।',
+    privacyTitle:'प्राइवेसी', p1:'आपकी फाइलें और लिंक इसी डिवाइस पर रहते हैं। कोई अकाउंट, सिंक या सर्वर नहीं।', p2:'आधार, PAN और बैंक की जानकारी कभी नहीं रखी जाती। पहचान के लिए DigiLocker इस्तेमाल करें।', p3:'GitHub से लाने पर सिर्फ आपका लिखा यूज़रनेम GitHub को जाता है।'
   }
 };
 const CATS = ['resume', 'degree', 'marksheet', 'certificate', 'photo', 'other'];
 const DRAG = 'application/x-tospec-vault', TOKEN = 'tospec-vault:';
 const DIGILOCKER = 'https://www.digilocker.gov.in/';
 const SITE = 'https://drxquantam.github.io/ToSpec/';
+const GH = 'https://api.github.com';
 const PORTALS = [[/ibps/, 'IBPS'], [/(^|\.)ssc\.(gov|nic)\.in$/, 'SSC'], [/upsc/, 'UPSC'], [/rrb/, 'RRB']];
+const ICON = {
+  copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  more:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
+  caret:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>',
+  gh:'<svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
+  file:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  target:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>'
+};
 const $ = id => document.getElementById(id);
 const store = { get(k){ try{ return localStorage.getItem(k); } catch(_){ return null; } }, set(k, v){ try{ localStorage.setItem(k, v); } catch(_){} } };
 const params = new URLSearchParams(location.search);
 let lang = store.get('vault-lang') || ((navigator.language || '').startsWith('hi') ? 'hi' : 'en');
 let tab = 'page', tabId = params.get('tab') ? +params.get('tab') : null, frames = {}, pending = null;
 let nodes = [], docs = [], presets = [], overrides = {}, results = {}, editing = null, confirmDel = null;
+let openNodes = new Set(), menu = null, query = '', ghBusy = false, ghEditing = false, ghGuess = '';
 const urls = new Map();
 
 const t = (k, v = {}) => (STR[lang][k] ?? STR.en[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 const kbOf = n => n/1024 < 10 ? (n/1024).toFixed(1) : String(Math.round(n/1024));
 const extOf = name => (String(name).match(/\.([a-z0-9]+)$/i)?.[1] || '').toLowerCase().replace('jpeg', 'jpg');
+const shortUrl = u => String(u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 function say(s){ $('live').textContent = ''; setTimeout(() => { $('live').textContent = s; }, 30); }
 function note(key, vars, kind = '', extra = ''){
   const n = $('note');
@@ -112,8 +129,9 @@ function limitsFor(frameId, f, host){
 function limitChips(l){
   const c = [];
   c.push(l.types.length ? l.types.map(x => x.toUpperCase()).join(', ') : t('anyType'));
-  if(l.minKb) c.push(t('minKb', { n:l.minKb }));
-  if(l.maxKb) c.push(t('maxKb', { n:l.maxKb }));
+  const size = n => n >= 1024 && n % 1024 === 0 ? n/1024 + ' MB' : n + ' KB';
+  if(l.minKb) c.push(t('minKb', { n:size(l.minKb) }));
+  if(l.maxKb) c.push(t('maxKb', { n:size(l.maxKb) }));
   if(l.w && l.h) c.push(t('px', l));
   return c;
 }
@@ -187,36 +205,34 @@ async function attach(frameId, fieldId, docId){
 function renderPage(){
   const el = $('page'), list = Object.entries(frames).flatMap(([fid, fr]) => fr.fields.map(f => ({ fid, f, host:fr.host })));
   if(!list.length){
-    el.innerHTML = `<div class="card"><h2>${esc(t('noFields'))}</h2><button class="btn" type="button" data-act="connect">${esc(t('connect'))}</button><p class="small">${esc(t('connectHint'))}</p></div>`;
+    el.innerHTML = `<div class="empty"><div class="scanmark" aria-hidden="true">${ICON.target}</div><h2>${esc(t('noFields'))}</h2><p>${esc(t('connectHint'))}</p><button class="btn" type="button" data-act="connect">${esc(t('connect'))}</button></div>`;
     return;
   }
   el.innerHTML = list.map(({ fid, f, host }) => {
     const key = fid + ':' + f.id, l = limitsFor(fid, f, host), p = officialFor(host, f.limits.kind);
     const now = pending && pending.tabId === tabId && String(pending.frameId) === fid && pending.fieldId === f.id;
     const title = esc(String(f.title || f.label.split(' · ')[0]).slice(0, 90) || t('field'));
-    if(f.limits.aadhaar) return `<div class="card field"><h3>${title}</h3><div class="note">${esc(t('aadhaarField'))} ${esc(t('blocked_aadhaar'))}<br><a class="btn alt" style="margin-top:8px" href="${DIGILOCKER}" target="_blank" rel="noopener">🔒 ${esc(t('digilocker'))}</a></div></div>`;
+    if(f.limits.aadhaar) return `<article class="field lock" data-key="${esc(key)}"><h3>${title}</h3><p>${esc(t('blocked_aadhaar'))}</p><a class="btn ghost-btn" href="${DIGILOCKER}" target="_blank" rel="noopener">${esc(t('digilocker'))}</a></article>`;
     const res = results[key], o = overrides[key] || {};
     const options = docs.map(d => `<option value="${d.id}">${esc(d.label || d.name)} · ${esc(t('cat_' + d.cat))}</option>`).join('');
-    const found = f.limits.types.length || f.limits.maxKb || f.limits.w;
-    return `<div class="card field ${now ? 'now' : ''}" data-key="${esc(key)}">
-      <h3>${title}</h3>
-      <div><span class="small">${esc(found ? t('detected') : t('nothingFound'))}${l.official ? ' · ' + esc(t('official', { exam:l.official })) : ''}</span><div class="chips">${limitChips(l).map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div></div>
-      ${p ? `<div class="ask"><h3>${esc(t('asking'))}</h3><p>${esc(lang === 'hi' ? p.explain_hi : p.explain_en)}</p><p class="small"><a href="${SITE}?preset=${p.id}" target="_blank" rel="noopener">ToSpec · ${esc(p.exam)} ${esc(lang === 'hi' ? p.document_hi : p.document)}</a></p></div>` : ''}
-      <details><summary>${esc(t('change'))}</summary>
+    const k = esc(key);
+    return `<article class="field ${now ? 'now' : ''} ${res?.ok ? 'is-ok' : ''}" data-key="${k}">
+      <div class="fh"><h3>${title}</h3><button class="icon" type="button" data-act="show" title="${esc(t('show'))}" aria-label="${esc(t('show'))}: ${title}">${ICON.target}</button></div>
+      <div class="chips">${limitChips(l).map(c => `<span class="chip">${esc(c)}</span>`).join('')}${l.official ? `<span class="chip gold">${esc(t('official', { exam:l.official }))}</span>` : ''}</div>
+      ${docs.length ? `<div class="pick"><label class="sr" for="d-${k}">${esc(t('attach'))}</label><select id="d-${k}" data-pick>${options}</select><button class="btn" type="button" data-act="attach" ${res?.busy ? 'disabled' : ''}>${esc(res?.busy ? t('working') : t('attach'))}</button></div>` : `<p class="muted">${esc(t('noDocs'))}</p>`}
+      ${res?.text && !res.busy ? `<p class="${res.ok ? 'ok-text' : 'bad-text'}" role="status">${esc(res.text)}</p>` : ''}
+      ${p ? `<details class="sub"><summary>${esc(t('asking'))}</summary><p>${esc(lang === 'hi' ? p.explain_hi : p.explain_en)}</p><a href="${SITE}?preset=${p.id}" target="_blank" rel="noopener">ToSpec: ${esc(p.exam)} ${esc(lang === 'hi' ? p.document_hi : p.document)}</a></details>` : ''}
+      <details class="sub"><summary>${esc(t('change'))}</summary>
         <div class="grid2">
-          <div style="grid-column:1/-1"><label class="lbl" for="ty-${esc(key)}">${esc(t('types'))}</label><input class="text" id="ty-${esc(key)}" data-o="types" value="${esc((o.types || l.types).join(', '))}"></div>
-          <div><label class="lbl" for="mn-${esc(key)}">${esc(t('min'))}</label><input class="text" type="number" min="0" id="mn-${esc(key)}" data-o="minKb" value="${esc(l.minKb ?? '')}"></div>
-          <div><label class="lbl" for="mx-${esc(key)}">${esc(t('max'))}</label><input class="text" type="number" min="1" id="mx-${esc(key)}" data-o="maxKb" value="${esc(l.maxKb ?? '')}"></div>
-          <div><label class="lbl" for="w-${esc(key)}">${esc(t('w'))}</label><input class="text" type="number" min="10" id="w-${esc(key)}" data-o="w" value="${esc(l.w ?? '')}"></div>
-          <div><label class="lbl" for="h-${esc(key)}">${esc(t('h'))}</label><input class="text" type="number" min="10" id="h-${esc(key)}" data-o="h" value="${esc(l.h ?? '')}"></div>
+          <div class="wide"><label class="lbl" for="ty-${k}">${esc(t('types'))}</label><input class="text" id="ty-${k}" data-o="types" value="${esc((o.types || l.types).join(', '))}" placeholder="jpg, pdf"></div>
+          <div><label class="lbl" for="mn-${k}">${esc(t('min'))}</label><input class="text" type="number" min="0" id="mn-${k}" data-o="minKb" value="${esc(l.minKb ?? '')}"></div>
+          <div><label class="lbl" for="mx-${k}">${esc(t('max'))}</label><input class="text" type="number" min="1" id="mx-${k}" data-o="maxKb" value="${esc(l.maxKb ?? '')}"></div>
+          <div><label class="lbl" for="w-${k}">${esc(t('w'))}</label><input class="text" type="number" min="10" id="w-${k}" data-o="w" value="${esc(l.w ?? '')}"></div>
+          <div><label class="lbl" for="h-${k}">${esc(t('h'))}</label><input class="text" type="number" min="10" id="h-${k}" data-o="h" value="${esc(l.h ?? '')}"></div>
         </div>
-        <div class="row" style="margin-top:8px"><button class="btn alt" type="button" data-act="limits">${esc(t('saveLimits'))}</button>${overrides[key] ? `<button class="btn alt" type="button" data-act="unlimits">${esc(t('resetLimits'))}</button>` : ''}</div>
+        <div class="row"><button class="btn alt" type="button" data-act="limits">${esc(t('saveLimits'))}</button>${overrides[key] ? `<button class="btn alt" type="button" data-act="unlimits">${esc(t('resetLimits'))}</button>` : ''}</div>
       </details>
-      ${docs.length ? `<div><label class="lbl" for="d-${esc(key)}">${esc(t('pickDoc'))}</label><select id="d-${esc(key)}" data-pick>${options}</select></div>
-      <div class="row"><button class="btn grow" type="button" data-act="attach" ${res?.busy ? 'disabled' : ''}>${esc(res?.busy ? t('working') : t('attach'))}</button><button class="btn alt" type="button" data-act="show">${esc(t('show'))}</button></div>`
-      : `<p class="small">${esc(t('noDocs'))}</p>`}
-      ${res && !res.busy ? `<p class="${res.ok ? 'ok-text' : 'bad-text'}" role="status">${esc(res.text)}</p>` : ''}
-    </div>`;
+    </article>`;
   }).join('');
   list.forEach(({ fid, f }) => {
     const sel = el.querySelector(`[data-key="${CSS.escape(fid + ':' + f.id)}"] [data-pick]`);
@@ -230,62 +246,99 @@ function bestDoc(kind){
 }
 
 function childrenOf(parent){ return nodes.filter(n => (n.parent || null) === parent).sort((a, b) => a.order - b.order); }
+function countLinks(id){ return childrenOf(id).reduce((s, c) => s + (c.url ? 1 : 0) + countLinks(c.id), 0); }
 function nodeForm(n, parent){
   const id = n ? n.id : 'new-' + (parent || 'root');
-  return `<form class="card" data-form="${esc(id)}" data-parent="${esc(parent || '')}" style="padding:10px">
-    <div><label class="lbl" for="nt-${esc(id)}">${esc(t('title'))}</label><input class="text" id="nt-${esc(id)}" name="title" value="${esc(n?.title || '')}" required></div>
-    <div><label class="lbl" for="nu-${esc(id)}">${esc(t('url'))}</label><input class="text" id="nu-${esc(id)}" name="url" type="url" inputmode="url" value="${esc(n?.url || '')}" placeholder="https://"></div>
+  return `<form class="edit" data-form="${esc(id)}" data-parent="${esc(parent || '')}">
+    <div><label class="lbl" for="nt-${esc(id)}">${esc(t('title'))}</label><input class="text" id="nt-${esc(id)}" name="title" value="${esc(n?.title || '')}" autocomplete="off"></div>
+    <div><label class="lbl" for="nu-${esc(id)}">${esc(t('url'))}</label><input class="text" id="nu-${esc(id)}" name="url" type="url" inputmode="url" value="${esc(n?.url || '')}" placeholder="https://" autocomplete="off"><p class="hint">${esc(t('urlHint'))}</p></div>
     <div class="row"><button class="btn" type="submit">${esc(t('save'))}</button><button class="btn alt" type="button" data-act="cancel">${esc(t('cancel'))}</button></div>
   </form>`;
 }
-function tree(parent){
-  const kids = childrenOf(parent);
-  if(!kids.length && editing !== 'new-' + (parent || 'root')) return '';
-  return `<ul class="tree">${kids.map((n, i) => `<li class="${childrenOf(n.id).length ? 'group' : ''}" data-node="${n.id}">
-    ${editing === n.id ? nodeForm(n, parent) : `<div class="node"><span class="t">${esc(n.title)}${n.url ? `<span class="u">${esc(n.url)}</span>` : ''}</span>
-      ${n.url ? `<button class="btn" type="button" data-act="copy" aria-label="${esc(t('copy'))}: ${esc(n.title)}">${esc(t('copy'))}</button>` : ''}
-      <button class="icon" type="button" data-act="child" title="${esc(t('addChild'))}" aria-label="${esc(t('addChild'))}: ${esc(n.title)}">＋</button>
-      <button class="icon" type="button" data-act="edit" title="${esc(t('edit'))}" aria-label="${esc(t('edit'))}: ${esc(n.title)}">✎</button>
-      <button class="icon" type="button" data-act="up" title="${esc(t('up'))}" aria-label="${esc(t('up'))}: ${esc(n.title)}" ${i ? '' : 'disabled'}>↑</button>
-      <button class="icon" type="button" data-act="down" title="${esc(t('down'))}" aria-label="${esc(t('down'))}: ${esc(n.title)}" ${i < kids.length - 1 ? '' : 'disabled'}>↓</button>
-      <button class="icon" type="button" data-act="del" title="${esc(confirmDel === n.id ? t('sure') : t('del'))}" aria-label="${esc(confirmDel === n.id ? t('sure') : t('del'))}: ${esc(n.title)}" ${confirmDel === n.id ? 'style="border-color:#a3231a;color:#a3231a"' : ''}>🗑</button></div>`}
-    ${tree(n.id)}</li>`).join('')}${editing === 'new-' + (parent || 'root') ? `<li>${nodeForm(null, parent)}</li>` : ''}</ul>`;
+function matches(){
+  if(!query) return null;
+  const q = query.toLowerCase(), keep = new Set();
+  nodes.forEach(n => {
+    if(!(n.title + ' ' + (n.url || '')).toLowerCase().includes(q)) return;
+    for(let x = n; x; x = nodes.find(p => p.id === x.parent)) keep.add(x.id);
+  });
+  return keep;
+}
+function tree(parent, depth, keep){
+  const kids = childrenOf(parent).filter(n => !keep || keep.has(n.id));
+  const adding = editing === 'new-' + (parent || 'root');
+  if(!kids.length && !adding) return '';
+  return `<ul class="tree ${depth ? 'nested' : ''}">${kids.map((n, i) => {
+    const has = childrenOf(n.id).length > 0, shown = keep ? true : depth === 0 || openNodes.has(n.id);
+    const name = esc(n.title), gh = n.source === 'github' && depth === 0;
+    return `<li data-node="${n.id}">
+      <div class="node ${menu === n.id ? 'menu-open' : ''}">
+        ${has ? `<button class="caret ${shown ? 'on' : ''}" type="button" data-act="toggle" aria-expanded="${shown}" aria-label="${esc(t('expand', { name:n.title }))}">${ICON.caret}</button>` : '<span class="caret-gap"></span>'}
+        ${n.url
+          ? `<button class="link" type="button" data-act="copy" title="${esc(t('copy'))}"><span class="t">${name}<span class="u">${esc(shortUrl(n.url))}</span></span><span class="cp">${ICON.copy}<span>${esc(t('copy'))}</span></span></button>`
+          : `<button class="link group" type="button" data-act="toggle" aria-expanded="${shown}"><span class="t">${name}<span class="u">${esc(t('inside', { n:countLinks(n.id) }))}</span></span></button>`}
+        ${gh ? `<span class="ghmark" aria-hidden="true">${ICON.gh}</span>` : ''}
+        <button class="icon ghost" type="button" data-act="more" aria-expanded="${menu === n.id}" aria-label="${esc(t('more', { name:n.title }))}">${ICON.more}</button>
+      </div>
+      ${menu === n.id ? `<div class="menu">
+        ${n.url ? `<a class="mi" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(t('open'))}</a>` : ''}
+        <button class="mi" type="button" data-act="child">${esc(t('addChild'))}</button>
+        <button class="mi" type="button" data-act="edit">${esc(t('edit'))}</button>
+        <button class="mi" type="button" data-act="up" ${i ? '' : 'disabled'}>${esc(t('up'))}</button>
+        <button class="mi" type="button" data-act="down" ${i < kids.length - 1 ? '' : 'disabled'}>${esc(t('down'))}</button>
+        <button class="mi danger ${confirmDel === n.id ? 'sure' : ''}" type="button" data-act="del">${esc(confirmDel === n.id ? t('sure') : t('del'))}</button>
+      </div>` : ''}
+      ${editing === n.id ? nodeForm(n, parent) : ''}
+      ${shown || editing === 'new-' + n.id ? tree(n.id, depth + 1, keep) : ''}
+    </li>`;
+  }).join('')}${adding ? `<li>${nodeForm(null, parent)}</li>` : ''}</ul>`;
+}
+function ghCard(){
+  const login = store.get('vault-gh'), repos = nodes.filter(n => n.source === 'github' && n.ghKey?.startsWith('repo:')).length;
+  if(login && !ghEditing) return `<div class="gh synced">${ICON.gh}<span class="grow">${esc(t('ghSynced', { login, n:repos }))}</span>
+    <button class="btn alt sm" type="button" data-act="ghSync" ${ghBusy ? 'disabled' : ''}>${esc(ghBusy ? t('ghWorking') : t('ghSync'))}</button><button class="btn alt sm" type="button" data-act="ghChange">${esc(t('ghChange'))}</button></div>`;
+  return `<form class="gh" data-gh>
+    <div class="ghhead">${ICON.gh}<div><h2>${esc(t('ghTitle'))}</h2><p>${esc(t('ghHint'))}</p></div></div>
+    <div class="pick"><label class="sr" for="ghUser">${esc(t('ghUser'))}</label><input class="text" id="ghUser" name="login" placeholder="${esc(t('ghUser'))}" value="${esc(login || ghGuess)}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" type="submit" ${ghBusy ? 'disabled' : ''}>${esc(ghBusy ? t('ghWorking') : t('ghImport'))}</button></div>
+  </form>`;
 }
 function renderLinks(){
-  $('links').innerHTML = `<div class="card"><h2>${esc(t('linksTitle'))}</h2>
-    ${nodes.length ? '' : `<p class="small">${esc(t('linksEmpty'))}</p><button class="btn alt" type="button" data-act="starter">${esc(t('starter'))}</button>`}
-    ${tree(null)}
-    ${editing === 'new-root' ? '' : `<button class="btn" type="button" data-act="add">${esc(t('addGroup'))}</button>`}</div>`;
+  const keep = matches();
+  $('links').innerHTML = `${ghCard()}
+    ${nodes.length ? `<div class="search"><label class="sr" for="q">${esc(t('search'))}</label><input class="text" id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(query)}" autocomplete="off"></div>` : ''}
+    <div class="treebox">${tree(null, 0, keep)}${keep && !keep.size ? `<p class="muted pad">${esc(t('noMatch', { q:query }))}</p>` : ''}</div>
+    <div class="row">${editing === 'new-root' ? '' : `<button class="btn alt" type="button" data-act="add">${ICON.plus}${esc(t('addLink'))}</button>`}
+    ${nodes.length ? '' : `<button class="btn link-btn" type="button" data-act="starter">${esc(t('starter'))}</button>`}</div>`;
 }
 
 function renderDocs(){
   const keepCat = $('newCat')?.value, keepLabel = $('newLabel')?.value;
   docs.forEach(d => { if(/^image\//.test(d.type) && !urls.has(d.id)) urls.set(d.id, URL.createObjectURL(d.blob)); });
-  $('docs').innerHTML = `<div class="card"><h2>${esc(t('docsTitle'))}</h2><p class="small">${esc(t('docsHint'))}</p>
-    <div class="grid2"><div><label class="lbl" for="newCat">${esc(t('cat'))}</label><select id="newCat">${CATS.map(c => `<option value="${c}">${esc(t('cat_' + c))}</option>`).join('')}</select></div>
-    <div><label class="lbl" for="newLabel">${esc(t('label'))}</label><input class="text" id="newLabel"></div></div>
-    <button class="btn" type="button" data-act="addfile">${esc(t('addFile'))}</button></div>
-    ${CATS.filter(c => docs.some(d => d.cat === c)).map(c => `<div class="card"><h3>${esc(t('cat_' + c))}</h3>${docs.filter(d => d.cat === c).map(d => `
+  $('docs').innerHTML = `<div class="add">
+      <div class="grid2"><div><label class="lbl" for="newCat">${esc(t('cat'))}</label><select id="newCat">${CATS.map(c => `<option value="${c}">${esc(t('cat_' + c))}</option>`).join('')}</select></div>
+      <div><label class="lbl" for="newLabel">${esc(t('label'))}</label><input class="text" id="newLabel" placeholder="${esc(t('labelHint'))}" autocomplete="off"></div></div>
+      <button class="btn wide" type="button" data-act="addfile">${ICON.plus}${esc(t('addFile'))}</button></div>
+    ${docs.length ? '' : `<p class="muted pad">${esc(t('filesEmpty'))}</p>`}
+    ${CATS.filter(c => docs.some(d => d.cat === c)).map(c => `<section class="group-docs"><h3>${esc(t('cat_' + c))}</h3>${docs.filter(d => d.cat === c).map(d => `
       <div class="doc" draggable="true" data-doc="${d.id}">
         <span class="thumb" style="${urls.has(d.id) ? `background-image:url(${urls.get(d.id)})` : ''}">${urls.has(d.id) ? '' : esc((extOf(d.name) || 'file').toUpperCase())}</span>
-        <span class="grow"><b style="display:block;overflow-wrap:anywhere">${esc(d.label || d.name)}</b><span class="small" style="overflow-wrap:anywhere">${esc(d.name)} · ${kbOf(d.size)} KB</span></span>
-        <button class="icon" type="button" data-act="save" title="${esc(t('download'))}" aria-label="${esc(t('download'))}: ${esc(d.label || d.name)}">⤓</button>
-        <button class="icon" type="button" data-act="deldoc" title="${esc(confirmDel === d.id ? t('sure') : t('del'))}" aria-label="${esc(confirmDel === d.id ? t('sure') : t('del'))}: ${esc(d.label || d.name)}" ${confirmDel === d.id ? 'style="border-color:#a3231a;color:#a3231a"' : ''}>🗑</button>
-      </div>`).join('')}</div>`).join('')}`;
+        <span class="grow"><b>${esc(d.label || d.name)}</b><small>${esc(d.label ? d.name + ', ' : '')}${kbOf(d.size)} KB</small></span>
+        <button class="icon ghost" type="button" data-act="save" title="${esc(t('download'))}" aria-label="${esc(t('download'))}: ${esc(d.label || d.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
+        <button class="icon ghost ${confirmDel === d.id ? 'sure' : ''}" type="button" data-act="deldoc" title="${esc(confirmDel === d.id ? t('sure') : t('del'))}" aria-label="${esc(confirmDel === d.id ? t('sure') : t('del'))}: ${esc(d.label || d.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></button>
+      </div>`).join('')}</section>`).join('')}`;
   if(keepCat) $('newCat').value = keepCat;
   if(keepLabel) $('newLabel').value = keepLabel;
 }
 
 async function renderSettings(){
-  const hosts = [...new Set(Object.values(frames).map(f => f.origin).filter(Boolean))];
-  const origin = hosts[0] || null;
+  const origin = [...new Set(Object.values(frames).map(f => f.origin).filter(Boolean))][0] || null;
   const reg = await chrome.scripting.getRegisteredContentScripts().catch(() => []);
-  $('settings').innerHTML = `<div class="card"><h2>${esc(t('alwaysTitle'))}</h2><p class="small">${esc(t('alwaysHint'))}</p>
-      ${origin ? `<button class="btn alt" type="button" data-act="always" data-origin="${esc(origin)}">${esc(t('alwaysOn', { site:new URL(origin).host }))}</button>` : `<p class="small">${esc(t('alwaysNone'))}</p>`}
-      ${reg.length ? `<h3>${esc(t('sites'))}</h3>${reg.map(r => `<div class="row"><span class="grow">${esc(r.matches[0].replace(/\/\*$/, ''))}</span><button class="btn alt" type="button" data-act="never" data-origin="${esc(r.matches[0].replace(/\/\*$/, ''))}">${esc(t('remove'))}</button></div>`).join('')}` : ''}</div>
-    <div class="card"><h2>${esc(t('backupTitle'))}</h2><p class="small">${esc(t('backupHint'))}</p><div class="row"><button class="btn" type="button" data-act="export">${esc(t('exportBtn'))}</button><button class="btn alt" type="button" data-act="import">${esc(t('importBtn'))}</button></div></div>
-    <div class="card"><h2>${esc(t('wipeTitle'))}</h2><p class="small">${esc(t('wipeHint'))}</p><button class="btn danger ${confirmDel === 'all' ? 'sure' : ''}" type="button" data-act="wipe">${esc(t(confirmDel === 'all' ? 'wipeSure' : 'wipe'))}</button></div>
-    <div class="card"><h2>${esc(t('privacyTitle'))}</h2><ul class="plain"><li>${esc(t('p1'))}</li><li>${esc(t('p2'))} <a href="${DIGILOCKER}" target="_blank" rel="noopener">DigiLocker</a></li><li>${esc(t('p3'))}</li></ul></div>`;
+  $('settings').innerHTML = `<section class="set"><h2>${esc(t('alwaysTitle'))}</h2><p>${esc(t('alwaysHint'))}</p>
+      ${origin ? `<button class="btn alt" type="button" data-act="always" data-origin="${esc(origin)}">${esc(t('alwaysOn', { site:new URL(origin).host }))}</button>` : `<p class="muted">${esc(t('alwaysNone'))}</p>`}
+      ${reg.map(r => `<div class="row site"><span class="grow">${esc(shortUrl(r.matches[0].replace(/\/\*$/, '')))}</span><button class="btn alt sm" type="button" data-act="never" data-origin="${esc(r.matches[0].replace(/\/\*$/, ''))}">${esc(t('remove'))}</button></div>`).join('')}</section>
+    <section class="set"><h2>${esc(t('backupTitle'))}</h2><p>${esc(t('backupHint'))}</p><div class="row"><button class="btn alt" type="button" data-act="export">${esc(t('exportBtn'))}</button><button class="btn alt" type="button" data-act="import">${esc(t('importBtn'))}</button></div></section>
+    <section class="set"><h2>${esc(t('privacyTitle'))}</h2><ul><li>${esc(t('p1'))}</li><li>${esc(t('p2'))} <a href="${DIGILOCKER}" target="_blank" rel="noopener">DigiLocker</a></li><li>${esc(t('p3'))}</li></ul></section>
+    <section class="set danger-zone"><h2>${esc(t('wipeTitle'))}</h2><p>${esc(t('wipeHint'))}</p><button class="btn danger ${confirmDel === 'all' ? 'sure' : ''}" type="button" data-act="wipe">${esc(t(confirmDel === 'all' ? 'wipeSure' : 'wipe'))}</button></section>`;
 }
 
 function render(){
@@ -293,21 +346,91 @@ function render(){
   document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
   document.querySelectorAll('[data-i18n-label]').forEach(n => n.setAttribute('aria-label', t(n.dataset.i18nLabel)));
   $('langBtn').textContent = t('lang');
-  document.querySelectorAll('[data-tab]').forEach(b => { b.setAttribute('aria-selected', b.dataset.tab === tab); b.tabIndex = b.dataset.tab === tab ? 0 : -1; });
+  $('gearBtn').innerHTML = ICON.gear;
+  $('gearBtn').setAttribute('aria-label', t('settings'));
+  $('gearBtn').setAttribute('aria-pressed', tab === 'settings');
+  const fieldCount = Object.values(frames).reduce((s, f) => s + f.fields.length, 0);
+  const counts = { page:fieldCount, links:nodes.filter(n => n.url).length, docs:docs.length };
+  document.querySelectorAll('[role=tab]').forEach(b => {
+    b.setAttribute('aria-selected', b.dataset.tab === tab); b.tabIndex = b.dataset.tab === tab ? 0 : -1;
+    b.querySelector('.n').textContent = counts[b.dataset.tab] || '';
+  });
   ['page', 'links', 'docs', 'settings'].forEach(s => { $(s).hidden = s !== tab; });
-  const keep = document.activeElement?.closest('[data-form]') ? null : document.activeElement;
-  const keepSel = keep && (keep.dataset.act ? `[data-act="${keep.dataset.act}"]` : keep.id ? '#' + CSS.escape(keep.id) : null);
-  const keepIn = keep?.closest('[data-key],[data-node],[data-doc]');
+  const act = document.activeElement;
+  const keepSel = act && act !== document.body && !act.closest('[data-form]') ? (act.id ? '#' + CSS.escape(act.id) : act.dataset?.act ? `[data-act="${act.dataset.act}"]` : null) : null;
+  const keepIn = act?.closest?.('[data-key],[data-node],[data-doc]');
+  const caret = act?.id === 'q' ? act.selectionStart : null;
   if(tab === 'page') renderPage();
   if(tab === 'links') renderLinks();
   if(tab === 'docs') renderDocs();
   if(tab === 'settings') renderSettings();
-  if(keepSel && keepIn){
-    const attr = ['key', 'node', 'doc'].find(a => keepIn.dataset[a] !== undefined);
-    document.querySelector(`[data-${attr}="${CSS.escape(keepIn.dataset[attr])}"] ${keepSel}`)?.focus();
+  if(keepSel){
+    const attr = keepIn && ['key', 'node', 'doc'].find(a => keepIn.dataset[a] !== undefined);
+    const el = attr ? document.querySelector(`[data-${attr}="${CSS.escape(keepIn.dataset[attr])}"] ${keepSel}`) : document.querySelector(keepSel);
+    el?.focus();
+    if(el && caret !== null) el.setSelectionRange(caret, caret);
   }
   const f = document.querySelector('[data-form] input');
-  if(f && document.activeElement?.closest('[data-form]') == null) f.focus();
+  if(f && !document.activeElement?.closest('[data-form]')) f.focus();
+}
+
+async function guessGitHub(){
+  if(tabId === null || store.get('vault-gh')) return;
+  const tb = await chrome.tabs.get(tabId).catch(() => null);
+  const m = /^https:\/\/github\.com\/([A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38})(?:[/?#]|$)/.exec(tb?.url || '');
+  const reserved = /^(settings|orgs|marketplace|explore|topics|trending|notifications|login|signup|features|pricing|about|search|new|issues|pulls|codespaces|sponsors|apps|enterprise|collections|events|security|site|join)$/i;
+  if(m && !reserved.test(m[1])){ ghGuess = m[1]; if(tab === 'links') render(); }
+}
+async function ghJson(path){
+  const r = await fetch(GH + path, { headers:{ Accept:'application/vnd.github+json' }, credentials:'omit', referrerPolicy:'no-referrer' });
+  if(r.status === 404) throw 'ghNotFound';
+  if(r.status === 403 || r.status === 429) throw 'ghLimit';
+  if(!r.ok) throw 'ghFail';
+  return r.json();
+}
+const webUrl = u => { const s = String(u || '').trim(); if(!s) return null; const v = /^https?:\/\//i.test(s) ? s : 'https://' + s; try{ const x = new URL(v); return /^https?:$/.test(x.protocol) ? x.href : null; } catch(_){ return null; } };
+async function importGitHub(login){
+  login = String(login || '').trim().replace(/^@/, '').replace(/^https?:\/\/github\.com\//i, '').replace(/\/.*$/, '');
+  if(!/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(login)) return note('ghBad');
+  ghBusy = true; note(null); render();
+  try{
+    const user = await ghJson(`/users/${encodeURIComponent(login)}`);
+    let repos = [];
+    for(let page = 1; page <= 5; page++){
+      const batch = await ghJson(`/users/${encodeURIComponent(user.login)}/repos?per_page=100&sort=pushed&page=${page}`);
+      repos.push(...batch);
+      if(batch.length < 100) break;
+    }
+    repos = repos.filter(r => !r.fork && !r.archived && !r.private);
+    const byKey = new Map(nodes.filter(n => n.source === 'github').map(n => [n.ghKey, n]));
+    const seen = new Set();
+    const put = async (ghKey, parent, title, url, order) => {
+      if(ToSpecRules.guard(title, 'text') || (url && ToSpecRules.guard(url, 'url'))) return null;
+      seen.add(ghKey);
+      const old = byKey.get(ghKey);
+      const n = old ? { ...old, url, parent, title:old.edited ? old.title : title } : { id:VaultDB.id(), parent, title, url, order, source:'github', ghKey };
+      await VaultDB.put('nodes', n);
+      return n;
+    };
+    const rootOrder = byKey.get('root')?.order ?? -1;
+    const root = await put('root', null, 'GitHub', user.html_url, rootOrder);
+    for(const [i, r] of repos.entries()){
+      const repo = await put('repo:' + r.name, root.id, r.name, r.html_url, i);
+      if(!repo) continue;
+      const live = webUrl(r.homepage) || (r.has_pages ? `https://${user.login.toLowerCase()}.github.io/${r.name === user.login.toLowerCase() + '.github.io' ? '' : r.name + '/'}` : null);
+      if(live) await put('live:' + r.name, repo.id, t('live'), live, 0);
+    }
+    const blog = webUrl(user.blog);
+    if(blog && !nodes.some(n => n.url === blog && n.source !== 'github')) await put('blog', null, 'Portfolio', blog, rootOrder + 0.5);
+    const stale = [...byKey.values()].filter(n => !seen.has(n.ghKey)).map(n => n.id);
+    if(stale.length) await VaultDB.remove('nodes', stale.flatMap(id => subtree(id)));
+    store.set('vault-gh', user.login);
+    ghEditing = false;
+    await loadAll();
+    note('ghDone', { n:repos.length, login:user.login }, 'ok');
+  } catch(e){
+    note(typeof e === 'string' ? e : 'ghFail', { login });
+  } finally { ghBusy = false; render(); }
 }
 
 async function addNode(parent, title, url){
@@ -322,7 +445,7 @@ async function saveForm(form){
   if(why) return blockedNote(why);
   const id = form.dataset.form;
   if(id.startsWith('new-')) await addNode(form.dataset.parent || null, title, url || null);
-  else { const n = nodes.find(x => x.id === id); await VaultDB.put('nodes', { ...n, title, url:url || null }); }
+  else { const n = nodes.find(x => x.id === id); await VaultDB.put('nodes', { ...n, title, url:url || null, edited:true }); }
   editing = null; note(null);
   await loadAll(); render();
 }
@@ -377,7 +500,7 @@ async function importAll(file){
       if(blockedTree.has(par) || !ok(n)){ blockedTree.add(n.id); skipped++; continue; }
       const id = have.has(n.id) ? VaultDB.id() : n.id;
       ids.set(n.id, id);
-      await VaultDB.put('nodes', { id, parent:par ? ids.get(par) || null : null, title:n.title, url:n.url || null, order:+n.order || 0 });
+      await VaultDB.put('nodes', { id, parent:par ? ids.get(par) || null : null, title:n.title, url:n.url || null, order:+n.order || 0, ...(n.source === 'github' && typeof n.ghKey === 'string' ? { source:'github', ghKey:n.ghKey, edited:!!n.edited } : {}) });
       added++;
     }
   }
@@ -396,8 +519,8 @@ async function importAll(file){
 
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act],[data-tab]');
-  if(!b) return;
-  if(b.dataset.tab){ tab = b.dataset.tab; confirmDel = null; note(null); render(); return; }
+  if(!b || b.disabled) return;
+  if(b.dataset.tab){ tab = tab === 'settings' && b.dataset.tab === 'settings' ? 'page' : b.dataset.tab; confirmDel = null; menu = null; note(null); render(); return; }
   const act = b.dataset.act, node = b.closest('[data-node]')?.dataset.node, card = b.closest('[data-key]'), doc = b.closest('[data-doc]')?.dataset.doc;
   if(act !== 'del' && act !== 'deldoc' && act !== 'wipe') confirmDel = null;
   if(act === 'connect') return connect();
@@ -412,26 +535,32 @@ document.addEventListener('click', async e => {
     }
     if(act === 'unlimits'){ delete overrides[card.dataset.key]; return render(); }
   }
-  if(act === 'add'){ editing = 'new-root'; return render(); }
-  if(act === 'child'){ editing = 'new-' + node; return render(); }
-  if(act === 'edit'){ editing = node; return render(); }
+  if(act === 'toggle'){ openNodes.has(node) ? openNodes.delete(node) : openNodes.add(node); return render(); }
+  if(act === 'more'){ menu = menu === node ? null : node; return render(); }
+  if(act === 'add'){ editing = 'new-root'; menu = null; return render(); }
+  if(act === 'child'){ editing = 'new-' + node; openNodes.add(node); menu = null; return render(); }
+  if(act === 'edit'){ editing = node; menu = null; return render(); }
   if(act === 'cancel'){ editing = null; return render(); }
   if(act === 'up' || act === 'down') return move(node, act === 'up' ? -1 : 1);
   if(act === 'copy'){
     const n = nodes.find(x => x.id === node);
     await navigator.clipboard.writeText(n.url).catch(() => {});
-    b.textContent = t('copied'); say(t('copied') + ': ' + n.title);
-    setTimeout(() => { if(b.isConnected) b.textContent = t('copy'); }, 1500);
+    b.classList.add('done');
+    b.querySelector('.cp span').textContent = t('copied');
+    say(t('copied') + ': ' + n.title);
+    setTimeout(() => { if(b.isConnected){ b.classList.remove('done'); b.querySelector('.cp span').textContent = t('copy'); } }, 1400);
     return;
   }
   if(act === 'del'){
     if(confirmDel !== node){ confirmDel = node; render(); return; }
-    await VaultDB.remove('nodes', subtree(node)); confirmDel = null; await loadAll(); return render();
+    await VaultDB.remove('nodes', subtree(node)); confirmDel = null; menu = null; await loadAll(); return render();
   }
   if(act === 'starter'){
-    for(const [title, url] of [['GitHub', 'https://github.com/'], ['LinkedIn', 'https://www.linkedin.com/in/'], ['LeetCode', 'https://leetcode.com/u/'], ['Portfolio', null]]) await addNode(null, title, url);
+    for(const [title, url] of [['LinkedIn', 'https://www.linkedin.com/in/'], ['LeetCode', 'https://leetcode.com/u/'], ['Portfolio', null]]) await addNode(null, title, url);
     await loadAll(); return render();
   }
+  if(act === 'ghSync') return importGitHub(store.get('vault-gh'));
+  if(act === 'ghChange'){ ghEditing = true; render(); $('ghUser')?.select(); return; }
   if(act === 'addfile') return $('fileInput').click();
   if(act === 'save'){ const d = docs.find(x => x.id === doc); return download(d.blob, d.name); }
   if(act === 'deldoc'){
@@ -459,12 +588,23 @@ document.addEventListener('click', async e => {
     await chrome.storage.local.clear();
     try{ localStorage.clear(); } catch(_){}
     urls.forEach(u => URL.revokeObjectURL(u)); urls.clear();
-    confirmDel = null; overrides = {}; results = {}; frames = {};
+    confirmDel = null; overrides = {}; results = {}; frames = {}; openNodes.clear(); menu = null; query = '';
     await loadAll(); note('wiped', {}, 'ok'); render();
   }
 });
-document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if(f){ e.preventDefault(); saveForm(f); } });
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-form]');
+  if(f){ e.preventDefault(); saveForm(f); return; }
+  const g = e.target.closest('[data-gh]');
+  if(g){ e.preventDefault(); importGitHub(g.login.value); }
+});
+document.addEventListener('change', e => {
+  const sel = e.target.closest('[data-pick]'), key = sel?.closest('[data-key]')?.dataset.key;
+  if(key) results[key] = { ...(results[key] || {}), doc:sel.value };
+});
+document.addEventListener('input', e => { if(e.target.id === 'q'){ query = e.target.value.trim(); renderLinks(); const q = $('q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); } });
 document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && menu){ const id = menu; menu = null; render(); document.querySelector(`[data-node="${id}"] [data-act="more"]`)?.focus(); return; }
   const b = e.target.closest('[role=tab]');
   if(!b || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
   const all = [...document.querySelectorAll('[role=tab]')], i = all.indexOf(b), n = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length];
@@ -494,7 +634,7 @@ chrome.storage.session.onChanged.addListener(changes => {
 });
 if(!params.get('tab')){
   chrome.tabs.onActivated.addListener(currentTab);
-  chrome.tabs.onUpdated.addListener((id, info) => { if(id === tabId && info.status === 'complete') setTimeout(refreshFrames, 600); });
+  chrome.tabs.onUpdated.addListener((id, info) => { if(id === tabId && info.status === 'complete'){ setTimeout(refreshFrames, 600); guessGitHub(); } });
 }
 
 (async () => {
@@ -503,6 +643,8 @@ if(!params.get('tab')){
   await loadAll();
   await currentTab();
   await refreshFrames();
+  guessGitHub();
   pending = (await chrome.storage.session.get('pending')).pending || null;
   render();
 })();
+

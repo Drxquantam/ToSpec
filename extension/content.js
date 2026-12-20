@@ -54,20 +54,21 @@
     const host = document.createElement('span');
     host.style.cssText = 'all:initial;display:inline-block;margin:6px 6px 6px 0;vertical-align:middle;';
     const shadow = host.attachShadow({ mode:'closed' });
-    const css = `button,a{all:unset;box-sizing:border-box;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;cursor:pointer;background:#0b57a4;color:#fff;border:1.5px solid #0b57a4}
-      button:hover{background:#083f78}a{background:#fff4dc;color:#7a4b00;border-color:#e8b75e}button:focus-visible,a:focus-visible{outline:3px solid #f0a81c;outline-offset:2px}
-      p{all:unset;display:block;font:13px/1.4 system-ui,sans-serif;color:#7a4b00;margin-top:4px;max-width:320px}`;
+    const css = `button,a{all:unset;box-sizing:border-box;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;cursor:pointer;background:#131c2e;color:#eef2fa;border:1.5px solid #ffb84d;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+      button:hover{background:#24334f}a{background:#fff4dc;color:#6a4100;border-color:#e8b75e}button:focus-visible,a:focus-visible{outline:3px solid #ffb84d;outline-offset:2px}
+      p{all:unset;display:block;font:13px/1.4 system-ui,sans-serif;color:#6a4100;margin-top:4px;max-width:320px}
+      i{all:unset;width:8px;height:10px;border:2px solid #ffb84d;border-radius:2px}`;
     if(field.limits.aadhaar){
       shadow.innerHTML = `<style>${css}</style><a href="${DIGILOCKER}" target="_blank" rel="noopener">🔒 ${T.digi}</a><p>${T.digiTip}</p>`;
     } else {
-      shadow.innerHTML = `<style>${css}</style><button type="button">📎 ${T.attach}</button>`;
+      shadow.innerHTML = `<style>${css}</style><button type="button"><i></i>${T.attach}</button>`;
       const b = shadow.querySelector('button');
       b.addEventListener('click', e => {
         e.preventDefault(); e.stopPropagation();
         if(!e.isTrusted) return;
         chrome.runtime.sendMessage({ type:'pick', fieldId:field.id }).catch(() => {});
       });
-      field.say = text => { b.textContent = text; setTimeout(() => { b.textContent = '📎 ' + T.attach; }, 2500); };
+      field.say = text => { b.textContent = text; setTimeout(() => { b.innerHTML = '<i></i>' + T.attach; }, 2500); };
     }
     ['click', 'mousedown', 'pointerdown'].forEach(ev => host.addEventListener(ev, e => e.stopPropagation()));
     return host;

@@ -2,7 +2,8 @@
 
 Keep the links and documents that job and exam forms keep asking for, and attach them in one click, already resized to what each upload field allows.
 
-- **Links**: a nested tree (for example GitHub → each project → repo and live link, LinkedIn, LeetCode, portfolio, Drive files). Every link has a Copy button.
+- **Links**: a nested tree you can search. Click any link to copy it.
+- **GitHub import**: type your GitHub username once and the Vault adds your profile, every public repo (forks and archived repos left out) and each repo's live site, plus the website on your profile. **Sync** brings in new repos later and keeps any names you changed.
 - **Documents**: degree, marksheets, certificates, photo, signature and several resume versions.
 - **Fits each field**: the Vault reads the field's limits from the page (`accept`, "max 100 KB", "JPG only", "200x230") and shows what it found. You can change the limits before attaching. Images are resized and compressed with the same engine as the ToSpec web app, turned into a PDF when the field only takes PDFs, and a PDF that is too big gets a clear message instead of a broken upload.
 - **What is this asking for?** On IBPS, SSC, UPSC and RRB portals the panel explains the field, using the same checked presets as the web app.
@@ -12,7 +13,7 @@ Chrome first; Edge works the same way. It is not on the Chrome Web Store.
 
 ## Security
 
-- **Your documents never leave your device.** There is no server, no account and no sync. Links and files are kept in the extension's own IndexedDB on this computer. The extension makes no network requests with your data.
+- **Your documents never leave your device.** There is no server, no account and no sync. Links and files are kept in the extension's own IndexedDB on this computer. The only network request the extension ever makes is GitHub import: it sends the username you typed to `api.github.com` (no cookies, no token) and reads your public repos.
 - **Aadhaar, PAN and bank details are never stored, by design.** A file or label containing "aadhaar", "aadhar" or "uidai", or a 12-digit number written 4-4-4, is refused with: *"For your safety, ToSpec Vault doesn't store Aadhaar. Use DigiLocker when a form asks for it."* PDFs are also scanned for this text before they are saved. PAN cards and bank details (passbook, cancelled cheque, IFSC, account numbers) are refused the same way. Backups are checked again when imported.
 - When a form asks for Aadhaar, the Vault shows a **Use DigiLocker** link (https://www.digilocker.gov.in/) next to that field instead of an attach button. We recommend DigiLocker for any government ID check.
 - **Delete everything** (Settings) removes every link, document, per-site setting and granted site permission. **Export backup** saves one ZIP (`vault.json` plus your files) that you keep; **Import backup** brings it back.

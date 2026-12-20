@@ -7,6 +7,7 @@ const L = (text, accept) => R.parseLimits(text, accept);
 t('KB range', () => { const l = L('Signature (10 KB - 20 KB, JPG)'); assert.deepStrictEqual([l.minKb, l.maxKb, l.kind], [10, 20, 'signature']); });
 t('range with one unit', () => { const l = L('file size 20-50 kb'); assert.deepStrictEqual([l.minKb, l.maxKb], [20, 50]); });
 t('between and', () => { const l = L('Size of file should be between 50 KB and 100 KB'); assert.deepStrictEqual([l.minKb, l.maxKb], [50, 100]); });
+t('not more than is only a maximum', () => { const l = L('Allowed: PDF or JPG, not more than 100 KB. Minimum 10 KB'); assert.deepStrictEqual([l.minKb, l.maxKb], [10, 100]); const m = L('no more than 300 KB'); assert.deepStrictEqual([m.minKb, m.maxKb], [null, 300]); const k = L('more than 20 KB'); assert.deepStrictEqual([k.minKb, k.maxKb], [20, null]); });
 t('max KB', () => assert.strictEqual(L('Upload photo, max 100 KB').maxKb, 100));
 t('MB to KB', () => assert.strictEqual(L('Resume (PDF only, up to 2 MB)').maxKb, 2048));
 t('not exceed', () => assert.strictEqual(L('should not exceed 500KB').maxKb, 500));
